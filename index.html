@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>梅雨百货 ｜ 2001 年的夏天</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>梅雨百货 ｜ V1.1 · 雨季来信</title>
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#101719;color:#fff8df;font:15px/1.65 "Microsoft YaHei",sans-serif;user-select:none}
 [hidden]{display:none!important}#screen,#menu,#hud,#booklet{position:absolute;inset:0;width:100%;height:100%}
@@ -24,6 +24,20 @@ h2{font:700 26px SimSun,serif;letter-spacing:.14em;margin:0}article header{borde
 #map{width:47%;height:auto}section{flex:1}section small{letter-spacing:.16em;color:#97543d}h3{font:700 20px SimSun,serif;margin:9px 0}#check{line-height:2.25;border-block:1px dashed #7c9687;padding:9px 0}#check b{color:#a54232}article footer{border-top:1px solid;padding-top:12px}
 #alert{position:absolute;left:0;top:0;background:#11272a;padding:20px}
 @media(max-width:800px),(max-height:580px){#menu{padding:4vh 5vw}.story{margin:2vh 0}.en{font-size:11px}h1{font-size:48px}#controls{gap:8px}footer{font-size:11px}.date{font-size:11px}article{font-size:12px;padding:12px}}
+#archive{position:absolute;inset:0;display:grid;place-items:center;background:#051112a8;backdrop-filter:blur(3px)}
+#paper{width:min(610px,94vw);padding:32px 38px;max-height:92vh;box-shadow:0 12px 100px #09101199;position:relative;background:#e7dec4;background-image:repeating-linear-gradient(0deg,#86652b08 0 1px,transparent 1px 4px);border-left:9px solid #996646}
+#paper header{font-size:12px;letter-spacing:.16em;color:#974932}#paper h2{margin:21px 0;font:700 29px SimSun,serif}
+#paper p{line-height:1.93;letter-spacing:.045em;white-space:pre-line}
+#paper .ink{color:#994727;font-weight:bold}
+#paper button{font-size:14px;padding:7px 13px;border:1px solid #99745577;letter-spacing:.05em;margin:3px}#paper footer{margin-top:18px}
+#paper output{display:block;letter-spacing:.25em;background:#1a3737;color:#ffde9e;text-align:center;padding:10px;font:700 27px Consolas}
+#keys{margin:13px auto 0;display:grid;grid-template-columns:repeat(3,1fr);max-width:320px}#keys button{font:700 19px Consolas}
+#record{background:#233533;color:#f8e7b8;line-height:2;padding:10px 18px;font-family:Consolas}
+#dial{height:35px;background:repeating-linear-gradient(90deg,#798a79 0 1px,transparent 1px 2.5%);margin:10px 0;position:relative}
+#dial i{width:3px;background:#a14823;display:block;height:100%;position:absolute}
+#bar{width:100%;height:5px;background:#a99d80;margin-top:8px}#bar b{display:block;height:100%;background:#437474}
+#menu main .line{flex-wrap:wrap;gap:12px}#south{border-bottom:1px solid #ffd789;color:#ffdc93}
+#south:hover{color:white}
 </style></head>
 <body>
 <canvas id="screen"></canvas>
@@ -31,16 +45,17 @@ h2{font:700 26px SimSun,serif;letter-spacing:.14em;margin:0}article header{borde
 <div id="menu">
 <header><div class="logo"><svg viewBox="-25 -25 50 50"><g id="petal"><ellipse cy="-14" rx="7" ry="10"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3"/></svg>梅雨百货　/　上海</div><div class="date">2001.07.16　 MON　 16:40</div></header>
 <main><h1>梅雨百货</h1><div class="en">MEIYU DEPARTMENT STORE</div>
-<div class="story" id="story">梅雨季，商场早已歇业。<br>水池里的指挥家，还等着开场。</div>
-<div class="line"><button id="start" disabled>正在布置中庭…</button><button id="guide">楼层导览</button><button id="restart" hidden>回到中庭</button></div></main>
-<footer><div id="controls"><span><kbd>WASD</kbd>移动</span><span>鼠标环视</span><span><kbd>Shift</kbd>快走</span><span><kbd>F</kbd>手电筒</span><span><kbd>E</kbd>互动</span><span><kbd>M</kbd>导览</span><span><kbd>Esc</kbd>暂停</span></div>
+<div class="story" id="story">V1.1　雨季来信<br>楼下的广播，还在找一个叫小满的孩子。</div>
+<div class="line"><button id="start" disabled>正在布置中庭…</button><button id="south">前往地下街入口</button><button id="guide">楼层导览</button><button id="restart" hidden>回到中庭</button></div></main>
+<footer><div id="controls"><span><kbd>WASD</kbd>移动</span><span>鼠标环视</span><span><kbd>Shift</kbd>快走</span><span><kbd>F</kbd>手电筒</span><span><kbd>E</kbd>互动</span><span><kbd>M</kbd>导览</span><span><kbd>J</kbd>手记</span><span><kbd>Esc</kbd>暂停</span></div>
 <div><button id="audioBtn">声音 开</button>　<button id="full">全屏</button></div></footer></div>
 <div id="booklet" hidden><article><header><h2>梅雨百货 · 楼层导览</h2><button id="close">合上　×</button></header>
-<div class="line"><canvas width="480" height="610" id="map"></canvas><section><small>SUMMER 2001　/　特别活动</small><h3>找回水池的三段旋律</h3>
+<div class="line"><canvas width="480" height="610" id="map"></canvas><section id="tasks"><small>SUMMER 2001　/　特别活动</small><h3>找回水池的三段旋律</h3>
 <p>靠近下方三处，面向物件按 E 试音。三声集齐，中庭的喷泉就会重新开演。</p><div id="check"></div>
 <p>西侧扶梯已停运，可沿台阶步行。上楼后绕回扶梯南端，继续往上走。</p>
-<small>3F　观景天桥　/　4F　屋顶回廊</small></section></div>
-<footer><span>● 你的位置　　↑ 北　　橙圈为试音点</span><span>方向键转头　 C 留影　 H 隐藏界面　 P 暂停</span></footer></article></div>
+<small>B1　从一楼南厅西侧下楼<br>3F　观景天桥　/　4F　屋顶回廊</small></section></div>
+<footer><span id="legend">● 你的位置　　↑ 北　　橙圈为试音点</span><span>方向键转头　 C 留影　 H 隐藏界面　 P 暂停</span></footer></article></div>
+<div id="archive" hidden><article id="paper"></article></div>
 <div id="alert" hidden></div>
 <script>window.addEventListener('error',e=>{const el=document.getElementById('alert');el.hidden=false;el.textContent='无法运行，请使用开启硬件加速的新版 Chrome 或 Edge。 '+e.message})</script>
 <script>/*The MIT License
@@ -124,7 +139,7 @@ function bake(){
  for(let p=0;p<N;p++)data[p]=255*pow(light[p],.55)
  let t=new T.Data3DTexture(data,W,H,D);t.format=T.RedFormat;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;U.vox.value=t
 }
-const uniform=value=>({value}),U={vox:uniform(null),grain:uniform(noise),sunMap:uniform(sunTex.depthTexture),torchMap:uniform(lampTex.depthTexture),sunM:uniform(new T.Matrix4()),torchM:uniform(new T.Matrix4()),sun:uniform(sunDir),eye:uniform(camera.position),time:uniform(0),flash:uniform(0),reflected:uniform(0),power:uniform(0),arcade:uniform(0),pool:uniform(0),bellTime:uniform(-20),frogTime:uniform(-20)}
+const uniform=value=>({value}),U={vox:uniform(null),grain:uniform(noise),sunMap:uniform(sunTex.depthTexture),torchMap:uniform(lampTex.depthTexture),sunM:uniform(new T.Matrix4()),torchM:uniform(new T.Matrix4()),sun:uniform(sunDir),eye:uniform(camera.position),time:uniform(0),flash:uniform(0),reflected:uniform(0),power:uniform(0),arcade:uniform(0),pool:uniform(0),bellTime:uniform(-20),frogTime:uniform(-20),memory:uniform(0),floorMirror:uniform(noise),viewport:uniform(new T.Vector2()),mirrorY:uniform(.08)}
 const vertexShader=`
 uniform float time,bellTime,frogTime,pool;
 attribute vec3 tint;
@@ -153,6 +168,9 @@ uniform sampler2D grain,sunMap,torchMap,art;
 uniform mat4 sunM,torchM;
 uniform float time,flash,reflected,power,arcade,pool;
 uniform vec3 eye,sun;
+uniform float memory,mirrorY;
+uniform vec2 viewport;
+uniform sampler2D floorMirror;
 varying vec3 P,Norm,C;
 varying float K;
 varying vec2 v;
@@ -162,7 +180,7 @@ float shadow(sampler2D m,vec3 q,float s,float bias){
 }
 float hash(vec2 p){return fract(sin(dot(p,vec2(43.42,13.23)))*4325.2);}
 void main(){
- if(reflected>.5&&P.y<.055)discard;
+ if(reflected>.5&&P.y<mirrorY-.012)discard;
  vec3 n=normalize(Norm);if(!gl_FrontFacing)n=-n;
  vec3 b=C;
  #ifdef ART
@@ -204,14 +222,32 @@ void main(){
  float sky=texture(vox,loc).r;
  float ao=texture(vox,loc-n*.22/vec3(52.,24.,68.)).r;
  float amb=.012+( .71*sky+.29*ao)*(.7+.30*n.y);
- vec3 l=amb*vec3(.84,.952,1.07);
+ vec3 l=amb*vec3(.68,.788,.86);
  vec3 sp=vec3(0.);
  float nd=max(0.,dot(n,sun));
  vec3 q=(sunM*vec4(P+n*.035,1.)).xyz*.5+.5;
  float day=shadow(sunMap,q,.00063,.00055);
  if(K>5.5&&K<6.5){nd=.66;l+=vec3(.062,.086,.047);}
- l+=nd*day*vec3(.71,.66,.515);
- sp+=pow(max(0.,dot(n,normalize(sun+e))),22.)*day*vec3(.58,.54,.43);
+ l+=nd*day*vec3(.111,.134,.155);
+ sp+=pow(max(0.,dot(n,normalize(sun+e))),22.)*day*vec3(.21,.248,.29);
+ float below=1.-smoothstep(-1.7,-.08,P.y);
+ if(below>.0){
+ vec3 base=vec3(.005,.008,.012);
+ vec3 dl=vec3(P.x,P.y+1.66,mod(P.z-1.,10.)-5.);
+ float aisle=step(-8.9,P.z)*step(P.z,21.8);
+ float fall=1./(1.+dot(dl,dl)*.3);
+ float flicker=.93+.043*sin(time*24.)-.32*pow(max(0.,sin(2.15*time)),26.);
+ base+=vec3(.26,.38,.38)*flicker*fall*fall*aisle*(.46+.54*max(0.,-dot(n,normalize(dl))));
+ vec3 door=P-vec3(-4.8,-1.6,27.3);
+ base+=vec3(.46,.31,.159)/(1.+dot(door,door)*.21);
+ vec3 gate=P-vec3(1.36,-2.84,-8.38);
+ base+=vec3(.51,.13,.049)/(1.+dot(gate,gate)*1.62);
+ vec3 desk=P-vec3(0.,-3.15,-27.45);
+ base+=vec3(.24,.29,.22)/(1.+dot(desk,desk)*.39);
+ float h=mod(P.z+2.5,5.)-2.5;
+ base+=vec3(1.,.536,.222)*(.025+.83*memory)/(1.+.35*dot(vec3(P.x,P.y+1.88,h),vec3(P.x,P.y+1.88,h)));
+ l=mix(l,base,below);sp*=1.-below;
+ }
  if(flash>.01&&dist<19.){
  vec4 pr=torchM*vec4(P,1.);
  if(pr.w>0.){
@@ -219,10 +255,11 @@ void main(){
  float r=length(t.xy-.5);
  if(r<.5){
  float cone=(1.-smoothstep(.22,.48,r))*(.46+.6*exp(-r*r*37.)+.06*sin(66.*r));
- float f=flash*cone*shadow(torchMap,t,.0011,.00022+.0008/dist)*max(.08,dot(n,e))*8./(1.+.14*dist*dist);
+ float f=flash*cone*shadow(torchMap,t,.0011,.00022+.0008/dist)*max(.08,dot(n,e))*mix(6.4,4.75,below)*(.39+.61*smoothstep(.5,3.4,dist))/(1.+.125*dist*dist);
  l+=vec3(1.,.875,.657)*f;
  sp+=vec3(.76,.69,.52)*f*pow(max(0.,dot(n,e)),22.);
  }}}
+ if(P.y>-.2){
  vec3 w=P-vec3(0.,2.,31.7);
  l+=vec3(.52,.74,.95)*exp(-abs(w.z)*.41)*smoothstep(18.,26.,P.z)*(1.-smoothstep(3.,5.,P.y));
  vec3 u=P-vec3(0.,1.8,-26.);
@@ -230,12 +267,32 @@ void main(){
  vec3 h=P-vec3(15.,6.8,2.);
  l+=vec3(1.,.55,.27)*(.35+power)/(1.+dot(h,h)*.17);
  l+=vec3(.3,.78,.67)*pool*exp(-.3*length(P-vec3(0.,.7,3.)));
+ }
  if(K<4.5&&a.y<.72){
  float grime=clamp(1.-mod(P.y,4.6)*2.15,0.,1.)*smoothstep(.31,.72,dirt.b+micro*.18);
  weather*=1.-grime*.55;
  }
  if(K>3.5&&K<4.5){weather*=.92-.36*smoothstep(.64,.89,dirt.b*.5+micro*.5);}
- b=pow(b,vec3(2.04))*weather*l+gloss*sp;
+ float mottled=texture2D(grain,uv*.042).r*.32+dirt.r*.35+micro*.17+dirt.b*.16;
+ if(K>1.5&&K<2.5){
+ float flakes=smoothstep(.621,.639,mottled+.033*dirt.g+below*.043);
+ b=mix(b,vec3(.335,.298,.25)*(.65+micro),flakes*.91);
+ weather-=.26*smoothstep(.5,.6,mottled)*(1.-flakes);
+ }
+ if(K>2.5&&K<3.5)b=mix(b,vec3(.4,.192,.094),smoothstep(.585,.704,mottled+below*.048));
+ if(K<4.5&&n.y>.68)b=mix(b,vec3(.6,.565,.496),.17*micro);
+ b=pow(b,vec3(2.04))*max(.13,weather)*l+gloss*sp*(1.-below*.48);
+ if(K<.5&&reflected<.5&&abs(P.y-mirrorY)<.11&&n.y>.9){
+ float puddle=smoothstep(.42,.63,mottled);
+ vec2 st=gl_FragCoord.xy/viewport;
+ vec3 rt=texture2D(floorMirror,vec2(st.x,1.-st.y)+vec2(micro-.5,dirt.g-.5)*.006).rgb;
+ b=mix(b,rt,puddle*(.16+.34*pow(1.-max(e.y,0.),2.)));
+ }
+ if(K>14.5&&K<15.5)b+=C*C*.38;
+ if(K>15.5&&K<16.5)b+=C*C*(.05+memory*1.91);
+ #ifdef ART
+ if(K>16.5&&K<17.5)b+=tex.rgb*tex.rgb*.28;
+ #endif
  if(K>4.5&&K<5.5)b+=C*C*1.9;
  if(K>9.5&&K<10.5){
  b+=.12*pow(max(0.,dot(n,normalize(vec3(-.8,.43,.33)))),11.)+vec3(.32,.19,.086)*pow(max(0.,1.-abs(dot(n,e))),3.);
@@ -251,7 +308,7 @@ void main(){
 
  if(K>7.5&&K<8.5)b+=vec3(.18,.28,.34)*sky*(.14+.86*pow(1.-max(0.,dot(n,e)),3.));
  float mist=1.-exp(-dist*dist*.000156);
- b=mix(b,vec3(.38,.51,.59),mist*.59);
+ b=mix(b,mix(vec3(.32,.416,.46),vec3(.034,.056,.059),below),mist*.68);
  gl_FragColor=vec4(b,1.);
 }`
 // Batch static geometry. Colour is specified in display RGB, shading is linear.
@@ -292,7 +349,7 @@ function solid(x,y,z,w,h,d,sound='stone'){colliders.push({x,y,z,w:w/2,h:h/2,d:d/
 function box(x,y,z,w,h,d,c,k=2,block=false,rot=null){
  put(cube,x,y,z,w,h,d,c,k,rot)
  if(block)solid(x,y,z,w,h,d,typeof block==='string'?block:'stone')
- if(w*h*d>.44&&max(w,h,d)>1.35&&k!==5&&!rot)mass(x,y,z,w,h,d)
+ if(y>=-.3&&w*h*d>.44&&max(w,h,d)>1.35&&k!==5&&!rot)mass(x,y,z,w,h,d)
 }
 function ball(x,y,z,w,h,d,c,k=4,rot=null,g=sphere){put(g,x,y,z,w,h,d,c,k,rot)}
 function rod(a,b,r,c,k=3,g=tube){
@@ -362,11 +419,11 @@ function draw(){
  if(U.flash.value){
  torchCam.position.copy(p);torchCam.quaternion.copy(camera.quaternion);depthPass(torchCam,lampTex,U.torchM.value)
  }
- const near=abs(p.x)<16&&abs(p.z-3)<21
+ const near=p.y<4.55||abs(p.x)<16&&abs(p.z-3)<21
  water.visible=false
  if(near){
- mirror.copy(camera);mirror.position.y=.16-p.y;mirror.rotation.set(-camera.rotation.x,camera.rotation.y,-camera.rotation.z,'YXZ')
- U.reflected.value=1;renderer.setRenderTarget(reflection);renderer.render(scene,mirror);U.reflected.value=0
+ mirror.copy(camera);U.mirrorY.value=p.y<-.4?-4.6:.08;mirror.position.y=2*U.mirrorY.value-p.y;mirror.rotation.set(-camera.rotation.x,camera.rotation.y,-camera.rotation.z,'YXZ')
+ U.floorMirror.value=noise;U.reflected.value=1;renderer.setRenderTarget(reflection);renderer.render(scene,mirror);U.reflected.value=0;U.floorMirror.value=reflection.texture;U.viewport.value.copy(post.size.value)
  }
  water.visible=true;renderer.setRenderTarget(view);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(screenScene,screenCam);frame++
 }
@@ -590,7 +647,8 @@ function counter(x,y,z,w,d){
  box(x,y+.99,z,w+.07,.07,d+.08,ivory)
  box(x,y+.15,z,w+.02,.23,d+.02,iron)
 }
-box(0,-.235,0,48,.47,64,0xc1bdb1,0)
+function stairOpening(x,z,margin=0){return abs(x+5)<1.8+margin&&abs(z-23.5)<4+margin}
+for(const [x,z,w,d] of [[-15.4,0,17.2,64],[10.4,0,27.2,64],[-5,-6.25,3.6,51.5],[-5,29.75,3.6,4.5]])box(x,-.235,z,w,.47,d,0xc1bdb1,0)
 for(let j of [-1,1]){
  box(24*j,9,0,.45,18.4,64,0xb1aaa1,2,true)
  box(0,11,32*j,48,14.2,.35,peach,1,true)
@@ -827,11 +885,12 @@ box(5.8,1.048,24,.55,.036,.36,0xe8daba)
 for(let i=0;i<7;i++)box(5.8,1.068,23.89+i*.034,.43,.002,.011,0x6f5b4a)
 const wet=[]
 for(let i=0;i<18;i++){
- let x=R(-18,18),z=R(23.8,29.6),r=R(.51,1.81);wet.push({x,z,r})
+ let x=R(-18,18),z=R(23.8,29.6),r=R(.51,1.81);if(stairOpening(x,z,r))continue;wet.push({x,z,r})
  ball(x,.005,z,r,.012,r*.68,0x5d7777,8,null,low)
 }
 for(let i=0;i<1050;i++){
  let x=R(-22,22),z=R(-30,30),y=i%5===0?level*(1+floor(rand()*3)):0
+ if(!y&&stairOpening(x,z,.1))continue
  if(y>0&&abs(x)<10&&abs(z)<18)continue
  let s=R(.014,.19)
  box(x,y+.012,z,s,.018,s*R(.23,1.64),pick([0x745a44,0x4c5144,0x846b56,0xc8ac81,0xbeb4a3]),2,false,[0,rand()*tau,0])
@@ -892,6 +951,7 @@ const crack=paint(512,512,g=>{
 })
 for(let i=0;i<53;i++){
  let x=R(-17,17),z=R(-28,29),s=R(.57,2.21)
+ if(stairOpening(x,z,s))continue
  board(x,.003,z,s,s,crack,R(0,tau),2,-PI/2)
 }
 flush();bake()
@@ -910,7 +970,7 @@ for(let [x,z] of [[-3.3,12.85],[4,11.71],[-8.64,9.74],[.24,-18.28],[3.45,23.9],[
 function kickCans(dt){
  for(let c of cans){
  let o=c.can.position,dx=o.x-p.x,dz=o.z-p.z,dist=hypot(dx,dz)
- if(p.y<.13&&dist<.438&&c.until<t&&hypot(vx,vz)>.64){
+ if(p.y===0&&dist<.438&&c.until<t&&hypot(vx,vz)>.64){
  let force=1.56+min(3,hypot(vx,vz)*.71)
  c.vx=dx*force/max(.1,dist);c.vz=dz*force/max(.1,dist);c.until=t+.42
  hit(1983,.28,.079,'triangle');hit(900,.18,.063,'noise',.055);hit(1312,.21,.041,'triangle',.168)
@@ -927,7 +987,294 @@ function kickCans(dt){
  }
 }
 
-let ac,master,reverb,white,buzz,wind,flow,drone,mute=false,nextBell=0,nextDrip=0,nextMusic=0
+// Lower concourse. Entrance is in the south hall, looking away from the pool.
+const B=-level, underWet=[],streetMeshes=scene.children.slice(), firstBelow=scene.children.length
+const lime=0xc3c6b6, rust=0x865344, patina=0x42625b, old=0xa8a493
+function slab(x,z,w,d,color=0x999288){box(x,B-.124,z,w,.248,d,color,0)}
+function wallB(x,z,w,d,c=lime,k=2){box(x,B+2.02,z,w,4.04,d,c,k,true)}
+function rubble(x,z,r,n=26){
+ for(let i=0;i<n;i++){
+ const s=R(.034,.25)*r
+ ball(x+R(-.75,.75)*r,B+.24*s,z+R(-.93,.93)*r,s,s*.72,s*R(.78,1.58),pick([0x918479,0xafa696,0x786c63,0x737573]),2,[rand(),i*.765,rand()],rock)
+ }}
+function dangling(x,z,top,len){
+ let pts=[]
+ for(let i=0;i<=12;i++)pts.push(V(x+.135*sin(i*.57),top-len*i/12,z+.058*cos(i*1.17)))
+ put(new T.TubeGeometry(new T.CatmullRomCurve3(pts),18,.012,5,false),0,0,0,1,1,1,black,3)
+}
+function cabinet(x,z,w=1.6,d=.84){
+ counter(x,B,z,w,d)
+ for(let j of [-1,1]){
+ box(x+w*.24*j,B+.527,z+d*.507,w*.45,.674,.053,0x714938,2)
+ box(x+w*.074*j,B+.68,z+d*.51+.034,.044,.145,.041,steel,3)
+ }}
+function tubeLight(x,z,y,live=true){
+ box(x,y,z,.69,.084,1.29,iron,3)
+ for(let j of [-1,0,1])box(x+.192*j,y-.052,z,.098,.053,1.14,live?0xb9dfda:0xc7cdbd,live?15:3)
+ for(let i=-3;i<=3;i++)box(x,y-.089,z+i*.156,.664,.035,.016,steel,3)
+}
+function direction(x,y,z,title,small,yaw=PI,w=3.3){
+ box(x,y,z,w+.13,.86,.18,0x25312f,3)
+ board(x,y,z+.1*cos(yaw),w,.758,sign(title,'#154b45','#f5e9ba',small),yaw,17)
+}
+direction(-5,2.89,19.49,'B1   ↓   地下商街','梅 雨 百 货    /    南 口')
+for(let j of [-1,1]){
+ let x=-5+j*1.81
+ rail(x,0,23.49,8,true)
+ box(x,B+2,23.5,.19,4.09,8.1,0xa5a493,2,true)
+ box(x,B+.75,23.5,.21,1.5,8.1,patina)
+ rod([x-j*.14,.93,19.5],[x-j*.14,B+.93,27.5],.063,iron)
+ for(let i=0;i<9;i++)rod([x-j*.14,-i*.575,19.5+i],[x-j*.14,.94-i*.575,19.5+i],.031,rust)
+}
+rail(-5,0,27.57,3.6)
+for(let i=0;i<32;i++){
+ let z=19.625+i*.25,y=-level*(i+1)/32
+ box(-5,y-.092,z,3.54,.184,.252,0xaca69b)
+ box(-5,y+.004,z-.104,3.48,.018,.035,0xc19f58,3)
+ if(i%2===0)for(let j=0;j<4;j++)ball(-6.37+R(-.24,.24),y+.039,z,.137,.091,R(.07,.18),old,2,[rand(),rand(),rand()],rock)
+}
+box(-5,B+1.86,19.46,3.6,3.75,.18,old,2,true)
+direction(-5,B+2.61,28.04,'出口   ↑   一楼南厅','S O U T H    H A L L',0)
+board(-5,B+2.61,27.937,3.3,.758,sign('B1    ←   北街','#154b45','#f5e9ba','照 相    •    音 像    •    服 装'),PI,17)
+direction(-5,B+1.79,31.21,'←   陇南地下商场','原 三 号 防 空 洞    /    1 9 9 6',PI,3.64)
+direction(0,B+2.68,20.39,'北街   ↑   老广播室','照 相    •    服 装    •    音 像',0,3.78)
+for(let x of [-6.1,-3.9])rod([x,3.29,19.49],[x,4.19,19.49],.025,iron)
+flush()
+const stairMeshes=scene.children.slice(firstBelow)
+const firstBasement=scene.children.length
+// Continuous slab above the old arcade, independent of street level culling.
+box(0,-.537,-6.31,19.7,.164,51.58,0x464848)
+box(3.36,-.537,25.48,13.1,.164,12.12,0x494948)
+box(-8.35,-.537,25.48,3.07,.164,12.12,0x494948)
+box(-5,-.537,29.61,3.65,.164,4.2,0x494948)
+for(let x of [-3.87,3.87])rod([x,B+3.69,-30.6],[x,B+3.69,-23.18],.094,rust)
+box(0,B+3.25,-23,3.45,1.45,.22,old)
+board(0,B+2.31,-22.879,1.1,.251,sign('●  录 音 中','#812519'),0,17)
+slab(0,11.25,19.4,40.5)
+wallB(0,31.57,19.6,.21)
+for(let j of [-1,1]){
+ wallB(j*9.68,11.25,.22,40.5)
+ wallB(j*5.65,-9.04,8.05,.39,old)
+ box(2.87*j,B+1.82,21.45,.48,3.68,.58,old,1,true)
+ box(2.87*j,B+.54,21.45,.53,1.08,.63,patina)
+ for(let i=0;i<5;i++){
+ const z=16-5*i,x=2.69*j
+ wallB(j*6.16,z+2.5,6.98,.16,old)
+ if(i===4)wallB(j*6.16,z-2.5,6.98,.16,old)
+ const open=(j===1&&i%2===0)||(j===-1&&i===2)
+ const label=j===1?['海鸥照相馆','大众钟表','南方文具','舒雅鞋店','小波音像']:['虹口羊毛衫','七彩发屋','兰心裁缝铺','红宝石冷饮','新潮童装']
+ let tint=['#872e2d','#355753','#2b4f56','#794432','#273969'][i]
+ box(x,B+2.75,z,.34,.77,4.99,0xd4c5a8,2)
+ board(j*2.51,B+2.72,z,3.2,.711,sign(label[i],tint,'#ffdfaa','陇 南 商 场     /     北 街'),-j*PI/2,open?17:7)
+ for(let k of [-1,1]){
+ const dz=z+1.71*k
+ box(x,B+1.16,dz,.115,2.32,1.49,0x2b4946,8,'metal')
+ box(x-j*.081,B+1.19,dz,.028,.09,1.45,steel,3)
+ for(let v of [-.736,.736])box(x-j*.097,B+1.19,dz+v,.09,2.38,.055,steel,3)
+ if(i%2===0)board(x-j*.127,B+1.52,dz,.57,.83,emblem,-j*PI/2)
+ box(x-j*.119,B+1.25,z+2.47*k,.24,2.5,.211,i%2?0xbeb7a4:0x9b4236)
+ }
+ if(!open){
+ box(x,B+1.16,z,.15,2.33,1.99,iron,3,'metal')
+ board(x-j*.088,B+1.16,z,1.956,2.29,shutter,-j*PI/2)
+ for(let v of [-.121,.121])rod([x-j*.159,B+.92,z+v],[x-j*.159,B+1.43,z+v],.022,steel)
+ }else{
+ for(let v of [-1,1]){
+ box(j*6.78,B+.94,z+v*1.97,4.67,1.88,.719,0x695747,2,'wood')
+ for(let b=0;b<4;b++)box(j*6.78,B+.39+b*.45,z+v*1.58,4.72,.054,.286,0xcca978)
+ for(let n=0;n<27;n++)box(j*R(4.6,8.65),B+.553+.45*floor(rand()*3),z+v*1.48,R(.061,.221),.27,.184,pick([0x4b797c,0xaa7164,0xb2a88b,0x856b55]))
+ }
+ cabinet(j*6.97,z,1.02,2.22)
+ board(j*9.527,B+1.73,z,2.09,.51,sign(label[i],tint),-j*PI/2)
+ tubeLight(j*5.72,z,B+3.05,false)
+ }
+ }
+}
+// Broken panel ceiling and exposed conduit
+for(let j of [-1,1]){
+ rod([j*1.52,B+3.69,-8.88],[j*1.52,B+3.69,30.54],.121,rust)
+ rod([j*1.28,B+3.81,-8.88],[j*1.28,B+3.81,30.54],.061,old)
+}
+for(let k=0;k<31;k++){
+ let z=21.23-k
+ box(0,B+3.15,z,5.39,.042,.043,steel,3)
+ for(let j=-2;j<=2;j++){
+ let x=j*1.061
+ box(x-.531,B+3.149,z-.5,.041,.046,1,steel,3)
+ let u=rand()
+ if(u>.23)box(x,B+3.155,z-.51,1.03,.036,.96,pick([0xb2aca0,0x999482,0xb9b3a6]))
+ else if(u<.052)box(x,B+2.842,z-.52,1.028,.039,.951,old,2,false,[R(-.95,.95),.04,.073])
+ else if(u<.104)dangling(x,z-.46,B+3.723,R(.81,1.89))
+ }
+}
+for(let i=0;i<10;i++)tubeLight(0,16-i*2.5,B+3.07,i%4===0)
+for(let z of [24,28])tubeLight(1.2,z,B+3.64,z===28)
+for(let [x,z] of [[7,25],[5,24],[1.76,10],[-1.86,1.3],[1.83,-6.91]]){
+ cabinet(x,z,1.17,.74);rubble(x,z+.68,.63)
+}
+for(let i=0;i<82;i++){
+ let z=R(-8.49,21.91),x=pick([-1,1])*R(1.48,2.34)
+ if(i%6===0)rubble(x,z,.67,11)
+ box(x,B+.014,z,R(.16,.69),.024,R(.2,.78),pick([0xc5bdaa,0x776558,0x766c58]),2,false,[.025,rand()*tau,.019])
+}
+for(let i=0;i<27;i++){
+ let z=R(-8,28),x=R(-1.93,1.99),r=R(.49,1.32);underWet.push({x,z,r})
+ board(x,B+.004,z,r,r,crack,rand()*tau,2,-PI/2)
+}
+for(let j=0;j<4;j++)box(-2.2,B+.47,10+j*.08,.06,1.16,1.26,0xa7a596,2,false,[.07,.17,-.41])
+// Sliding gate and its keypad.
+box(0,B+3.31,-9,3.64,1.58,.44,old)
+for(let j of [-1,1])box(j*1.55,B+1.31,-9,.31,2.63,.49,patina,3,true)
+box(1.54,B+1.39,-8.66,.434,.61,.24,iron,3)
+for(let i=0;i<9;i++)box(1.44+i%3*.099,B+1.46-.103*floor(i/3),-8.523,.073,.065,.028,0xbeb599)
+box(1.54,B+1.58,-8.525,.281,.064,.026,0xe15229,5)
+direction(0,B+2.79,-8.64,'三号洞    ·    广播室','凭 柜 号 入 内',0,3.17)
+const doorBlock={x:0,y:B+1.26,z:-9,w:1.45,h:1.26,d:.136,sound:'metal'}
+colliders.push(doorBlock)
+flush()
+box(0,B+1.26,-9,2.9,2.52,.179,iron,3)
+board(0,B+1.26,-8.895,2.88,2.52,shutter)
+const gateIndex=scene.children.length
+flush()
+const gates=scene.children.slice(gateIndex)
+let lift=0
+function moveGate(dt){
+ lift=min(1,lift+dt*.59)
+ for(let obj of gates){obj.scale.y=1-lift*.98;obj.position.y=(B+2.52)*lift*.98}
+ doorBlock.y=B+1.26+lift*2.47
+}
+// The original passage is narrower than the shopping arcade.
+slab(0,-16,3.7,14.4,0x8e8276)
+for(let j of [-1,1]){
+ wallB(1.86*j,-16,.31,14.22,0x7d7973)
+ for(let i=0;i<160;i++){
+ let z=-9.4-(i%16)*.86,y=B+.094+floor(i/16)*.244
+ ball(j*1.708,y,z,R(.097,.225),R(.135,.264),R(.45,.71),pick([0x948982,0x796f65,0x796d62,0x9c9387]),2,[rand()*.09,0,rand()*.21],rock)
+ }
+}
+for(let i=0;i<24;i++){
+ let a=PI*(i+.5)/24,x=1.736*cos(a),y=B+1.83+1.736*sin(a)
+ box(x,y,-16,.19,.246,14.32,0x7c766d,2,false,[0,0,a])
+ for(let z=-9.59;z>-23;z-=2.15)box(x*.959,y-.079*sin(a),z,.12,.234,.109,0x504d47,3,false,[0,0,a])
+}
+for(let i=0;i<32;i++){
+ let z=R(-22.9,-9.7)
+ rubble(pick([-1,1])*1.24,z,.68,8)
+ box(0,B+.023,z,2.31,.047,.36,pick([0x716c65,0x87817a]),2,false,[.028,R(-.12,.12),0])
+}
+for(let z of [-10,-15,-20,-25,-30]){
+ box(0,B+3.31,z,.33,.12,.72,iron,3)
+ box(0,B+3.24,z,.25,.064,.62,0xffcc83,16)
+}
+slab(0,-26.98,10.3,8.1)
+for(let j of [-1,1]){
+ wallB(j*5.13,-26.98,.24,8.11,old)
+ wallB(j*3.42,-23,3.45,.24,old)
+ cabinet(j*3.94,-26.84,1.13,4.2)
+ for(let i=0;i<9;i++){
+ box(j*3.85,B+1.19,-28.51+i*.41,.69,.337,.335,i%2?wood:old)
+ }
+}
+wallB(0,-31.05,10.42,.31,0x9c9382)
+direction(0,B+2.29,-30.77,'梅雨百货广播站','一 九 九 六 • 陇 南 地 下 商 场',0,4.15)
+cabinet(0,-28.2,3.18,1.28)
+box(0,B+1.325,-28.05,1.43,.591,.55,0x5d4032,2,'wood')
+for(let j of [-1,1]){
+ rod([j*.514,B+1.35,-27.792],[j*.514,B+1.35,-27.732],.158,0x292521,2)
+ for(let i=-4;i<=4;i++)box(j*.514,B+1.35+i*.032,-27.728,.29-.005*i*i,.014,.017,0x998062,2)
+}
+for(let i=0;i<24;i++)box(-.26+i*.022,B+1.431,-27.738,.005,i%4===0?.056:.03,.008,black)
+box(0,B+1.42,-27.761,.574,.098,.038,0xf7bd72,15)
+for(let i=0;i<6;i++)box(-.206+.084*i,B+1.22,-27.742,.057,.133,.061,steel,3)
+rod([.36,B+1.62,-28],[.876,B+2.37,-28],.011,steel)
+spot(0,B+1.4,-27.69,'转动收音机旋钮','','tune',2.74)
+spot(.68,B+1.43,-8.71,'操作广播室卷帘门','','lock',2.6)
+spot(-1.487,B+1.51,-16.33,'查看旧搪瓷牌','','freq',2.4)
+board(-1.398,B+1.51,-16.33,1.43,.437,sign('FM　96.3','#2d5050','#ffdfa4','陇南地下商场   •   内部试播'),PI/2,17)
+for(let [j,z,id,title] of [[1,16,'photo','翻开取相袋'],[-1,6,'sew','查看量衣单'],[1,-4,'tape','拾起磁带盒']]){
+ let x=j*6.74
+ box(x,B+1.06,z,.413,.058,.571,0xffe5a8,15)
+ let doc={photo:['取相袋','1999.07.16','柜号 7','海鸥照相馆'],sew:['量衣单','1997.06.01','柜号 2','兰心裁缝铺'],tape:['转录回执','2001.06.30','柜号 4','小波音像']}[id]
+ board(x,B+1.097,z,.39,.537,voucher(...doc),-j*PI/2,7,-PI/2)
+ spot(x,B+1.11,z,title,'',id,2.63)
+ if(id==='photo'){
+ box(x,B+1.24,z+.67,.46,.391,.55,iron,3)
+ rod([x-.22,B+1.23,z+.67],[x-.45,B+1.23,z+.67],.131,black)
+ }
+ if(id==='sew'){
+ box(x,B+1.45,z+.69,.248,.17,.76,patina,3)
+ box(x,B+1.26,z+.991,.25,.41,.16,patina,3)
+ rod([x,B+1.06,z+.395],[x,B+1.43,z+.395],.021,steel)
+ }
+ if(id==='tape')for(let k=0;k<5;k++)box(x,B+1.062+.058*k,z+.65,.328,.052,.24,k%2?black:old,3)
+}
+spot(-1.98,B+1.5,20.83,'阅读商街沿革','','history',2.62)
+box(-2.04,B+1.43,20.43,1.11,2.21,.24,patina,3,true)
+function voucher(title,date,no,stamp){
+ return paint(384,512,g=>{
+ g.fillStyle='#d9c7a5';g.fillRect(0,0,384,512)
+ g.lineWidth=3;g.strokeStyle='#804737';g.strokeRect(11,12,362,489);g.textAlign='center';g.fillStyle='#6f3127'
+ g.font='bold 25px SimSun';g.fillText('上 海  ·  陇 南 地 下 商 场',192,56)
+ g.font='bold 43px SimSun';g.fillText(title,192,138)
+ g.fillRect(33,161,318,3)
+ g.font='bold 29px SimSun';g.fillText(date,192,224)
+ g.font='bold 48px SimSun';g.fillText(no,192,320)
+ g.font='24px SimSun';g.fillText(stamp,192,434)
+ g.beginPath();g.arc(266,402,63,0,tau);g.strokeStyle='#b33532aa';g.stroke()
+ for(let i=0;i<360;i++){g.fillStyle='rgba(81,65,36,.1)';g.fillRect(rand()*375,rand()*510,rand()*7,rand()*5)}
+ })
+}
+board(-2.04,B+1.5,20.567,.97,1.41,voucher('商街沿革','一九九六年五月','三号洞','北街 • 广播室'),0,17)
+flush()
+const subMeshes=scene.children.slice(firstBasement)
+// A letter left at customer service becomes visible once both melodies are restored.
+const letterStart=scene.children.length
+box(4.65,1.046,23.97,.446,.031,.292,0xffddb3,15)
+box(4.65,1.064,23.97,.408,.006,.011,0xad5242)
+ball(4.65,1.069,23.97,.042,.009,.042,0xc63829)
+flush()
+const envelopes=scene.children.slice(letterStart)
+spot(4.62,1.1,23.85,'拆开留在服务台的信','','summer',2.05)
+
+
+// Two slowly drifting banks of rain clouds. All weather is generated locally.
+const skyDome=new T.Mesh(new T.SphereGeometry(78,32,16),new T.ShaderMaterial({
+ side:T.BackSide,depthWrite:false,uniforms:U,
+ vertexShader:`varying vec3 ray;
+ void main(){ray=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);}`,
+ fragmentShader:`varying vec3 ray;
+ uniform sampler2D grain;uniform float time;
+ void main(){
+ vec3 d=normalize(ray);vec2 p=d.xz/(max(.06,d.y)+.19);
+ vec2 move=vec2(time*.002,time*.0012);
+ float fog=texture2D(grain,p*.33+move).r*.59+texture2D(grain,p*.82-move).r*.26+texture2D(grain,p*1.72+move).r*.15;
+ float veil=texture2D(grain,p*.18+move*.37).r;
+ vec3 col=mix(vec3(.085,.121,.151),vec3(.54,.64,.69),smoothstep(.26,.73,fog*.72+veil*.28));
+ gl_FragColor=vec4(mix(vec3(.43,.51,.53),col,smoothstep(.06,.86,d.y)),1.);
+ }`
+}))
+skyDome.frustumCulled=false;skyDome.renderOrder=10;scene.add(skyDome)
+const showers=new T.BufferGeometry(),rainPos=new Float32Array(6*2570)
+showers.setAttribute('position',new T.BufferAttribute(rainPos,3))
+const rainLines=new T.LineSegments(showers,new T.LineBasicMaterial({color:0xb8d3df,transparent:true,opacity:.175,depthWrite:false}))
+rainLines.frustumCulled=false;scene.add(rainLines)
+function weatherTick(sec){
+ let downstairs=camera.position.y<-.58
+ for(let obj of envelopes)obj.visible=p.broadcast&&complete()&&!downstairs
+ rainLines.visible=!downstairs
+ for(let obj of subMeshes)obj.visible=downstairs||camera.position.z>10
+ for(let obj of streetMeshes)obj.visible=!downstairs||camera.position.z>17
+ if(downstairs)return
+ for(let i=0;i<rainPos.length;i+=6){
+ let x=9.6*sin(i*191.13),z=17.45*cos(i*113.014)
+ let y=22-((sec*(7.7+1.6*sin(i))+i*.367)%22)
+ if((abs(z+9)<1.61&&y<12.83)||(hypot(abs(x)-6.07,z+14.58)<3.98&&y<18.6)||(x< -7.35&&abs(z)<8&&y<14.8))y=30
+ rainPos[i]=x;rainPos[i+1]=y;rainPos[i+2]=z;rainPos[i+3]=x+.014;rainPos[i+4]=y+.183;rainPos[i+5]=z+.013
+ }
+ showers.attributes.position.needsUpdate=true
+}
+
+let drizzle,ac,master,reverb,white,buzz,wind,flow,drone,mute=false,nextBell=0,nextDrip=0,nextMusic=0
 function soundOn(){
  if(ac){ac.resume();return}
  ac=new AudioContext();master=ac.createGain();master.gain.value=mute?0:.57;master.connect(ac.destination)
@@ -946,7 +1293,7 @@ function soundOn(){
  g.gain.value=0;g.connect(p);p.connect(master);s.start()
  return {gain:g.gain,pan:p.pan,freq:s.frequency||b.frequency}
  }
- buzz=loop(440,0,'triangle');wind=loop(430,.72);flow=loop(1990,.62);drone=loop(53,0,'sine')
+ drizzle=loop(3450,.56);buzz=loop(440,0,'triangle');wind=loop(430,.72);flow=loop(1990,.62);drone=loop(53,0,'sine')
 }
 function hit(f,d,v,type='sine',delay=0,pan=0,end=f,echo=true){
  if(!ac)return
@@ -988,12 +1335,18 @@ function ambience(t,p,yaw){
  if(!ac)return
  let now=ac.currentTime,dist=(x,y,z)=>hypot(x-p.x,y-p.y,z-p.z),pan=(x,z)=>((x-p.x)*cos(yaw)-(z-p.z)*sin(yaw))/max(1,hypot(x-p.x,z-p.z))
  let edge=abs(hypot(p.x/rx,(p.z-pondZ)/rz)-1)*6
- let vol=Math.exp(-.52*(edge+max(0,p.y-1.8)))
+ let low=clamp((1.61-p.y)/3.9)
+ drizzle.gain.setTargetAtTime((.041+.011*sin(t*.39))*(1-.97*low)/(1+.23*max(0,abs(p.x)-9,abs(p.z)-17)),now,.38)
+ let vol=(1-low)*Math.exp(-.52*(edge+max(0,p.y-1.8)))
  buzz.gain.setTargetAtTime(vol*(.014+.009*sin(t*2.41)),now,.09)
  buzz.pan.setTargetAtTime(.88*sin(t*1.36),now,.12);buzz.freq.setTargetAtTime(470+44*sin(t*4)+19*sin(t*13),now,.026)
- wind.gain.setTargetAtTime(.063+.021*sin(t*.36),now,.25)
- flow.gain.setTargetAtTime(.12*U.pool.value/(1+dist(0,1,3)*.19),now,.17)
- drone.gain.setTargetAtTime(.014+.036*clamp((max(abs(p.z)-16,abs(p.x)-8))/6),now,.18)
+ wind.gain.setTargetAtTime((.063+.021*sin(t*.36))*(1-.84*low),now,.25)
+ flow.gain.setTargetAtTime(.12*(1-low)*U.pool.value/(1+dist(0,1,3)*.19),now,.17)
+ drone.gain.setTargetAtTime(.014+low*.049+.036*clamp((max(abs(p.z)-16,abs(p.x)-8))/6),now,.18)
+ if(low>.74){
+ if(t>nextDrip){let side=R(-1,1);plop(side,.092);hit(614,.61,.025,'sine',.31,-side);nextDrip=t+R(1.42,4.2)}
+ return
+ }
  if(t>nextBell){
  let d=dist(14,7,2),v=.117/(1+.053*d*d)
  glass(pick([1175,1320,1568]),v,0,pan(14,2));glass(1975,v*.59,.173,pan(14,2));nextBell=t+R(3,6)
@@ -1006,10 +1359,136 @@ function ambience(t,p,yaw){
  if(U.pool.value&&t>nextMusic){melody(1/(1+dist(0,1,3)*.085));nextMusic=t+34}
 }
 
-const player={x:.16,z:14.18,y:0,yaw:.014,pitch:.066,f:0,ramp:-1,light:false,found:[]},keys={},saveId='meiyu-walk-v3'
+const pages={
+ summer:['雨季来信','2001 年 7 月 16 日　／　致陈师傅','爸：\n今天我回来了。楼下的灯还亮着。你最后那段广播，我从头听到了尾。\n\n小时候我每次故意跟你走散，都是想听你在喇叭里叫我。整条街的人都回头看我，只有你不知道我就躲在裁缝铺。\n\n照片我取走了。你看，发黄的那一角，还有我攥着你袖子的手。\n\n小满　留在一楼服务台'],
+ history:['陇南地下商场沿革','1996 年 5 月　/　开市纪念','三号防空洞改成商场时，工人把旧洞壁留在北端。上面盖起百货大楼以后，洞里的广播室仍管着两层的喇叭。\n\n附在玻璃里的便条写着，老陈整理广播室时，把女儿的三件东西分别寄存在照相馆、裁缝铺和音像店。\n\n开门用的三个数，就是三张单据上的柜号。按落款日期，先早后晚。'],
+ photo:['海鸥照相馆 · 取相袋','1999 年 7 月 16 日　／　柜号 7','陈师傅父女，彩色五寸，加洗一张。\n\n小满站在中庭水池边，把木筷子举得老高。爸爸穿着刚发的白衬衫，蹲在她旁边。两个人都没看镜头。\n\n背面铅笔字：师傅说，照着她举筷子的样子，给池里那只橘色青蛙也做一根指挥棒。'],
+ sew:['兰心裁缝铺 · 量衣单','1997 年 6 月 1 日　／　柜号 2','童装，鹅黄色雨披一件。袖口放长两寸。\n\n老陈今天又托我看一会儿小满。他去洞里修喇叭，她坐在脚踏机边上，拿一根木筷子指挥我踩拍子。\n\n她问，下次要是走散了，能不能让爸爸在大喇叭里喊她的小名？'],
+ tape:['小波音像 · 转录回执','2001 年 6 月 30 日　／　柜号 4','委托人：陈师傅。转录内容：歇业前的最后一段寻人广播。\n\n磁带已经起霉。备份留在老广播室，拱道左墙还有一块搪瓷牌，上面写着当年的试播频率。\n\n陈师傅说，楼上还有三处试音点。等她回来的时候，让她自己开一次喷泉。'],
+ freq:['旧洞道 · 搪瓷牌','内部试播　／　FM 96.3 MHz','漆已经掉了一半，背面还刻着一行字。\n\n「小满，往北走到底。我在红灯下面等你。」\n\n牌子下方有一排铅笔画的身高线，最后一条离地一米三。'],
+ letter:['没有播完的寻人启事','2001 年 6 月 30 日　／　16 时 40 分','“穿黄色雨披的陈小满小朋友，听到广播，请到一楼许愿池边……”\n\n磁带停了一下。远处有人笑起来。\n\n“爸爸，我都这么大啦。”\n\n“那就最后喊一遍。明天起，爸爸也不用再来上班了。”\n\n一声轻响。小满拿起了那根木筷子。']
+}
+let panel='',codeEntry='',fromJournal=false,feedback=''
+const collected=()=>['photo','sew','tape'].filter(id=>p.notes.includes(id)).length
+function mission(){
+ if(p.notes.includes('summer'))return '雨季来信已读。你可以自由探索，或重读旧物。'
+ if(p.broadcast)return '广播已修复。'+(complete()?'一楼南厅，服务台上多了一封信。':'回到中庭，找齐三处试音点。')
+ if(p.unlocked)return '穿过北端拱道，找出旧广播的试播频率。'
+ if(collected()===3)return '三张单据已齐，前往北端卷帘门。'
+ return '在北街的照相馆、裁缝铺、音像店找三张单据。'
+}
+function goSouth(){
+ begin()
+ Object.assign(p,{x:-5,z:15.55,f:0,ramp:-1,y:0,yaw:PI,pitch:-.117})
+ message('一楼南厅　·　沿台阶下到 B1，按 F 开灯，按 J 翻阅手记。',5)
+ save()
+}
+$('south').onclick=goSouth
+function panelOpen(id){
+ stopMove();mode='archive';panel=id;feedback='';codeEntry='';fromJournal=false
+ if(document.pointerLockElement)document.exitPointerLock()
+ $('hud').hidden=true;$('archive').hidden=false
+ if(pages[id]&&!p.notes.includes(id))p.notes.push(id)
+ hit(1715,.25,.073,'noise',0,0,519)
+ save();paintPanel()
+}
+function panelClose(){
+ $('archive').hidden=true;panel='';save();begin()
+}
+function paintPanel(){
+ const body=$('paper'),button=(id,msg)=>'<button data-do="'+id+'">'+msg+'</button>'
+ let title='',html='',tag='B1　/　陇南地下商场'
+ if(pages[panel]){
+ let [name,date,words]=pages[panel]
+ title=name
+ html='<p class="ink">'+date+'</p><p>'+words+'</p>'
+ if(panel==='summer'){tag='1F　/　顾客服务中心';html+='<div id="record">雨季来信　·　完</div>'}
+ else if(panel==='letter')html+='<div id="record">▶　磁带结束　　　'+(complete()?'去一楼南厅服务台，那里有一封信。':'楼上的指挥家还在等你。')+'</div>'
+ else html+='<small>已收录手记　·　柜台单据 '+collected()+' / 3</small>'
+ }else if(panel==='journal'){
+ title='雨季手记';tag='梅雨百货　 /　 '+place()
+ html='<p>'+mission()+'</p><p class="ink">柜台单据　'+collected()+' / 3　　'+(p.unlocked?'北门已开':'北门未开')+'</p>'
+ html+=p.notes.map((id,i)=>button(id,(i+1)+'　'+pages[id][0])).join('<br>')||'<p>还没有收录旧物。到一楼南厅，沿 B1 标牌下楼。</p>'
+ html+='<p><small>数字键翻阅　·　按 M 查看导览，J 收起手记</small></p>'
+ }else if(panel==='lock'){
+ title='广播室 · 三位柜号'
+ html='<p>把三张单据按日期从早到晚排列，依次输入柜号。</p>'
+ html+='<p class="ink">'+['photo','sew','tape'].map(id=>p.notes.includes(id)?pages[id][1]:'缺少　'+pages[id][0]).join('<br>')+'</p>'
+ html+='<output>'+codeEntry.padEnd(3,'_').split('').join('　')+'</output><div id="keys">'+['1','2','3','4','5','6','7','8','9','退格','0','确认'].map(v=>button(v,v)).join('')+'</div><small>'+(feedback||'数字键输入，Enter 确认')+'</small>'
+ }else if(panel==='tune'){
+ title='梅雨百货 · 旧收音机'
+ html='<p>灯丝还亮着。转动旋钮，重新接收歇业那天下午的寻人广播。</p><output>FM　'+(p.fm/10).toFixed(1)+'　MHz</output><div id="dial"><i style="left:'+((p.fm-880)/2)+'%"></i></div><div id="bar"><b style="width:'+signal()*100+'%"></b></div><p>'+button('left','◀  0.1')+button('right','0.1  ▶')+button('listen','收听　↵')+'</p><p class="ink">'+(feedback||(p.notes.includes('freq')?'搪瓷牌上写着 FM 96.3 MHz。':'线索在拱道西侧的搪瓷牌上。'))+'</p><small>← → 微调　·　↑ ↓ 调整 1 MHz　·　Enter 收听</small>'
+ }
+ body.innerHTML='<header>'+tag+button('close','收起 ×')+'</header><h2>'+title+'</h2>'+html+'<footer><span>E / Esc　返回</span>'+button('journal','J　雨季手记')+'</footer>'
+}
+function signal(){return 1/(1+abs(p.fm-963)*.55)}
+function panelKey(k){
+ if(k==='KeyM'){$('archive').hidden=true;panel='';wasPlaying=true;save();pause(true);return}
+ if(k==='KeyJ'||k==='journal'){
+ if(panel==='journal'){panelClose();return}
+ panel='journal';paintPanel();return
+ }
+ if(['Escape','KeyE','close'].includes(k)){
+ if(fromJournal&&pages[panel]){fromJournal=false;panel='journal';paintPanel();return}
+ panelClose();return
+ }
+ k=k.replace(/^(Digit|Numpad)/,'')
+ if(panel==='journal'){
+ const id=pages[k]?k:p.notes[Number(k)-1];if(!id||!p.notes.includes(id))return
+ fromJournal=true;panel=id
+ }else if(panel==='lock'){
+ if(/^\d$/.test(k)&&codeEntry.length<3){codeEntry+=k;feedback='';hit(511+Number(k)*41,.107,.061)}
+ if(k==='Backspace'||k==='退格')codeEntry=codeEntry.slice(0,-1)
+ if(k==='Enter'||k==='确认'){
+ if(collected()!==3)feedback='登记未齐。先找齐三张单据。'
+ else if(codeEntry==='274'){
+ p.unlocked=true;panelClose();hit(142,.41,.17,'triangle');hit(381,2.2,.53,'noise',.18,0,94)
+ message('卷帘门正在升起。沿拱道往北走，留意左侧的旧搪瓷牌。',5)
+ return
+ }else{feedback='锁没有弹开。先后顺序看日期，输入的是柜号。';codeEntry='';hit(107,.4,.154,'triangle')}
+ }
+ }else if(panel==='tune'){
+ let d=({left:-1,right:1,ArrowLeft:-1,ArrowRight:1,ArrowUp:10,ArrowDown:-10})[k]
+ if(d){
+ p.fm=clamp(p.fm+d,880,1080);feedback=''
+ hit(2690,.23,.105*(1-signal()),'noise');hit(659,.28,.083*signal())
+ }
+ if(k==='Enter'||k==='listen'){
+ if(p.fm===963){
+ p.broadcast=true;U.memory.value=1;panelOpen('letter');melody(.77);return
+ }
+ hit(2133,.43,.146,'noise');feedback=signal()>.25?'琴声时断时续，再微调一点。':'只有沙沙的电流声。'
+ }
+ }
+ paintPanel()
+}
+$('paper').onclick=e=>{if(e.target.dataset.do)panelKey(e.target.dataset.do)}
+function b1Map(g,rect,label){
+ rect(0,0,48,64,'#d1c9b1')
+ rect(0,25,19,13,'#fcf4dc');rect(0,6,5.4,26,'#fcf4dc')
+ for(let j of [-1,1])for(let i=0;i<5;i++){
+ let open=j>0&&i%2===0||j<0&&i===2
+ rect(j*6.25,16-5*i,6.9,4.65,open?'#fcf4dc':'#bbb49e')
+ }
+ rect(0,-15,3.44,16,'#fcf4dc');rect(0,-27,10.3,8,'#fcf4dc')
+ rect(0,-7.6,4.8,3,'#fcf4dc');rect(0,-9,4,.6,p.unlocked?'#77a77a':'#b95030')
+ rect(-5,23.5,3.6,8,'#698879');label(-5,24,'↑','#fff')
+ label(-14,23,'1F 南厅');label(14,-27,'广播室');label(-12,-16,'三号洞')
+ label(10,-10,p.unlocked?'北门已开':'北门')
+ for(let [x,z,id,name] of [[6.7,16,'photo','照相馆'],[-6.7,6,'sew','裁缝铺'],[6.7,-4,'tape','音像店']]){
+ label(x*2.25,z,name)
+ label(x,z,p.notes.includes(id)?'✓':'○','#9d4427')
+ }
+ label(12,27,'南口大厅')
+ $('tasks').innerHTML='<small>地下篇　 /　 雨季来信</small><h3>停播的寻人启事</h3><p>'+mission()+'</p><p>已收录单据　'+collected()+' / 3</p><p>沿商街向北。打开手电筒，进店靠近柜台，按 E 调查。按 J 可以重读已找到的旧物。</p><small>从南口大厅沿楼梯返回 1F</small>'
+ $('legend').textContent='▲ 当前位置　　↑ 北　　○ 旧物'
+}
+
+const player={x:.16,z:14.18,y:0,yaw:.014,pitch:.066,f:0,ramp:-1,light:false,found:[],notes:[],fm:950,unlocked:false,broadcast:false},keys={},saveId='meiyu-walk-v3'
 let mode='menu',played=false,drag=false,locked=false,wasPlaying=false,hud=true,t=0,last=0,stepDist=0,stride=0,vx=0,vz=0,impact=0,zone='',noticeUntil=0,zoneUntil=0,active=null,lastBump=-1,restored=null
 const p=player, IDs=['frog','game','bell'], complete=()=>IDs.every(a=>p.found.includes(a))
 try{restored=JSON.parse(localStorage.getItem(saveId));if(!restored?.found||!Number.isFinite(restored.x))restored=null}catch{}
+if(restored&&!restored.notes&&restored.f===0&&stairOpening(restored.x,restored.z,.4))Object.assign(restored,{x:-5,z:17,y:0,yaw:PI,pitch:-.23,ramp:-1})
 function save(){if(played)try{localStorage.setItem(saveId,JSON.stringify(p))}catch{}}
 function message(s,time=3){$('note').textContent=s;noticeUntil=t+time;$('note').hidden=false}
 function stopMove(){for(let k in keys)keys[k]=false;vx=vz=0;drag=false}
@@ -1022,12 +1501,12 @@ function pause(map=false){
  if(played){$('start').innerHTML='继续探索 <span>→</span>';$('restart').hidden=false;$('story').innerHTML=place()+'<br>试音记录　'+p.found.length+' / 3　 ·　 已暂停'}
 }
 function begin(reset=false){
- if(!played&&restored)Object.assign(p,restored)
+ if(!played&&restored){Object.assign(p,restored);if(p.unlocked)moveGate(2);U.memory.value=+p.broadcast}
  if(reset)Object.assign(p,{x:.16,z:14.18,y:0,yaw:.014,pitch:.066,f:0,ramp:-1})
  mode='run';wasPlaying=false;zone='';stopMove()
  $('menu').hidden=$('booklet').hidden=true;$('hud').hidden=!hud
  soundOn()
- if(!played&&!restored)message('靠近物件按 E 互动　·　M 查看导览　·　暗处按 F 打开手电筒',5)
+ if(!played&&!restored)message('回头前往南厅 B1　·　M 查看导览　·　F 手电筒',5)
  played=true
  try{canvas.requestPointerLock()?.catch(()=>message('按住鼠标拖动环视，或用方向键转头。',4))}catch{}
 }
@@ -1052,6 +1531,7 @@ window.onblur=()=>{if(mode==='run')pause()}
 window.onpagehide=save
 window.onkeyup=e=>keys[e.code]=false
 window.onkeydown=e=>{
+ if(mode==='archive'){e.preventDefault();if(!e.repeat||e.code.startsWith('Arrow'))panelKey(e.code);return}
  if(e.repeat)return
  let k=e.code
  if(mode==='map'){if(['Escape','KeyM','KeyP'].includes(k))closeGuide();return}
@@ -1062,16 +1542,20 @@ window.onkeydown=e=>{
  if(k==='KeyF'){
  p.light=!p.light;hit(2600,.082,.15,'noise');hit(980,.061,.18,'noise',.066)
  }
+ if(k==='KeyJ')panelOpen('journal')
  if(k==='KeyE')interact()
  if(k==='KeyH'){hud=!hud;$('hud').hidden=!hud}
  if(k==='KeyC')photo()
 }
 function photo(){
  draw()
- let link=document.createElement('a');link.download='梅雨百货_'+(p.f+1)+'F_'+Date.now()+'.jpg';link.href=canvas.toDataURL('image/jpeg',.95);link.click()
+ let link=document.createElement('a');link.download='梅雨百货_'+(p.f<0?'B1':(p.f+1)+'F')+'_'+Date.now()+'.jpg';link.href=canvas.toDataURL('image/jpeg',.95);link.click()
  hit(1600,.149,.18,'noise');hit(600,.1,.2,'noise',.128);message('留影已拍下',1.4)
 }
 function place(){
+ if(p.f===0&&abs(p.x+5)<2.5&&p.z>15&&p.z<=19.5)return '1F　南厅 · 地下商街入口'
+ if(p.ramp===-2)return 'B1　南口楼梯'
+ if(p.f===-1)return 'B1　'+(p.z>18.5?'陇南地下商场':p.z< -23?'旧广播室':p.z< -9?'三号洞':abs(p.x)>2.6?(p.z>13?'海鸥照相馆':p.z>4?'兰心裁缝铺':p.z< -1?'小波音像':'南方文具'):'北街')
  if(p.ramp>=0)return '西侧 · 停运扶梯'
  let prefix=(p.f+1)+'F　'
  if(!p.f&&p.z<-22)return prefix+'海星游艺厅'
@@ -1082,11 +1566,15 @@ function place(){
  if(p.f===0&&abs(p.x)<10&&abs(p.z)<18)return prefix+(p.z<-8?'双塔广场':'中庭 · 许愿池')
  return prefix+(p.z>18?'南':p.z< -18?'北':p.x<0?'西':'东')+'回廊'
 }
+const defaultTasks=$('tasks').innerHTML,defaultLegend=$('legend').textContent
 function guide(){
+ $('tasks').innerHTML=defaultTasks;$('legend').textContent=defaultLegend
  $('check').innerHTML=['1F　许愿池 · 指挥蛙','1F　海星游艺厅 · 兑换台','2F　风铃汤屋 · 门前'].map((v,i)=>p.found.includes(IDs[i])?'<b>✓　'+v+'</b>':'○　'+v).join('<br>')
  let g=$('map').getContext('2d');g.clearRect(0,0,480,610);g.save();g.translate(240,305);g.scale(8.45,8.45)
  function rect(x,z,w,d,c){g.fillStyle=c;g.fillRect(x-w/2,z-d/2,w,d)}
  function label(x,z,s,c='#21534c',sz=2.16){g.font='bold '+sz+'px Microsoft Yahei';g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,z)}
+ if(p.f<0||p.ramp===-2)b1Map(g,rect,label)
+ else{
  rect(0,0,49,65,'#385953');rect(0,0,48,64,'#fbf5dd')
  for(let j of [-1,1]){
  rect(j*19.5,2,8.88,40,'#d6cdb2');for(let z=-18;z<22;z+=10)rect(j*19.5,z,9,.23,'#fbf5dd')
@@ -1103,11 +1591,18 @@ function guide(){
  g.beginPath();g.arc(o.x,o.z,1,0,tau);g.strokeStyle='#b44e25';g.lineWidth=.45;g.stroke()
  if(p.found.includes(o.id)){g.fillStyle='#b44e25';g.fill()}
  }
+ rect(-5,23.5,3.6,8,'#98704a');label(-5,23,'B1','#fff',1.65);label(-5,20,'↓','#fff',1.8)
+ }
  g.translate(p.x,p.z);g.rotate(-p.yaw);g.fillStyle='#163f40';g.beginPath();g.moveTo(0,-2.7);g.lineTo(1.16,.95);g.lineTo(0,.58);g.lineTo(-1.16,.95);g.closePath();g.lineWidth=.49;g.strokeStyle='white';g.stroke();g.fill();g.restore()
 }
 function interact(){
  if(!active){message('靠近物件，面向它再试试。',1.5);return}
  let {text,id}=active,was=complete()
+ if(id==='summer'&&!p.notes.includes('summer'))melody(.77)
+ if(pages[id]||id==='lock'||id==='tune'){
+ if(id==='lock'&&p.unlocked){message('卷帘门已经打开。');return}
+ panelOpen(id);return
+ }
  if(id==='pond'){
  let {x,z}=active;water.material.uniforms.drop.value.set(x,z,t);nextDrip=t+3.14
  hit(1935,.19,.071);plop(0,.19)
@@ -1121,7 +1616,7 @@ function interact(){
  else if(id==='radio')melody(.91)
  else if(id==='view'){glass(788);photo()}
  if(IDs.includes(id)&&!p.found.includes(id))p.found.push(id)
- if(!was&&complete()){nextMusic=t+.91;message('三声都响了。中庭的喷泉开始了最后一场演出。',6)}
+ if(!was&&complete()){nextMusic=t+.91;message(p.broadcast?'喷泉开演了。一楼南厅服务台上多了一封信。':'三声都响了。中庭的喷泉开始了最后一场演出。',6)}
  else if(was&&id==='frog'){nextMusic=t+.51;message('指挥棒落下，夏天又开始了。',4)}
  else message(text+(IDs.includes(id)?'　♫ '+p.found.length+' / 3':''),4)
  save()
@@ -1130,8 +1625,11 @@ function focus(){
  active=null
  const eye=camera.position,dir=camera.getWorldDirection(V())
  for(let o of spots){
+ if(o.id==='summer'&&!(p.broadcast&&complete()))continue
+ if(o.id==='book'&&p.broadcast&&complete()&&p.x<5.26)continue
+ if(o.id==='lock'&&p.unlocked)continue
  let v=V(o.x,o.y,o.z).sub(eye),d=v.length()
- if(d<o.range&&(dir.dot(v.normalize())>.53||d<1.15)){active=o;break}
+ if(d<o.range&&(dir.dot(v.normalize())>.53||d<1.15)){if(!active||d<hypot(eye.x-active.x,eye.y-active.y,eye.z-active.z))active=o}
  }
  if(!active&&!p.f&&p.ramp<0&&hypot(p.x/rx,(p.z-pondZ)/rz)<1.35){
  let x=p.x+dir.x*2.22,z=p.z+dir.z*2.22
@@ -1143,7 +1641,7 @@ function focus(){
 function moveAxis(x,z){
  let f=p.f,r=p.ramp
  // A flight can only be entered through one of its ends.
- if(r<0&&x>-9.65&&x< -7.79){
+ if(f>=0&&r===-1&&x>-9.65&&x< -7.79){
  if(p.z>=5&&z<5&&f<3)r=f
  else if(p.z<=-5&&z> -5&&f>0)r=f-1
  }
@@ -1152,9 +1650,21 @@ function moveAxis(x,z){
  if(z>=5){f=r;r=-1}
  else if(z<=-5){f=r+1;r=-1}
  }
- let y=r<0?f*level:(r+(.5-z/10))*level
- if(r<0){
+ if(r===-1&&abs(x+5)<1.8){
+ if(f===0&&p.z<=19.5&&z>19.5)r=-2
+ if(f===-1&&p.z>=27.5&&z<27.5)r=-2
+ }
+ if(r===-2){
+ if(abs(x+5)>1.47)return 'metal'
+ if(z<=19.5){f=0;r=-1}
+ if(z>=27.5){f=-1;r=-1}
+ }
+ let y=r===-2?-level*(z-19.5)/8:r<0?f*level:(r+(.5-z/10))*level
+ if(r===-1&&f<0){
+ if(stairOpening(x,z)||abs(x)>9.46||z< -30.82||z>31.29)return 'stone'
+ }else if(r===-1){
  if(!f){
+ if(stairOpening(x,z))return 'metal'
  if(hypot(x/(rx+.46),(z-pondZ)/(rz+.455))<1)return 'rim'
  if(x> -10.17&&x< -7.28&&z>-.48&&z<5)return 'metal'
  }else{
@@ -1175,7 +1685,7 @@ function walk(dt){
  let key=k=>keys[k]?1:0
  p.yaw+=(key('ArrowLeft')-key('ArrowRight'))*dt*1.88;p.pitch=clamp(p.pitch+(key('ArrowUp')-key('ArrowDown'))*dt*1.42,-1.39,1.39)
  let fw=key('KeyW')-key('KeyS'),side=key('KeyD')-key('KeyA'),s=(keys.ShiftLeft||keys.ShiftRight?4.82:2.64)/max(1,hypot(fw,side))
- if(p.ramp>=0)s*=.77
+ if(p.ramp!==-1)s*=.77
  const a=1-Math.exp(-dt*14)
  vx+=((cos(p.yaw)*side-sin(p.yaw)*fw)*s-vx)*a;vz+=((-cos(p.yaw)*fw-sin(p.yaw)*side)*s-vz)*a
  let x=p.x,z=p.z,steps=Math.ceil(dt/.013)
@@ -1192,12 +1702,12 @@ function walk(dt){
  let dist=hypot(p.x-x,p.z-z);stride+=dist;stepDist+=dist
  if(stepDist>.797){
  stepDist=0
- let wetStep=p.y===0&&wet.some(v=>hypot(p.x-v.x,(p.z-v.z)/.68)<v.r)
+ let wetStep=p.f<0&&underWet.some(v=>hypot(p.x-v.x,p.z-v.z)<v.r)||p.y===0&&wet.some(v=>hypot(p.x-v.x,(p.z-v.z)/.68)<v.r)
  step(p.ramp>=0||p.f===2&&abs(p.x)<10&&abs(p.z+9)<1.6?'metal':wetStep?'wet':'tile',s>3?1.15:.76)
  }
 }
 function update(dt){
- t+=dt;U.time.value=t;walk(dt);kickCans(dt)
+ t+=dt;U.time.value=t;if(p.unlocked&&lift<1)moveGate(dt);walk(dt);kickCans(dt)
  impact*=Math.exp(-dt*9);post.impact.value=impact
  let bob=min(1,hypot(vx,vz)*.32)
  camera.position.set(p.x,p.y+1.613+.031*bob*sin(stride*7.88)+.005*sin(t*1.75)-impact*.052,p.z)
@@ -1205,9 +1715,9 @@ function update(dt){
  U.flash.value=p.light?1:0;$('lamp').hidden=!p.light
  U.pool.value=complete()?min(1,U.pool.value+dt*.52):0
  U.power.value=p.found.includes('bell')?1:0;U.arcade.value=p.found.includes('game')?1:0
- animateGarden(t);ambience(t,camera.position,p.yaw);focus()
+ weatherTick(t);animateGarden(t);ambience(t,camera.position,p.yaw);focus()
  let name=place()
- if(name!==zone){zone=name;zoneUntil=t+3.3;$('place').textContent=name}
+ if(name!==zone){if(name==='1F　南厅 · 顾客服务中心'&&p.broadcast&&complete()&&!p.notes.includes('summer'))message('柜台左手边，压着一封写给陈师傅的信。',5);zone=name;zoneUntil=t+3.3;$('place').textContent=name}
  $('place').style.opacity=t<zoneUntil?1:0
  $('note').hidden=t>noticeUntil
 }
@@ -1225,7 +1735,7 @@ function loop(now){
  elapsed=0;samples=0
  }
  }
- else if(!frame||refresh){camera.position.set(p.x,p.y+1.61,p.z);camera.rotation.set(p.pitch,p.yaw,0,'YXZ');animateGarden(t);draw();refresh=false}
+ else if(!frame||refresh){camera.position.set(p.x,p.y+1.61,p.z);camera.rotation.set(p.pitch,p.yaw,0,'YXZ');weatherTick(t);animateGarden(t);draw();refresh=false}
  requestAnimationFrame(loop)
 }
 let refresh=true
