@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>梅雨百货 ｜ V1.1 · 雨季来信</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>梅雨百货 ｜ V1.1.1 · 雨季来信</title>
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#101719;color:#fff8df;font:15px/1.65 "Microsoft YaHei",sans-serif;user-select:none}
 [hidden]{display:none!important}#screen,#menu,#hud,#booklet{position:absolute;inset:0;width:100%;height:100%}
@@ -38,17 +38,58 @@ h2{font:700 26px SimSun,serif;letter-spacing:.14em;margin:0}article header{borde
 #bar{width:100%;height:5px;background:#a99d80;margin-top:8px}#bar b{display:block;height:100%;background:#437474}
 #menu main .line{flex-wrap:wrap;gap:12px}#south{border-bottom:1px solid #ffd789;color:#ffdc93}
 #south:hover{color:white}
+#menu{overflow:auto;padding:4.5vh 6vw;gap:20px;background:linear-gradient(90deg,#081d21ed,#091f22b8 28%,transparent 63%),linear-gradient(0deg,#06161be6,transparent 25%)}
+#menu h1{font-size:clamp(48px,min(6.9vw,10vh),105px)}
+#menu .story{margin:2.5vh 0;line-height:1.9;font-size:14px;letter-spacing:.1em}
+#story small{color:#ffdb94;font-size:13px}
+#choices{width:min(320px,86vw);display:grid;gap:2px}
+#choices button{padding:clamp(6px,1vh,13px) 17px;border:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f7e8c72b;color:#fff6df;transition:background .15s,padding .15s}
+#choices button span{color:#f7d89d;font:15px Consolas}
+#choices #start,#choices #start span{color:#152e2e}
+#choices #start{padding-block:12px;margin-bottom:4px}
+#choices button:hover:not(#start),#choices button:focus-visible:not(#start){background:#24403ce0;padding-left:24px}
+#saveBox{width:min(480px,94vw);padding:30px;background:#efe9d3;color:#1e3f3d;border:none;border-top:6px solid #a64b35;box-shadow:0 20px 80px #0006}
+#saveBox::backdrop{background:#091719b8;backdrop-filter:blur(5px)}
+#saveBox .slip{font-size:12px;color:#935135;letter-spacing:.08em;margin-bottom:14px}
+#saveBox p{line-height:1.9;white-space:pre-line}
+#saveBox button{padding:8px 13px;border:1px solid #1e3f3d65;letter-spacing:.04em}
+#saveBox button:disabled{opacity:.42;cursor:default}
+#saveBox button:enabled:hover{background:#1e3f3d;color:white}
+#saveBox #erase,#saveMsg{color:#96371f}
+#saveBox #commitSave,#saveBox #erase:enabled:hover{color:white;background:#943723}
+#saveBox footer{border-top:1px dashed #958768;padding-top:15px}
+#saveMsg{font-size:13px}
+#actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-height:660px){#menu{padding:3vh 5vw;gap:10px}#menu .story{margin:9px 0}#choices button,#choices #start{padding-block:5px}#menu .logo svg{width:32px}#menu footer button{padding-block:3px}}
 </style></head>
 <body>
 <canvas id="screen"></canvas>
 <div id="hud" hidden><i id="ret"></i><div id="place"></div><div id="lamp" hidden>◀ ▰　手电筒</div><div id="prompt" hidden></div><div id="note" hidden></div></div>
 <div id="menu">
-<header><div class="logo"><svg viewBox="-25 -25 50 50"><g id="petal"><ellipse cy="-14" rx="7" ry="10"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3"/></svg>梅雨百货　/　上海</div><div class="date">2001.07.16　 MON　 16:40</div></header>
+<header><div class="logo"><svg viewBox="-25 -25 50 50"><g id="petal"><ellipse cy="-14" rx="7" ry="10"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3"/></svg>上海　/　雨季来信　 V1.1.1</div><div class="date">2001.07.16　 MON　 16:40</div></header>
 <main><h1>梅雨百货</h1><div class="en">MEIYU DEPARTMENT STORE</div>
-<div class="story" id="story">V1.1　雨季来信<br>楼下的广播，还在找一个叫小满的孩子。</div>
-<div class="line"><button id="start" disabled>正在布置中庭…</button><button id="south">前往地下街入口</button><button id="guide">楼层导览</button><button id="restart" hidden>回到中庭</button></div></main>
+<div id="story" class="story"></div>
+<nav id="choices" aria-label="主菜单">
+<button id="start" disabled>正在布置中庭…</button>
+<button id="newGame" hidden>开始新游戏<span>＋</span></button>
+<button id="south">前往地下街入口<span>B1 ↓</span></button>
+<button id="restart" hidden>回到中庭<span>1F ↑</span></button>
+<button id="guide">楼层导览<span>◇</span></button>
+<button id="manage">存档管理<span>···</span></button>
+</nav></main>
 <footer><div id="controls"><span><kbd>WASD</kbd>移动</span><span>鼠标环视</span><span><kbd>Shift</kbd>快走</span><span><kbd>F</kbd>手电筒</span><span><kbd>E</kbd>互动</span><span><kbd>M</kbd>导览</span><span><kbd>J</kbd>手记</span><span><kbd>Esc</kbd>暂停</span></div>
 <div><button id="audioBtn">声音 开</button>　<button id="full">全屏</button></div></footer></div>
+<dialog id="saveBox" aria-labelledby="saveTitle">
+<div class="slip">梅雨百货　 /　 雨季来信　 ·　 V1.1.1</div>
+<h2 id="saveTitle">存档管理</h2><p id="saveSummary"></p>
+<div id="actions">
+<button id="backup">导出存档</button><button id="loadFile">导入存档</button>
+<button id="erase">重置全部进度</button>
+<input hidden type="file" id="picker" accept=".json,application/json">
+</div>
+<p role="status" id="saveMsg"></p>
+<footer><button id="cancelSave" autofocus>返回主菜单</button><button id="commitSave" hidden></button></footer>
+</dialog>
 <div id="booklet" hidden><article><header><h2>梅雨百货 · 楼层导览</h2><button id="close">合上　×</button></header>
 <div class="line"><canvas width="480" height="610" id="map"></canvas><section id="tasks"><small>SUMMER 2001　/　特别活动</small><h3>找回水池的三段旋律</h3>
 <p>靠近下方三处，面向物件按 E 试音。三声集齐，中庭的喷泉就会重新开演。</p><div id="check"></div>
@@ -1487,9 +1528,112 @@ function b1Map(g,rect,label){
 const player={x:.16,z:14.18,y:0,yaw:.014,pitch:.066,f:0,ramp:-1,light:false,found:[],notes:[],fm:950,unlocked:false,broadcast:false},keys={},saveId='meiyu-walk-v3'
 let mode='menu',played=false,drag=false,locked=false,wasPlaying=false,hud=true,t=0,last=0,stepDist=0,stride=0,vx=0,vz=0,impact=0,zone='',noticeUntil=0,zoneUntil=0,active=null,lastBump=-1,restored=null
 const p=player, IDs=['frog','game','bell'], complete=()=>IDs.every(a=>p.found.includes(a))
-try{restored=JSON.parse(localStorage.getItem(saveId));if(!restored?.found||!Number.isFinite(restored.x))restored=null}catch{}
-if(restored&&!restored.notes&&restored.f===0&&stairOpening(restored.x,restored.z,.4))Object.assign(restored,{x:-5,z:17,y:0,yaw:PI,pitch:-.23,ramp:-1})
-function save(){if(played)try{localStorage.setItem(saveId,JSON.stringify(p))}catch{}}
+// The existing save key remains valid for 1.0 and 1.1.
+const fresh=JSON.stringify(p), saveBox=$('saveBox'),canHome=cans.map(c=>[c.can.position.clone(),c.can.quaternion.clone()])
+let pending='',incoming=null,storageWarning=''
+function decodeSave(raw){
+ const obj=JSON.parse(raw),s=JSON.parse(fresh)
+ if(!obj||typeof obj!=='object'||!Array.isArray(obj.found))throw Error()
+ for(let field of Object.keys(s))if(Object.hasOwn(obj,field))s[field]=obj[field]
+ if(!['x','y','z','yaw','pitch','ramp','f'].every(k=>Number.isFinite(obj[k]))||
+ !Number.isInteger(s.f)||s.f< -1||s.f>3||!Number.isInteger(s.ramp)||s.ramp< -2||s.ramp>2||
+ abs(s.x)>23.58||abs(s.z)>31.58||abs(s.pitch)>1.4||abs(s.yaw)>1e7||
+ !['light','broadcast','unlocked'].every(k=>typeof s[k]==='boolean')||
+ !Number.isInteger(s.fm)||s.fm<880||s.fm>1080||
+ !Array.isArray(s.notes)||s.notes.some(id=>typeof id!=='string'||!Object.hasOwn(pages,id))||
+ s.found.some(id=>!IDs.includes(id))||s.notes.length>Object.keys(pages).length||s.found.length>3||
+ new Set(s.found).size!==s.found.length||new Set(s.notes).size!==s.notes.length)throw Error()
+ if(s.ramp===-2&&(abs(s.x+5)>1.47||s.z<19.5||s.z>27.5||![0,-1].includes(s.f)))throw Error()
+ if(s.ramp>=0&&(s.x< -9.57||s.x> -7.87||abs(s.z)>5||![s.ramp,s.ramp+1].includes(s.f)))throw Error()
+ const height=s.ramp===-2?-level*(s.z-19.5)/8:s.ramp<0?s.f*level:(s.ramp+(.5-s.z/10))*level
+ if(abs(height-s.y)>.01)throw Error()
+ if(!obj.notes&&s.f===0&&stairOpening(s.x,s.z,.4))Object.assign(s,{x:-5,z:17,y:0,yaw:PI,pitch:-.23,ramp:-1})
+ return s
+}
+try{
+ const raw=localStorage.getItem(saveId)
+ if(raw)restored=decodeSave(raw)
+}catch{storageWarning='无法读取本地进度。可在存档管理中导入备份。'}
+function save(){
+ if(!played)return
+ try{localStorage.setItem(saveId,JSON.stringify(p));storageWarning=''}
+ catch{storageWarning='浏览器未保存进度，请在存档管理中导出备份。'}
+}
+const currentSave=()=>played?p:restored
+function progress(s){
+ const floorName=s.ramp===-2?'南口楼梯':s.ramp>=0?'西侧扶梯':s.f===-1?'B1 地下商街':(s.f+1)+'F'
+ return floorName+'　·　试音 '+s.found.length+'/3　·　手记 '+s.notes.length+'/'+Object.keys(pages).length
+}
+function showMenu(){
+ const s=currentSave()
+ $('start').disabled=false
+ $('start').innerHTML=(s?'继续游戏':'开始新游戏')+' <span>→</span>'
+ $('restart').hidden=$('newGame').hidden=!s
+ $('story').innerHTML=s?'<small>'+(played?'已暂停':'上次探索')+'　 /　'+progress(s)+'</small><br>'+(s.notes.includes('summer')?'雨季来信已读。商场仍可自由探索。':s.broadcast?'地下广播已恢复。回到中庭听听吧。':'楼下的广播，还在找一个叫小满的孩子。'):'梅雨季，商场早已歇业。<br>楼下的广播，还在找一个叫小满的孩子。'
+ if(storageWarning)$('story').textContent=storageWarning
+}
+function manage(action=''){
+ pending=action
+ const s=currentSave()
+ $('saveSummary').textContent=s?progress(s)+'\n'+(s.unlocked?'北门已开':'北门未开')+'　 /　 '+(s.broadcast?'广播已修复':'广播未修复'):'还没有本地进度，可以导入之前导出的 JSON 存档。'
+ $('actions').hidden=!!action
+ $('backup').disabled=$('erase').disabled=!s
+ $('commitSave').hidden=!action
+ $('saveTitle').textContent=({new:'开始新游戏？',reset:'重置全部进度？',load:'导入这份存档？'})[action]||'存档管理'
+ $('commitSave').textContent=({new:'确认重新开始',reset:'确认清空进度',load:'确认导入'})[action]||''
+ $('cancelSave').textContent=action?'取消':'返回主菜单'
+ $('saveMsg').textContent=storageWarning||'存档仅保存在当前浏览器。换设备前请先导出。'
+ if(action==='load'){
+ $('saveSummary').textContent='即将导入　'+progress(incoming)
+ $('saveMsg').textContent=s?'确认后会覆盖当前进度。建议先导出备份。':'导入后可在主菜单选择继续游戏。'
+ }else if(action){
+ $('saveMsg').textContent='将清除当前位置、试音、手记和全部解谜进度。'+(action==='new'?'随后从一楼中庭重新开始。':'随后返回主菜单。')+'此操作无法撤销，建议先导出备份。'
+ }
+ if(!saveBox.open)saveBox.showModal()
+ $('cancelSave').focus()
+}
+$('manage').onclick=()=>manage()
+$('newGame').onclick=()=>manage('new')
+$('erase').onclick=()=>manage('reset')
+$('cancelSave').onclick=()=>saveBox.close()
+$('backup').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(currentSave(),null,2)],{type:'application/json'}))
+ a.download='梅雨百货-存档-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('loadFile').onclick=()=>$('picker').click()
+$('picker').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ try{
+ if(file.size>32768)throw Error()
+ incoming=decodeSave(await file.text())
+ if(saveBox.open)manage('load')
+ }catch{incoming=null;$('saveMsg').textContent='存档格式不正确，当前进度保持不变。'}
+}
+$('commitSave').onclick=()=>{
+ if(!pending)return
+ const next=pending==='load'?incoming:null,launch=pending==='new'
+ try{
+ if(next)localStorage.setItem(saveId,JSON.stringify(next))
+ else localStorage.removeItem(saveId)
+ }catch{$('saveMsg').textContent='浏览器禁止写入本地存储，当前进度未更改。';return}
+ // Suppress periodic and unload saves until the next play session.
+ played=false;restored=next;wasPlaying=false;pending='';incoming=null;storageWarning=''
+ saveBox.close()
+ stopMove();Object.assign(p,JSON.parse(fresh));hud=true
+ ac?.close();ac=null;master=null;nextBell=nextDrip=nextMusic=0
+ t=stride=stepDist=noticeUntil=zoneUntil=impact=0;lastBump=-1;active=null
+ lift=0;moveGate(0)
+ for(let k of ['pool','memory','power','arcade','flash'])U[k].value=0
+ U.frogTime.value=U.bellTime.value=-20;U.time.value=post.impact.value=0
+ water.material.uniforms.drop.value.set(0,3,-30)
+ cans.forEach((c,i)=>{c.can.position.copy(canHome[i][0]);c.can.quaternion.copy(canHome[i][1]);c.vx=c.vz=c.until=0})
+ refresh=true;showMenu()
+ if(launch){begin();save()}
+}
+
 function message(s,time=3){$('note').textContent=s;noticeUntil=t+time;$('note').hidden=false}
 function stopMove(){for(let k in keys)keys[k]=false;vx=vz=0;drag=false}
 function pause(map=false){
@@ -1498,7 +1642,7 @@ function pause(map=false){
  if(document.pointerLockElement)document.exitPointerLock()
  $('hud').hidden=true;$('menu').hidden=map;$('booklet').hidden=!map
  if(map)guide()
- if(played){$('start').innerHTML='继续探索 <span>→</span>';$('restart').hidden=false;$('story').innerHTML=place()+'<br>试音记录　'+p.found.length+' / 3　 ·　 已暂停'}
+ if(!map)showMenu()
 }
 function begin(reset=false){
  if(!played&&restored){Object.assign(p,restored);if(p.unlocked)moveGate(2);U.memory.value=+p.broadcast}
@@ -1531,6 +1675,7 @@ window.onblur=()=>{if(mode==='run')pause()}
 window.onpagehide=save
 window.onkeyup=e=>keys[e.code]=false
 window.onkeydown=e=>{
+ if(saveBox.open)return
  if(mode==='archive'){e.preventDefault();if(!e.repeat||e.code.startsWith('Arrow'))panelKey(e.code);return}
  if(e.repeat)return
  let k=e.code
@@ -1741,8 +1886,7 @@ function loop(now){
 let refresh=true
 addEventListener('resize',()=>refresh=true)
 setInterval(save,5000)
-$('start').disabled=false;$('start').innerHTML=(restored?'继续探索':'进入商场')+' <span>→</span>'
-$('restart').hidden=!restored
+showMenu()
 loop(performance.now())
 
 })()</script>
