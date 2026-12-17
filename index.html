@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>梅雨百货 ｜ V1.1.1 · 雨季来信</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>梅雨百货 ｜ V1.2 · 星期五的气球</title>
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#101719;color:#fff8df;font:15px/1.65 "Microsoft YaHei",sans-serif;user-select:none}
 [hidden]{display:none!important}#screen,#menu,#hud,#booklet{position:absolute;inset:0;width:100%;height:100%}
@@ -61,17 +61,41 @@ h2{font:700 26px SimSun,serif;letter-spacing:.14em;margin:0}article header{borde
 #saveMsg{font-size:13px}
 #actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-height:660px){#menu{padding:3vh 5vw;gap:10px}#menu .story{margin:9px 0}#choices button,#choices #start{padding-block:5px}#menu .logo svg{width:32px}#menu footer button{padding-block:3px}}
+.errands{margin:14px 0;padding:12px 0;border-block:1px dashed #856b48}
+.errands h3{color:#92452f;margin:0}.errands p{margin:6px 0 9px}
+.errands .row{display:flex;justify-content:space-between;color:#795234;line-height:2;font-size:13px;gap:6px}
+.errands .paid{color:#458063;text-decoration:line-through}
+.items{display:grid;grid-template-columns:repeat(2,1fr)}
+#paper button:is([data-do=release],[data-do=accept],[data-do=home]){background:#285551;color:#ffefd2}
+#paper button:is([data-do=release],[data-do=accept],[data-do=home]):hover{background:#883c30}
+#choices #garage{color:#ffdf9b}
+#booklet article{width:min(910px,94vw);padding:18px 28px}
+#booklet .line{gap:28px}
+#booklet #map{width:min(46%,53vh)}
+#booklet #tasks{font-size:14px}
+#booklet #tasks p{margin:7px 0}
+#booklet .errands{margin:11px 0;padding:9px 0}
+#booklet #check{line-height:1.82;padding:5px 0}
+#booklet article header,#booklet article footer{padding-block:5px}
+#archive #paper{padding:22px 30px}
+#paper h2{margin:14px 0}
+#paper p{margin:12px 0}
+#paper footer{padding-top:6px;margin-top:10px}
+#booklet .paid,#paper .paid{color:#35614e}
+@media(max-height:740px){#booklet #tasks p{margin:4px 0}#booklet #tasks h3{margin:4px 0}#booklet .errands{margin:6px 0;padding:5px 0}#booklet #tasks{font-size:13px}}
+@media(max-height:790px){#menu{padding:3vh 5vw;gap:9px}#menu .story{margin:12px 0}#choices button{padding-block:6px}#controls{gap:8px}}
 </style></head>
 <body>
 <canvas id="screen"></canvas>
 <div id="hud" hidden><i id="ret"></i><div id="place"></div><div id="lamp" hidden>◀ ▰　手电筒</div><div id="prompt" hidden></div><div id="note" hidden></div></div>
 <div id="menu">
-<header><div class="logo"><svg viewBox="-25 -25 50 50"><g id="petal"><ellipse cy="-14" rx="7" ry="10"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3"/></svg>上海　/　雨季来信　 V1.1.1</div><div class="date">2001.07.16　 MON　 16:40</div></header>
+<header><div class="logo"><svg viewBox="-25 -25 50 50"><g id="petal"><ellipse cy="-14" rx="7" ry="10"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3"/></svg>上海　/　星期五的气球　 V1.2</div><div class="date">2001.07.16　 MON　 16:40</div></header>
 <main><h1>梅雨百货</h1><div class="en">MEIYU DEPARTMENT STORE</div>
 <div id="story" class="story"></div>
 <nav id="choices" aria-label="主菜单">
 <button id="start" disabled>正在布置中庭…</button>
 <button id="newGame" hidden>开始新游戏<span>＋</span></button>
+<button id="garage">前往停车库入口<span>B2 ↓</span></button>
 <button id="south">前往地下街入口<span>B1 ↓</span></button>
 <button id="restart" hidden>回到中庭<span>1F ↑</span></button>
 <button id="guide">楼层导览<span>◇</span></button>
@@ -80,7 +104,7 @@ h2{font:700 26px SimSun,serif;letter-spacing:.14em;margin:0}article header{borde
 <footer><div id="controls"><span><kbd>WASD</kbd>移动</span><span>鼠标环视</span><span><kbd>Shift</kbd>快走</span><span><kbd>F</kbd>手电筒</span><span><kbd>E</kbd>互动</span><span><kbd>M</kbd>导览</span><span><kbd>J</kbd>手记</span><span><kbd>Esc</kbd>暂停</span></div>
 <div><button id="audioBtn">声音 开</button>　<button id="full">全屏</button></div></footer></div>
 <dialog id="saveBox" aria-labelledby="saveTitle">
-<div class="slip">梅雨百货　 /　 雨季来信　 ·　 V1.1.1</div>
+<div class="slip">梅雨百货　 /　 星期五的气球　 ·　 V1.2</div>
 <h2 id="saveTitle">存档管理</h2><p id="saveSummary"></p>
 <div id="actions">
 <button id="backup">导出存档</button><button id="loadFile">导入存档</button>
@@ -180,7 +204,7 @@ function bake(){
  for(let p=0;p<N;p++)data[p]=255*pow(light[p],.55)
  let t=new T.Data3DTexture(data,W,H,D);t.format=T.RedFormat;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;U.vox.value=t
 }
-const uniform=value=>({value}),U={vox:uniform(null),grain:uniform(noise),sunMap:uniform(sunTex.depthTexture),torchMap:uniform(lampTex.depthTexture),sunM:uniform(new T.Matrix4()),torchM:uniform(new T.Matrix4()),sun:uniform(sunDir),eye:uniform(camera.position),time:uniform(0),flash:uniform(0),reflected:uniform(0),power:uniform(0),arcade:uniform(0),pool:uniform(0),bellTime:uniform(-20),frogTime:uniform(-20),memory:uniform(0),floorMirror:uniform(noise),viewport:uniform(new T.Vector2()),mirrorY:uniform(.08)}
+const uniform=value=>({value}),U={vox:uniform(null),grain:uniform(noise),sunMap:uniform(sunTex.depthTexture),torchMap:uniform(lampTex.depthTexture),sunM:uniform(new T.Matrix4()),torchM:uniform(new T.Matrix4()),sun:uniform(sunDir),eye:uniform(camera.position),time:uniform(0),flash:uniform(0),reflected:uniform(0),power:uniform(0),arcade:uniform(0),pool:uniform(0),bellTime:uniform(-20),frogTime:uniform(-20),projected:uniform(-20),panic:uniform(0),memory:uniform(0),floorMirror:uniform(noise),viewport:uniform(new T.Vector2()),mirrorY:uniform(.08)}
 const vertexShader=`
 uniform float time,bellTime,frogTime,pool;
 attribute vec3 tint;
@@ -190,6 +214,7 @@ varying float K;
 varying vec2 v;
 void main(){
  P=(modelMatrix*vec4(position,1.)).xyz;Norm=mat3(modelMatrix)*normal;C=tint;K=kind;v=uv;
+ if(kind>17.5&&kind<18.5)P.x+=max(0.,19.-P.y)*.013*sin(time*.63+P.z*.47);
  if(kind>9.5&&kind<10.5){
  float dt=time-bellTime;
  float a=sin(time*2.7+P.z*4.)*.07+.53*sin(dt*14.+P.z*3.)*exp(-dt*1.17);
@@ -209,7 +234,7 @@ uniform sampler2D grain,sunMap,torchMap,art;
 uniform mat4 sunM,torchM;
 uniform float time,flash,reflected,power,arcade,pool;
 uniform vec3 eye,sun;
-uniform float memory,mirrorY;
+uniform float memory,mirrorY,projected,panic;
 uniform vec2 viewport;
 uniform sampler2D floorMirror;
 varying vec3 P,Norm,C;
@@ -287,6 +312,21 @@ void main(){
  base+=vec3(.24,.29,.22)/(1.+dot(desk,desk)*.39);
  float h=mod(P.z+2.5,5.)-2.5;
  base+=vec3(1.,.536,.222)*(.025+.83*memory)/(1.+.35*dot(vec3(P.x,P.y+1.88,h),vec3(P.x,P.y+1.88,h)));
+ vec3 steps=P-vec3(6.,-4.41,26.);
+ base+=vec3(.29,.25,.174)/(1.+dot(steps,steps)*.18);
+ if(P.y< -4.86){
+ vec3 cell=vec3(mod(P.x,12.)-6.,P.y+5.7,mod(P.z+31.,6.)-3.);
+ float group=mod(floor((P.x+24.)/12.)+floor((P.z+31.)/6.),4.);
+ float dim=abs(group-1.)<.5?.18:1.;
+ float lamp=dim*max(.0,dot(n,-normalize(cell)))*12./(6.+dot(cell,cell));
+ vec3 booth=P-vec3(4.33,-7.1,-2.27);
+ float warm=1./(1.+.53*dot(booth,booth));
+ vec3 ramp=P-vec3(6.,-6.38,19.);
+ base=vec3(.022,.035,.047)+vec3(.25,.36,.43)*lamp+vec3(.96,.51,.166)*warm+vec3(.6,.46,.22)/(1.+.26*dot(ramp,ramp));
+ base*=.51*(1.-panic*.88);
+ base+=warm*vec3(.49,.27,.091);
+ if(K<.5)weather*=.83+.32*dirt.r;
+ }
  l=mix(l,base,below);sp*=1.-below;
  }
  if(flash>.01&&dist<19.){
@@ -309,6 +349,13 @@ void main(){
  l+=vec3(1.,.55,.27)*(.35+power)/(1.+dot(h,h)*.17);
  l+=vec3(.3,.78,.67)*pool*exp(-.3*length(P-vec3(0.,.7,3.)));
  }
+ if(abs(P.x)>15.07&&P.z> -7.94&&P.z<11.94&&P.y>=0.){
+ float level=floor(P.y/4.6);
+ if(level<.5||(level<1.5&&P.x<0.)||(level>1.5&&level<2.5&&P.x>0.)){
+ vec3 dd=vec3(abs(P.x)-19.,mod(P.y,4.6)-3.52,P.z-(P.z<2.?-4.:5.));
+ vec3 col=P.z<2.?vec3(.12,.27,.31):vec3(.49,.364,.21);
+ l+=col*(.41+.34*max(0.,dot(n,-normalize(dd))))/(1.+dot(dd,dd)*.39);
+ }}
  if(K<4.5&&a.y<.72){
  float grime=clamp(1.-mod(P.y,4.6)*2.15,0.,1.)*smoothstep(.31,.72,dirt.b+micro*.18);
  weather*=1.-grime*.55;
@@ -329,6 +376,17 @@ void main(){
  vec3 rt=texture2D(floorMirror,vec2(st.x,1.-st.y)+vec2(micro-.5,dirt.g-.5)*.006).rgb;
  b=mix(b,rt,puddle*(.16+.34*pow(1.-max(e.y,0.),2.)));
  }
+ if(K>17.5&&K<18.5){
+ float rim=pow(1.-abs(dot(n,e)),2.);
+ b+=C*C*(.18+rim*.47)+vec3(.54,.65,.72)*pow(max(0.,dot(n,normalize(vec3(.5,.75,.4)+e))),42.);
+ }
+ if(K>18.5&&K<19.5&&time-projected<6.)b+=vec3(.66,.55,.39)*(.53+.25*sin(time*32.)+.23*dirt.g);
+ if(K>19.5&&K<20.5){
+ vec3 r=reflect(-e,n);vec2 roof=P.xz+r.xz*clamp((-5.59-P.y)/max(.035,r.y),0.,18.);
+ vec2 ds=abs(vec2(mod(roof.x,12.)-6.,mod(roof.y+31.,6.)-3.));
+ float glint=1.-smoothstep(.08,.29,max(ds.x-.81,ds.y));
+ b+=vec3(.44,.58,.65)*glint*smoothstep(0.,.2,r.y)*.63+vec3(.038,.054,.069)*pow(1.-abs(dot(n,e)),3.);
+ }
  if(K>14.5&&K<15.5)b+=C*C*.38;
  if(K>15.5&&K<16.5)b+=C*C*(.05+memory*1.91);
  #ifdef ART
@@ -348,7 +406,7 @@ void main(){
 #endif
 
  if(K>7.5&&K<8.5)b+=vec3(.18,.28,.34)*sky*(.14+.86*pow(1.-max(0.,dot(n,e)),3.));
- float mist=1.-exp(-dist*dist*.000156);
+ float mist=1.-exp(-dist*dist*(P.y< -4.88?.00009:.000156));
  b=mix(b,mix(vec3(.32,.416,.46),vec3(.034,.056,.059),below),mist*.68);
  gl_FragColor=vec4(b,1.);
 }`
@@ -463,10 +521,10 @@ function draw(){
  const near=p.y<4.55||abs(p.x)<16&&abs(p.z-3)<21
  water.visible=false
  if(near){
- mirror.copy(camera);U.mirrorY.value=p.y<-.4?-4.6:.08;mirror.position.y=2*U.mirrorY.value-p.y;mirror.rotation.set(-camera.rotation.x,camera.rotation.y,-camera.rotation.z,'YXZ')
+ mirror.copy(camera);U.mirrorY.value=p.y< -5.27?-9.2:p.y<-.4?-4.6:.08;mirror.position.y=2*U.mirrorY.value-p.y;mirror.rotation.set(-camera.rotation.x,camera.rotation.y,-camera.rotation.z,'YXZ')
  U.floorMirror.value=noise;U.reflected.value=1;renderer.setRenderTarget(reflection);renderer.render(scene,mirror);U.reflected.value=0;U.floorMirror.value=reflection.texture;U.viewport.value.copy(post.size.value)
  }
- water.visible=true;renderer.setRenderTarget(view);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(screenScene,screenCam);frame++
+ water.visible=p.y>-.55;renderer.setRenderTarget(view);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(screenScene,screenCam);frame++
 }
 scene.background=new T.Color(.835,.952,1)
 
@@ -628,6 +686,241 @@ for(let i=0;i<21;i++){
 }
 flush()
 
+// Each shop has a public room and a second room behind the tiled partition.
+const wings=[
+ {j:1,f:0,name:'惠民超市',room:'收货间',color:'#9c4333',item:'搪瓷饭盒',who:'老顾',prop:'翻看进货簿',detail:'最后入库的是两箱红色油墨，收货人写的是沈记印刷铺。'},
+ {j:-1,f:0,name:'海燕音像',room:'试听间',color:'#256363',item:'蓝壳磁带',who:'小梁',prop:'按下卡座',detail:'录音里有人在试麦克风。一个字念错了，她就把整段倒回去。'},
+ {j:-1,f:1,name:'小象乐园',room:'维修间',color:'#aa6132',item:'黄铜气嘴',who:'蒋伯',prop:'扭动发条',detail:'木马停在了最后一圈。座位下刻着两个小字，阿禾。'},
+ {j:1,f:2,name:'银星影院',room:'放映室',color:'#643750',item:'半张电影票',who:'阿禾',prop:'拨动放映机',detail:'雪花闪了几下。两张并排的椅背，一张上搭着一件蓝布衫。'}
+]
+wings.forEach((w,i)=>{w.i=i;w.where=(w.f+1)+'F '+(w.j>0?'东':'西')+'侧 · '+w.name+' / '+w.room})
+function storeAt(j,f){return wings.find(w=>w.j===j&&w.f===f)}
+const shopDoors=[]
+function buildShop(w){
+ const {j,f,i,color,name,room}=w,y=level*f,a=-j*PI/2,trim=[0x9c3d31,0x387b72,0xcb8a3e,0x8d445c][i]
+ const block=(x,h,z,b,l,d,c,k=2,s=false,r=null)=>box(x*j,y+h,z,b,l,d,c,k,s,r)
+ const dot=(x,h,z,b,l,d,c,k=4)=>ball(x*j,y+h,z,b,l,d,c,k,null,low)
+ const post=(x,h,z,b,l,tex,k=7)=>board(x*j,y+h,z,b,l,tex,a,k)
+ const tint=[0x995347,0x789889,0xc9a96e,0x586671,0xbeb4a3]
+ block(15,3.45,7,.54,1.31,9.68,trim)
+ post(14.714,3.38,7,5.2,1.11,sign(name,color,'#ffebbc','梅 雨 百 货     /     0'+(i+1)+'   •    1 9 9 9'),17)
+ for(let side of [-1,1]){
+  block(15,1.41,7+side*3.05,.2,2.82,3.47,0x28484a,8,'metal')
+  for(let d of [1.31,3.1,4.67])block(15,1.4,7+side*d,.32,2.81,.081,steel,3)
+  for(let h of [.21,1.06,2.7])block(15,h,7+side*3,.26,.089,3.35,steel,3)
+  post(14.84,1.77,7+side*2.24,.85,1.17,emblem)
+ }
+ block(14.76,1.23,5.53,.21,.34,.24,black,3)
+ block(14.63,1.26,5.53,.06,.121,.135,0xe6b251,15)
+ // The shutter rolls up on both faces. The collision box rises with its bottom edge.
+ flush()
+ let start=scene.children.length
+ block(15,1.38,7,.16,2.76,2.59,steel,3)
+ for(let s of [-1,1])board(15*j+s*.09,y+1.39,7,2.58,2.73,shutter,s*PI/2)
+ block(15,.1,7,.24,.19,2.6,iron,3)
+ block(14.89,1.19,7,.08,.1,.58,iron,3)
+ flush()
+ solid(j*15,y+1.38,7,.16,2.76,2.6,'metal')
+ shopDoors[i]={w,meshes:scene.children.slice(start),collider:colliders.at(-1),lift:0}
+ spot(15*j,y+1.42,7,'升起卷帘门 · '+name,'','shop'+i,2.64)
+ // A turn past the rear shelves leads to a second space. A guide light marks the gap.
+ block(17.97,2,2,5.94,4,.26,0xbab2a0,2,true)
+ block(23.32,2,2,.96,4,.26,0x9e998a,2,true)
+ block(21.9,3.32,2,2,1.38,.28,iron)
+ board(21.9*j,y+2.88,2.16,2.04,.48,sign(room,'#204239','#f2e7b5','员 工 通 道'),0,17)
+ board(21.9*j,y+2.88,1.84,2.04,.48,sign('出 口 ↑'),PI,17)
+ post(23.71,2,6,3.1,.715,sign(j<0?room+'  →':'←  '+room,'#19413a','#d0ecb2','内 场    /    KEEP CLEAR'),17)
+ post(23.71,1.79,-3.6,1.5,2.09,emblem)
+ for(let x of [16,20,23])block(x,3.94,2,.18,.24,19.5,iron,3)
+ for(let k=0;k<16;k++){
+  let z=11.2-k*1.18
+  block(19.45,3.81,z,8.41,.07,.064,steel,3)
+  for(let x of [16.5,19.38,22.26]){
+   let tilt=rand()<.14
+   if(rand()<.77)block(x,tilt?3.47:3.82,z-.59,2.8,.045,1.15,pick(tint.slice(3)),2,false,tilt?[.62,0,.05]:null)
+   if(rand()<.13)dangling(x*j,z,y+3.98,R(.85,1.89))
+  }
+ }
+ for(let z of [-4,0,5,9])tubeLight(19*j,z,y+3.66,z===5||z===-4)
+ for(let k=0;k<170;k++){
+  let z=R(-7.6,11.75),x=R(15.3,23.6),s=R(.035,.28)
+  block(x,.016,z,s,.018,s*R(.25,1.68),pick([0xb4ac99,0x8c8682,0xccbb9f,0x75675d]),2,false,[.03,rand()*tau,.015])
+  if(k%6===0)block(x,3.7,z,s,.036,s*2,0xb4b4a5,2,false,[R(-1,1),rand(),rand()])
+ }
+ // Stacks of unsold folding cartons and a shadowed inventory desk.
+ for(let n=0;n<12;n++){
+  let x=15.88+n%4*.94,z=-6.9+.86*floor(n/4)
+  for(let l=0;l<1+n%3;l++){
+   block(x,.36+l*.71,z,.88,.7,.81,0x896748,2,'wood')
+   block(x,.36+l*.71,z,.125,.717,.824,0xc7a67d)
+  }
+ }
+ counter(j*16.48,y,-1.2,1.06,3.71)
+ for(let n=0;n<8;n++)block(R(16.14,16.81),1.04+.018*n,R(-2,.02),.38,.021,.245,pick(tint),2,false,[0,rand(),0])
+ block(19.9,1.86,-6.64,.76,3.72,.74,0xb4ac8b,2,true)
+ for(let h=.5;h<3.7;h+=.56)block(19.9,h,-6.64,.77,.01,.75,iron)
+ detailRoom(i,j,y)
+ // Only the supermarket has a fallen bicycle, outlined in turquoise under the beam.
+ if(i===0){
+  for(let z of [-4.4,-5.57]){
+   put(new T.TorusGeometry(.35,.044,7,28),21.97,y+.096,z,1,1,1,black,3,[PI/2,0,0])
+   put(new T.TorusGeometry(.306,.022,6,24),21.97,y+.096,z,1,1,1,0x32978c,3,[PI/2,0,0])
+   for(let u=0;u<9;u++)rod([21.97,y+.1,z],[21.97+.3*sin(u*.71),y+.1,z+.3*cos(u*.71)],.006,steel)
+  }
+  const bars=[[0,0],[.49,.29],[0,.49],[.5,1.01],[0,1.17],[.64,.99],[.49,.29],[0,.49],[0,0]]
+  for(let k=1;k<bars.length;k++)rod([21.97+bars[k-1][0],y+.15,-4.4-bars[k-1][1]],[21.97+bars[k][0],y+.15,-4.4-bars[k][1]],.039,0x319f98)
+  rod([22.6,y+.06,-5.39],[22.6,y+.47,-5.39],.035,steel)
+  dot(22.55,.154,-4.67,.094,.09,.159,black)
+ }
+ if(i<2){
+  for(let z of [3.57,9.44,11.14]){
+   block(18.74,.94,z,4.06,1.88,.62,i?0x684437:0x70736a,2,'wood')
+   for(let r=0;r<4;r++){
+    let h=.28+r*.45
+    block(18.74,h,z,4.14,.055,1.19,ivory)
+    for(let a=0;a<(i?37:15);a++){
+     let x=16.81+a*(i?.106:.269)
+     if(rand()>.62)continue
+     let c=pick(tint),q=z+(z<5?.42:-.42)
+     if(i){block(x,h+.184,q,.094,.317,.244,c);block(x,h+.251,q,.097,.061,.251,ivory)}
+     else {rod([j*x,y+h,q],[j*x,y+h+.28,q],.106,c);dot(x,h+.29,q,.08,.032,.08,steel)}
+    }
+   }
+  }
+  counter(17.32*j,y,5.21,2.5,.83)
+  block(17.21,1.26,5.21,.86,.45,.47,iron,3)
+  if(i===1)for(let s of [-1,1])rod([-17.21+s*.265,y+1.26,5.4],[-17.21+s*.265,y+1.26,5.51],.139,black)
+  else block(17.21,1.55,5.2,.6,.136,.18,0x527a63,15)
+  spot(j*17.21,y+1.3,5.34,w.prop,w.detail,'prop'+i)
+ }
+
+ if(i===2){
+  const c=[0xc95553,0xe7ae4b,0x67aba1]
+  for(let n=0;n<4;n++){
+   let x=17+n*1.64
+   block(x,1.14,10.63,.18,2.28,.18,c[n%3],3,true)
+   dot(x,2.33,10.63,.19,.21,.19,c[(n+1)%3])
+  }
+  for(let h of [.4,2.12])block(19.45,h,10.63,5.06,.16,.18,trim)
+  for(let n=0;n<110;n++)dot(R(17,22),.18,R(10,11.6),.17,.17,.17,pick(c))
+  // Ride-on elephants on coin boxes.
+  for(let n=0;n<2;n++){
+   let x=17.78+n*2.03
+   block(x,.23,4.77,1.31,.46,1.74,c[n],3,'metal')
+   dot(x,.74,4.65,.54,.45,.69,c[2-n])
+   dot(x,1.11,5.12,.47,.48,.44,c[2-n])
+   for(let s of [-1,1]){
+    dot(x+s*.47,1.13,5.09,.283,.34,.125,peach)
+    dot(x+s*.189,1.19,5.517,.054,.061,.05,black)
+   }
+   rod([-x,y+1,5.49],[-x,y+.69,5.7],.116,c[2-n])
+   dot(x,.71,5.695,.111,.12,.127,c[2-n])
+   block(x,1.16,4.29,.62,.14,.56,0xd9af76)
+  }
+  spot(-17.78,y+1.19,5.36,w.prop,w.detail,'prop2')
+ }
+ if(i===3){
+  block(19.52,2.13,2.3,7.09,2.94,.12,black)
+  block(19.52,2.13,2.37,6.66,2.58,.09,0xbab599,19)
+  for(let s of [-1,1])for(let n=0;n<9;n++)block(19.21+s*3.41+n*.094,1.88,2.51+.057*sin(n*3),.14,3.71,.21,0x631e27)
+  for(let z of [8.18,9.54,10.9])for(let n=0;n<7;n++){
+   let x=16.75+n*.86
+   block(x,.42,z,.75,.21,.74,0x882f3a,4,'wood')
+   block(x,.81,z+.36,.75,.88,.21,0x782337,4,'wood')
+   block(x+.365,.58,z,.09,.372,.76,wood)
+   block(x,.19,z,.46,.42,.21,iron,3)
+  }
+  counter(17.33,y,6,1.11,.75)
+  block(17.33,1.37,6,.42,.62,.67,iron,3)
+  for(let s of [-1,1])rod([17.26,y+1.85,6+s*.26],[17.4,y+1.85,6+s*.26],.26,black)
+  rod([17.33,y+1.4,5.77],[17.33,y+1.4,5.36],.139,steel)
+  spot(17.33,y+1.4,6,w.prop,w.detail,'prop3')
+ }
+}
+function underShutter(s,w){
+ return s.f===w.f&&abs(s.x-15*w.j)<.345&&abs(s.z-7)<1.565
+}
+function slideDoors(dt,snap=false){
+ for(let d of shopDoors){
+  let target=Number(!!(p.doors&(1<<d.w.i)))
+  // A player can walk under a shutter between lowering it and the first contact.
+  if(!target&&underShutter(p,d.w)){
+   target=1;p.doors|=1<<d.w.i
+   if(!snap){message('感应器亮了一下，卷帘门重新升起。');save()}
+  }
+  d.lift=snap?target:d.lift+clamp(target-d.lift,-1.28*dt,1.28*dt)
+  let f=d.lift*.977
+  for(let m of d.meshes){m.scale.y=1-f;m.position.y=(d.w.f*level+2.76)*f}
+  d.collider.y=d.w.f*level+1.38+f*1.38;d.collider.h=1.38*(1-f)
+ }
+}
+function toggleDoor(i){
+ const d=shopDoors[i]
+ if((p.doors&1<<i)&&abs(p.x-15*d.w.j)<.55&&abs(p.z-7)<1.72){message('退开一步，再拉卷帘门。');return}
+ p.doors^=1<<i
+ hit(284,1.21,.33,'noise',0,0,116);hit(182,.38,.24,'triangle',.68)
+ message(p.doors&1<<i?'门开了。按 F 开灯，沿里侧墙上的箭头走。':'卷帘门落了下来。')
+ save()
+}
+
+// Equipment left where the staff finished their last shift.
+function detailRoom(i,j,y){
+ const slab=(x,h,z,w,b,d,c,k=2,rot=null)=>box(j*x,y+h,z,w,b,d,c,k,false,rot)
+ const pipe=(x,h,z,u,l,v,r,c)=>rod([j*x,y+h,z],[j*u,y+l,v],r,c)
+ const disc=(x,h,z,r,c)=>pipe(x,h,z,x,h,z+.045,r,c)
+ const seat=0x6b3531,mint=0x529b8f
+ // Overhead loose plaster, water stains and coiled wires.
+ for(let k=0;k<34;k++){
+  let x=R(15.51,23.5),z=R(-7.5,1.6),r=R(.11,.49)
+  ball(x*j,y+3.792,z,r,.069,r*.8,0xe2dbc9,2,[rand()*.65,.54,0],low)
+  slab(x,.036,z,r,.02,r*.62,0xbab09c,2,[.08,R(0,6),.04])
+ }
+ for(let b=0;b<3;b++){
+  let path=[]
+  for(let n=0;n<38;n++)path.push(V(j*(20.3+.76*sin(n*.41)+n*.032),y+.031+.008*b,-5.71+b*.05+cos(n*.39)*.39))
+  put(new T.TubeGeometry(new T.CatmullRomCurve3(path),50,.015,5),0,0,0,1,1,1,black,3)
+ }
+ board(19.88*j,y+1.75,-6.261,.48,.67,voucher('交班记录','六月三十日','末班','库房'))
+ for(let k=0;k<5;k++){
+  const z=-6.8+k*1.7
+  slab(23.64,1.88,z,.15,3.72,1.64,i===3?0x51323a:0x254f51,8)
+  slab(23.54,1.85,z+.83,.12,3.7,.052,steel,3)
+  pipe(23.464,1.02,z+.63,23.464,1.77,z+.63,.029,steel)
+ }
+ const heading=['沈 记 印 刷','立 体 声','设 备 检 修','第 一 放 映 室'][i]
+ board(17.91*j,y+2.72,-7.834,4.2,.94,sign(heading,['#83392e','#1d4c58','#946135','#6d2935'][i],'#f7e7b3',['店 庆 海 报    /    暂 缓 收 货','录 音 请 勿 入 内','氢 气 球 改 用 空 气','一 九 九 九 年 夏 季 展 映'][i]),0,17)
+ if(i===0){
+  for(let n=0;n<5;n++)slab(16.38,1.23+n*.039,-1.24,.813,.036,1.1,ivory,2,[0,n*.036,0])
+  board(16.38,y+1.413,-1.24,.784,1.06,emblem,-PI/2,7,-PI/2)
+  for(let k=0;k<5;k++)pipe(16.12,1.19,-2.56+k*.154,16.74,1.19,-2.56+k*.154,.085,ivory)
+ }else if(i===1){
+  for(let n=0;n<3;n++){
+   let z=-2.53+n*.768
+   slab(16.49,1.76,z,.64,1.46,.74,black,3)
+   for(let h of [1.48,2.13])pipe(16.79,h,z,16.87,h,z,.259,iron)
+  }
+  slab(16.49,1.34,.024,.68,.61,.76,0x958572)
+  for(let k=0;k<2;k++)pipe(16.79,1.46,-.14+.34*k,16.93,1.46,-.14+.34*k,.144,black)
+ }else if(i===2){
+  for(let k=0;k<6;k++){
+   let c=[0xf6a455,0xe1554f,0x748583][k%3],x=-16.48,z=-2.52+k*.55,h=y+1.29+k%2*.25
+   ball(x,h,z,.22,.223,.211,c)
+   for(let s of [-1,1])ball(x+.18,h+.083,z+s*.094,.041,.054,.051,black)
+   rod([x,y+1,z],[x,h,z],.053,steel)
+  }
+  for(let n=0;n<6;n++)put(new T.TorusGeometry(.497,.104,8,28),-17.31,y+.66,-5.158+n*.154,1,1,1,n%2?mint:seat)
+ }else{
+  slab(16.43,1.58,-1.31,.76,1.16,1.46,iron,3)
+  for(let k=0;k<2;k++){
+   let z=-1.76+k*.96
+   pipe(16.33,2.38,z,16.51,2.38,z,.46,black)
+   pipe(16.51,2.38,z,16.53,2.38,z,.43,steel)
+   for(let n=0;n<6;n++)pipe(16.53,2.38+.3*sin(n*1.047),z+.3*cos(n*1.047),16.54,2.38+.3*sin(n*1.047),z+.3*cos(n*1.047),.089,iron)
+  }
+  pipe(16.42,1.94,-.84,16.42,1.94,.03,.211,black);disc(16.42,1.94,.03,.163,ivory)
+ }
+}
+
 const ivory=0xdecfc1,brick=0xb48a7b,steel=0x999a92,iron=0x44484b,black=0x27282e,wood=0x895442,peach=0xcda095,level=4.6;
 let signs=new Map()
 function sign(text,bg='#24464c',fg='#fff4cc',sub='',style='serif'){
@@ -664,7 +957,7 @@ const noren=paint(300,512,g=>{
  }
  g.fillStyle='white';g.font='bold 142px serif';g.fillText('湯',76,289)
 })
-const stores=['飞跃体育','上海照相馆','大光明眼镜','贝壳童装','海燕音像','华亭针织','新星书局','美美鞋城','申江钟表','可可冰室','小天使乐园','浦江金店']
+const stores=['飞跃体育','上海照相馆','大光明眼镜','贝壳童装','春江皮具','华亭针织','新星书局','美美鞋城','申江钟表','可可冰室','小天使童鞋','浦江金店']
 function shopSign(i){return sign(stores[i%stores.length],['#AD5659','#437772','#efdab6','#44577a'][i%4],i%4===2?'#773931':'#fff3d5','S H A N G H A I    •    1 9 9 9')}
 function rail(x,y,z,len,alongZ=false){
  const w=alongZ?.11:len,d=alongZ?len:.11
@@ -736,11 +1029,19 @@ for(let f=0;f<=4;f++){
  for(let i=0;i<5;i++){
  let z=-18+i*10
  box(j*15,y+1.99,z,.6,4,.58,ivory,2,true)
- if(i<4&&!(f===1&&j===1&&i===2))box(j*19.55,y+2,z,8.8,4,.28,0x989287,2,true)
+ if(i<4&&!(f===0&&j===1&&i<=1)&&!(f===1&&j===1&&i===2)&&!(i===2&&storeAt(j,f)))box(j*19.55,y+2,z,8.8,4,.28,0x989287,2,true)
  if(i===4)continue
  z+=5
  const bath=f===1&&j===1&&i===2
- if(!bath){
+ const wing=storeAt(j,f)
+ if(!f&&j===1&&i===0){
+  box(15,2,z,.22,4,9.57,iron,3,'metal')
+  board(14.873,1.43,z,9.44,2.85,shutter,-PI/2)
+  board(14.87,3.42,z,4.74,1.02,sign('百 货 内 场','#81352d','#f0c792','北 廊 入 口    →'),-PI/2)
+ }else if(wing&&i===2){buildShop(wing)}else if(wing&&i===1){
+ box(j*15,y+2,z,.36,4,9.67,iron,3,'metal');board(j*14.8,y+1.47,z,9.42,2.86,shutter,-j*PI/2)
+ board(j*14.79,y+3.39,z,3.45,.78,sign('内 场 封 闭','#642c29','#dfcc91','请 走 隔 壁 店 门'),-j*PI/2)
+ }else if(!bath){
  board(j*14.74,y+3.36,z,4.45,1,shopSign(i+f*4+(j>0?3:0)),-j*PI/2)
  box(j*15,y+3.48,z,.5,1.24,9.69,0xb4a188,2,true)
  if((i+f+j)%3!==0){
@@ -942,6 +1243,7 @@ for(let f=0;f<4;f++){
  board(j*10.66,y+2.12,-5.58,.784,.334,sign((f+1)+' F','#794436'))
  for(let k=0;k<3;k++){
  let z=R(-14,17),x=j*R(13.69,14.13)
+ if(storeAt(j,f)&&abs(z-7)<2)continue
  box(x,y+.3,z,.78,.6,.65,0x9d7351,2,'wood')
  box(x,y+.306,z,.12,.618,.66,0xb69a71)
  }}
@@ -974,7 +1276,7 @@ const notice=paint(384,524,g=>{
  for(let i=0;i<2000;i++){g.fillStyle='rgba(68,39,24,'+R(.015,.19)+')';g.fillRect(rand()*384,rand()*524,rand()*6,rand()*8)}
 })
 for(let f=0;f<4;f++)for(let j of [-1,1])for(let i=0;i<4;i++){
- if((i+f+j)%3===0||f===1&&j===1&&i===2)continue
+ if((i===2&&storeAt(j,f))||(i+f+j)%3===0||f===1&&j===1&&i===2)continue
  let z=-13+i*10+1.27,y=level*f+1.56
  board(j*14.85,y,z,.56,.761,notice,-j*PI/2)
  for(let k of [-1,1])box(j*14.838,y+.376,z+k*.206,.013,.055,.17,0xbba883,2,false,[k*.28,0,0])
@@ -1091,7 +1393,7 @@ box(-5,-.537,29.61,3.65,.164,4.2,0x494948)
 for(let x of [-3.87,3.87])rod([x,B+3.69,-30.6],[x,B+3.69,-23.18],.094,rust)
 box(0,B+3.25,-23,3.45,1.45,.22,old)
 board(0,B+2.31,-22.879,1.1,.251,sign('●  录 音 中','#812519'),0,17)
-slab(0,11.25,19.4,40.5)
+slab(0,5.5,19.4,29);slab(0,29.75,19.4,3.5);slab(-2.55,24,14.3,8);slab(8.55,24,2.3,8)
 wallB(0,31.57,19.6,.21)
 for(let j of [-1,1]){
  wallB(j*9.68,11.25,.22,40.5)
@@ -1150,7 +1452,7 @@ for(let k=0;k<31;k++){
 }
 for(let i=0;i<10;i++)tubeLight(0,16-i*2.5,B+3.07,i%4===0)
 for(let z of [24,28])tubeLight(1.2,z,B+3.64,z===28)
-for(let [x,z] of [[7,25],[5,24],[1.76,10],[-1.86,1.3],[1.83,-6.91]]){
+for(let [x,z] of [[8.65,25],[8.62,23.4],[1.76,10],[-1.86,1.3],[1.83,-6.91]]){
  cabinet(x,z,1.17,.74);rubble(x,z+.68,.63)
 }
 for(let i=0;i<82;i++){
@@ -1278,6 +1580,296 @@ const envelopes=scene.children.slice(letterStart)
 spot(4.62,1.1,23.85,'拆开留在服务台的信','','summer',2.05)
 
 
+// Curved rain canopy. The panes only filter light, the ribs cast shadows.
+const crown=x=>18.49+2.39*(1-x*x/100),canopyStart=scene.children.length
+{
+ const glassMat=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,transparent:true,depthWrite:false,
+ vertexShader:`varying vec3 q;void main(){q=position;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
+ fragmentShader:`varying vec3 q;uniform sampler2D grain;uniform float time;
+ void main(){
+ vec2 st=q.xz;
+ vec3 dirt=texture2D(grain,st*.22).rgb;
+ float beads=texture2D(grain,st*vec2(.61,1.8)-vec2(sign(q.x)*time*.065,0.)).b;
+ vec2 f=abs(fract((st+vec2(10.,18.))/vec2(2.,3.))-.5);
+ float rim=smoothstep(.39,.5,max(f.x,f.y));
+ float wave=smoothstep(.68,.73,beads)*.25;
+ gl_FragColor=vec4(mix(vec3(.09,.2,.23),vec3(.59,.72,.72),wave+dirt.r*.55),.17+rim*.23+dirt.g*.08+wave);
+ }`})
+ const geom=new T.PlaneGeometry(20,36,10,12);geom.rotateX(-PI/2)
+ const v=geom.attributes.position
+ for(let n=0;n<v.count;n++)v.setY(n,crown(v.getX(n)))
+ scene.add(new T.Mesh(geom,glassMat))
+ for(let x=-10;x<=10;x+=2)box(x,crown(x)-.056,0,.096,.165,36,0x567079,3)
+ for(let z=-18;z<=18;z+=3){
+  let heavy=z%6===0
+  for(let x=-10;x<10;x+=2){
+   rod([x,crown(x),z],[x+2,crown(x+2),z],heavy?.106:.05,0x607980)
+   if(!heavy)continue
+   let a=crown(x)-.94,b=crown(x+2)-.94
+   rod([x,a,z],[x+2,b,z],.073,0x607980)
+   for(let d of [0,2])rod([x+d,crown(x+d),z],[x+1,(a+b)/2,z],.042,0x536466)
+  }
+  if(heavy)for(let j of [-1,1])rod([j*9.8,17.82,z],[j*8,19.19,z],.113,iron)
+ }
+ // Old promotional balloons on fine wire, still moving in the draft.
+ for(let z of [-6,-3,0,3,6,9,12])for(let x of [-6,-3,0,3,6]){
+  if(rand()<.22||z===12&&abs(x)<3)continue
+  let X=x+R(-.72,.72),Z=z+R(-.5,.5),h=R(5.65,14.4),s=R(.31,.59)
+  if(x===3&&z===6)h=4.6
+  if(x===6&&z>=-3&&z<=6)X=4.49
+  let col=pick([0xd15165,0xf1b74a,0xf3ca58,0x799695,0xe2b6a3,0xa38794])
+  rod([X,crown(X)-1,z],[X,h,Z],.011,0x827368,18)
+  rod([X,crown(X)-1,z],[x,crown(x)-.18,z],.014,iron)
+  ball(X,h,Z,s,s*1.09,s,col,18)
+  put(new T.CylinderGeometry(.023,.058,.105,6),X,h-s*1.15,Z,1,1,1,col,18)
+  rod([X,h-s,Z],[X+.068,h-s-.44,Z+.065],.012,col,18)
+ }
+ hang(5.76,2.94,24.3,sign('总  服  务  台','#953429','#ffe6bc','G E N E R A L    I N F O R M A T I O N'),3.52)
+ for(let k of [-1,1])put(new T.CylinderGeometry(.687,.687,.96,20),5.8+k*2.08,.48,24.32,1,1,1,wood)
+ board(3.64,8.44,-7.411,6.42,1.029,sign('星期五  •  送气球','#32678b','#fff3d5','凭 当 日 小 票     /     每 人 限 领 一 只'),0,7)
+ flush()
+}
+const canopy=scene.children.slice(canopyStart)
+const keepsakeStart=scene.children.length
+ball(1.15,3.12,9.95,.44,.51,.44,0xff3c39,18)
+rod([1.15,2.67,9.95],[1.15,.15,9.95],.012,0xdcc8a6)
+box(1.15,1.45,9.95,.254,.37,.025,0xe9d6b2)
+board(1.15,1.45,9.972,.21,.31,voucher('星期五','沈秀芳','已接到','阿禾'),0,17)
+flush()
+const keepsake=scene.children.slice(keepsakeStart)
+spot(1.15,1.45,9.97,'读气球上的字条','妈，这回我把线系在你手上。人再多，也冲不散我们了。　—— 阿禾','keepsake',2.65)
+
+// North cut-through. Bent display frames and loose sheets are still under the failed ceiling.
+{
+ const start=scene.children.length
+ for(let z of [-8,-18]){
+  box(17.93,2,z,5.9,4,.29,0xbab4a3,2,true)
+  box(23.38,2,z,1.08,4,.29,0x9a998c,2,true)
+  box(21.86,3.43,z,2.06,1.3,.3,iron)
+  for(let j of [-1,1]){
+   const text=z===-8?j>0?'百货内场 ↑':'惠民超市 ↑':j>0?'北廊出口 ↑':'百货内场 ↑'
+   board(21.86,3.1,z+j*.165,2.02,.48,sign(text,'#1e4d49','#fff0c9',j<0?'收 货 间    /    内 部 通 道':'N O R T H'),j>0?0:PI,17)
+  }
+ }
+ for(let x of [16.24,20.16])for(let z of [-10.38,-15.82]){
+  box(x,1.83,z,.83,3.66,.89,0xd1c6a9,2,true)
+  for(let i=0;i<6;i++)box(x,.49+i*.553,z,.844,.012,.905,0x6d6d65)
+  box(x,.11,z,.882,.216,.937,iron,3)
+  board(x,1.66,z+.45,.536,.73,notice)
+ }
+ for(let z of [-10.9,-13,-15]){
+  box(18.13,.42,z,1.96,.84,.83,0x9f906c,2,true)
+  for(let j of [-1,1]){
+   box(18.13+j*.44,.46,z+.42,.75,.584,.042,0x77654e)
+   for(let k of [-1,1])rod([18.13+j*.94,.84,z+.38*k],[18.13+j*.94,1.24,z+.38*k],.022,steel)
+  }
+  box(18.13,1.25,z,1.99,.028,.855,0x657878,8)
+ }
+ for(let n=0;n<10;n++){
+  let z=-8.49-n
+  box(19.49,3.51,z,8.57,.068,.061,old,3)
+  for(let x of [15.86,17.3,18.74,20.18,21.62,23.06]){
+   let h=R(0,1)
+   if(h<.82)box(x,h<.65?3.55:3.24,z,1.406,.038,.98,0xb8b5a6,2,false,[h<.65?0:R(-1,.04),.034,h<.65?0:.369])
+   else dangling(x,z,3.9,R(1.01,1.64))
+  }
+ }
+ for(let x of [17.12,21.24])rod([x,3.76,-8],[x,3.76,-18],.12,iron)
+ tubeLight(18,-9.4,3.43,false);tubeLight(21.97,-14.1,3.44,true)
+ for(let q=0;q<114;q++){
+  let x=R(15.5,23.58),z=R(-17.75,-8.35),s=R(.043,.38)
+  box(x,.022,z,s,.03,s*R(.59,1.66),pick([ivory,lime,old,wood]),2,false,[.061,R(0,6),.045])
+  if(q<27)board(x,.042,z,.26,.366,emblem,rand()*tau,7,-PI/2)
+  if(q<9)board(x,.011,z,1.38,1.38,crack,rand()*tau,2,-PI/2)
+ }
+ for(let u=0;u<3;u++){
+  let x=20.54+u*.443,z=-11.96-.38*u
+  for(let j of [-1,1]){
+   box(x,.079+u*.034,z+.57*j,1.03,.043,.032,steel,3)
+   box(x+.51*j,.079+u*.034,z,.032,.043,1.19,steel,3)
+  }
+ }
+ hang(18.08,2.64,-13.88,sign('店 庆 酬 宾','#a43127','#ffe2a4','七 月 一 日     /     全 场 七 折'),3.39)
+ board(18.14,1.283,-12.91,.473,.621,voucher('送货存根','2001.06.30','贰万张','沈记印刷'),0,17,-PI/2)
+ spot(18.16,1.37,-12.89,'翻开褪色的送货存根','店庆海报两万张，送货人沈秀芳。签收栏空着。背面歪歪扭扭画了两个牵手看电影的小人。','bill12',2.48)
+ flush()
+ streetMeshes.push(...scene.children.slice(start))
+}
+
+const G=-level*2
+function carStair(x,z){return x>4.6&&x<7.4&&z>20&&z<28}
+const stair2Start=scene.children.length
+direction(5.99,B+2.83,28.11,'B2　↓　停车库','P   /   地 下 二 层    •    A 区',0,3.4)
+direction(2.3,B+1.84,31.18,'←　停车库　B2','南 口    /    PARKING',PI,3.39)
+direction(6,G+2.76,19.44,'↑　B1　南口大厅','出 口    /    EXIT',PI,3.34)
+board(6,G+2.76,19.54,3.34,.758,sign('A 区　↑　收费亭','#21475d','#ffefa5','P     /    B 2'),0,17)
+for(let j of [-1,1]){
+ let x=6+1.41*j
+ rail(x,B,24,8,true)
+ box(x,G+2.14,24,.172,4.3,8.17,0x897e69,2,true)
+ box(x,G+.71,24,.186,1.42,8.17,0x44636a)
+ rod([x-.13*j,B+.87,28],[x-.13*j,G+.87,20],.048,iron)
+ for(let i=0;i<9;i++)rod([x-.13*j,B-.575*i,28-i],[x-.13*j,B+.87-.575*i,28-i],.029,steel)
+}
+rail(6,B,19.94,2.77)
+box(6,G+2.18,28.09,2.95,4.36,.21,0x807d6d,2,true)
+for(let i=0;i<32;i++){
+ let z=27.875-i*.25,y=B-level*(i+1)/32
+ box(6,y-.11,z,2.79,.221,.252,0xa39e8c)
+ box(6,y+.003,z+.108,2.68,.01,.032,0xd2a144)
+ if(i%5===0)box(4.71,y+.29,z,.07,.08,.16,0xffc963,15)
+}
+flush()
+const parkingStairs=scene.children.slice(stair2Start),garageStart=scene.children.length
+box(0,G-.1,0,47.9,.2,63.9,0x73736e,0)
+for(let [x,z,w,d] of [[0,-6,48,52],[0,30,48,4],[-9.7,24,28.6,8],[15.7,24,16.6,8]])box(x,B-.35,z,w,.22,d,0x575452)
+for(let j of [-1,1]){
+ for(let [x,z,w,d] of [[23.8*j,0,.41,64],[0,31.75*j,48,.43]]){
+  box(x,G+2,z,w,4.2,d,0x898779,2,true)
+  box(x,G+.81,z,w+.024,1.62,d+.024,0x224e55)
+  box(x,G+1.59,z,w+.052,.085,d+.052,0xbc8a3c)
+ }
+}
+const baySign=paint(256,352,(g,w,h)=>{
+ g.fillStyle='#215369';g.fillRect(0,0,w,h);g.textAlign='center'
+ g.fillStyle='#f5e8c8';g.font='bold 112px Arial';g.fillText('B2',128,122)
+ g.fillStyle='#ecb954';g.fillRect(0,152,w,5);g.font='bold 119px Arial';g.fillText('A',128,271)
+ g.font='22px SimSun';g.fillText('地 下 停 车 库',128,322)
+})
+for(let x of [-21,-15,-9,-3,3,9,15,21]){
+ for(let z of [-25,-13,-1,11,23]){
+  box(x,G+2,z,.696,4.02,.74,0xaea99b,2,true)
+  box(x,G+.667,z,.732,1.32,.776,0x215567)
+  box(x,G+1.32,z,.738,.129,.782,0xd29a3d)
+  for(let j of [-1,1]){
+   board(x,G+1.89,z+.374*j,.626,.87,baySign,j<0?PI:0)
+   board(x+j*.352,G+1.89,z,.626,.87,baySign,j*PI/2)
+   for(let k=0;k<4;k++)box(x+.36*j,G+.2+k*.263,z,.081,.121,.61,0xd2a145,2,false,[.31,0,0])
+  }
+ }
+ box(x,G+3.74,0,.72,.74,63.4,0x807c72)
+ for(let j of [-1,1])rod([x+j*.596,G+3.66,-31.7],[x+j*.596,G+3.66,31.7],j<0?.065:.111,j<0?steel:rust)
+}
+const roadPaint=0xeee3ba
+for(let z of [-25,-13,-1,11,23]){
+ for(let j of [-1,1]){
+  if(z!==23)rod([-23.6,G+3.22,z+j*.41],[23.6,G+3.22,z+j*.41],.064,rust)
+ }
+ if(z!==23)box(0,G+3.31,z,47.7,.49,.36,0x847e76)
+}
+for(let x of [-18,-6,6,18]){
+ for(let z=-28;z<30;z+=6){
+  if(x===6&&z>19)continue
+  let on=((x+18)/12+floor((z+28)/6))%4!==1
+  box(x,G+3.69,z,2.03,.084,.34,black,3)
+  for(let j of [-1,1]){
+   box(x,G+3.61,z+j*.096,1.91,.076,.085,on?0xbbdad8:old,on?5:3)
+   rod([x+j*.85,G+3.69,z],[x+j*.85,G+4.14,z],.022,iron)
+  }
+  if(z%12===2&&!(x===6&&z===2)){
+   box(x,G+.009,z,.22,.015,2.16,roadPaint)
+   for(let j of [-1,1])box(x+j*.326,G+.01,z-.71,.157,.016,1.038,roadPaint,2,false,[0,j*.736,0])
+  }
+ }
+}
+const rimCylinder=new T.CylinderGeometry(1,1,1,14)
+function sedan(x,z,j,index){
+ const truck=index%4===0,H=truck?1.64:1.43
+ const c=pick([0xe5e2d9,0x252936,0x151823,0x3b4345,0xb5b6af,0x712e29,0x2f3949])
+ const panel=(u,h,v,w,l,d,col=c,k=20,r=null)=>box(x+u*j,G+h,z+v,w,l,d,col,k,false,r)
+ const tire=(u,v,r,d,col)=>put(rimCylinder,x+u*j,G+.335,z+v,r,d,r,col,4,[PI/2,0,0])
+ solid(x,G+H*.5,z,4.58,H,1.96,'metal')
+ ball(x,G+.003,z,2.62,.022,1.04,0x101110,2,null,low)
+ // Successive cross sections give the windows and painted shell separate tapered shoulders.
+ const sections=(rows,col)=>{
+  const xyz=[],idx=[]
+  rows.forEach(([a,b,h,r],i)=>{
+   for(let [u,v] of [[a,-r],[a,r],[b,r],[b,-r]])xyz.push(x+j*u,G+h,z+v)
+   if(i)for(let n=0;n<4;n++){
+    let k=(i-1)*4+n,t=(i-1)*4+(n+1)%4
+    idx.push(...(j>0?[k,t,k+4,k+4,t,t+4]:[k,k+4,t,k+4,t+4,t]))
+   }
+  })
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(xyz.length/3*2),2));g.setIndex(idx);g.computeVertexNormals()
+  put(g,0,0,0,1,1,1,col,20)
+ }
+ panel(0,.443,0,4.54,.362,1.82)
+ sections([[-2.24,2.27,.49,.91],[-2.31,2.25,.72,.94],[-2.23,2.08,.86,.901],[-2.1,1.38,.967,.864]],c)
+ const back=truck?-1.93:-1.62,rear=truck?-1.71:-.95
+ sections([[back,1.36,.965,.863],[rear,.46,H-.06,.688]],0x172632)
+ panel((rear+.46)/2,H-.029,0,.46-rear,.078,1.411)
+ panel(-2.258,.714,0,.064,.213,1.76,iron)
+ panel(2.271,.565,0,.028,.264,1.09,0x17181d,3)
+ for(let n=-2;n<=2;n++)panel(2.294,.57+.043*n,0,.018,.014,1.04,steel,3)
+ for(let v of [-1,1]){
+  for(let u of [-1.46,1.45]){
+   tire(u,v*.849,.337,.232,0x16161a);tire(u,v*.97,.211,.026,steel);tire(u,v*.985,.122,.017,iron)
+  }
+  panel(2.239,.755,.644*v,.084,.142,.438,0xcfd8db,20)
+  panel(-2.291,.769,.681*v,.057,.19,.438,0xb32117,20)
+  panel(.83,1.057,1.01*v,.217,.131,.294)
+  panel(-.33,(H+.91)/2,v*.778,.126,H-.96,.04,black,3,[-v*Math.atan(.174/(H-1)),0,0])
+  for(let [u,b] of [[1.35,.46],[back,rear]])rod([x+u*j,G+.957,z+v*.861],[x+b*j,G+H-.06,z+v*.691],.044,c,20)
+  for(let u of [-.077,-1.16])panel(u,.822,v*.928,.209,.044,.035,steel,3)
+  panel(0,.359,.908*v,4.37,.089,.052,black)
+  if(v===1)for(let u of [-2.32,2.319]){
+   panel(u,.59,0,.042,.146,.5,0x1e4d9a,4)
+   for(let a=-2;a<3;a++)panel(u+.025*Math.sign(u),.59,.079*a,.012,.058,.042,0xb9bda6,4)
+  }
+ }
+ panel(-1.82,.91,0,.71,.109,1.664)
+ panel(1.62,.895,0,.819,.11,1.697,c,20,[0,0,-.106*j])
+}
+for(let x of [-12,0,12]){
+ for(let n=0;n<15;n++){
+  let z=-28+3*n
+  box(x,G+.009,z,5.24,.017,.094,roadPaint)
+  if(n===14)continue
+  let j=x===0?pick([-1,1]):-Math.sign(x)
+  if(n%4!==2&&rand()>.177)sedan(x+R(-.13,.13),z+R(1.33,1.61),j,n)
+  for(let d of [-1,1])box(x-1.99*j,G+.079,z+1.5+d*.683,.224,.155,.51,0xb28b3d)
+ }
+ for(let j of [-1,1])box(x+2.58*j,G+.01,-7,.094,.019,42,roadPaint)
+ flush()
+}
+
+// The exit barrier is stuck half open. The only warm light in the A row is inside the toll booth.
+for(let x of [-18,-6,6,18]){
+ box(x,G+1.57,-31.48,5.6,3.14,.14,iron,3)
+ board(x,G+1.57,-31.39,5.51,3.13,shutter)
+ direction(x,G+2.82,-31.22,'车道封闭','C L O S E D',0)
+}
+for(let j of [-1,1]){
+ direction(j*6,G+2.84,9.36,j>0?'↑　A 区　收费亭':'↑　B 区　出口','P A R K I N G     /     B 2',0,3.85)
+ board(j*6,G+2.84,9.26,3.85,.758,sign(j>0?'↑　返回 B1':'←　返回 B1'),PI,17)
+ for(let k of [-1,1])rod([6*j+k,G+3.2,9.36],[6*j+k,G+4.1,9.36],.021,iron)
+}
+box(4,G+.523,-4.3,2.32,1.04,2.83,0x4c7168,2,'metal')
+box(4,G+1.71,-4.3,2.24,1.36,2.76,0x1d373d,8,'metal')
+for(let j of [-1,1])for(let k of [-1,1])box(4+j*1.11,G+1.71,-4.3+k*1.36,.108,1.36,.11,steel,3)
+box(4,G+2.52,-4.3,2.58,.3,3.16,0x2f4e49)
+box(4,G+1.055,-2.86,2.24,.076,.369,ivory,3)
+box(4,G+2.31,-2.809,2.16,.073,.109,0xf3b75c,5)
+board(4,G+1.82,-2.901,1.95,.48,sign('收费处','#7b291c','#ffdb8c','P    /    A 0 7'),0,17)
+board(3.43,G+.55,-2.872,.51,.69,notice,0)
+box(5.57,G+.61,-3.21,.49,1.22,.53,0xd28b33,3,'metal')
+box(5.57,G+1.24,-3.21,.28,.12,.33,0xff6041,15)
+flush()
+for(let n=0;n<13;n++)box(n*.248,0,0,.25,.142,.089,n%2?ivory:0xb3352c,3)
+flush()
+const boom=scene.children.at(-1)
+boom.position.set(5.57,G+1.08,-3.19)
+function raiseBarrier(dt,snap=false){
+ let a=p.friday===3?1.49:.368
+ boom.rotation.z=snap?a:clamp(a,boom.rotation.z-dt*.53,boom.rotation.z+dt*.53)
+}
+boom.rotation.z=.368
+for(let i=0;i<144;i++)box(R(2,9),G+.017,R(-4,6),R(.03,.214),.011,R(.09,.31),pick([old,lime,wood,iron]),2,false,[.019,R(0,6),.012])
+for(let i=0;i<39;i++)board(R(-19,19),G+.006,R(-27,26),1.81,1.81,crack,R(0,6),2,-PI/2)
+flush()
+const garageMeshes=scene.children.slice(garageStart)
+
 // Two slowly drifting banks of rain clouds. All weather is generated locally.
 const skyDome=new T.Mesh(new T.SphereGeometry(78,32,16),new T.ShaderMaterial({
  side:T.BackSide,depthWrite:false,uniforms:U,
@@ -1303,12 +1895,19 @@ function weatherTick(sec){
  let downstairs=camera.position.y<-.58
  for(let obj of envelopes)obj.visible=p.broadcast&&complete()&&!downstairs
  rainLines.visible=!downstairs
- for(let obj of subMeshes)obj.visible=downstairs||camera.position.z>10
+ let deep=camera.position.y< -4.88
+ for(let obj of subMeshes)obj.visible=!deep&&(downstairs||camera.position.z>10)
+ for(let obj of garageMeshes)obj.visible=deep||downstairs&&camera.position.z>9
+ for(let obj of parkingStairs)obj.visible=downstairs
+ for(let obj of canopy)obj.visible=!downstairs
+ for(let obj of keepsake)obj.visible=!downstairs&&p.friday===3
+ skyDome.visible=!downstairs
  for(let obj of streetMeshes)obj.visible=!downstairs||camera.position.z>17
  if(downstairs)return
  for(let i=0;i<rainPos.length;i+=6){
  let x=9.6*sin(i*191.13),z=17.45*cos(i*113.014)
  let y=22-((sec*(7.7+1.6*sin(i))+i*.367)%22)
+ if(y<18.6&&!(x>4.8&&x<5.44&&z>5&&z<10))y=27
  if((abs(z+9)<1.61&&y<12.83)||(hypot(abs(x)-6.07,z+14.58)<3.98&&y<18.6)||(x< -7.35&&abs(z)<8&&y<14.8))y=30
  rainPos[i]=x;rainPos[i+1]=y;rainPos[i+2]=z;rainPos[i+3]=x+.014;rainPos[i+4]=y+.183;rainPos[i+5]=z+.013
  }
@@ -1425,6 +2024,12 @@ function goSouth(){
  save()
 }
 $('south').onclick=goSouth
+$('garage').onclick=()=>{
+ begin()
+ Object.assign(p,{x:6,z:30.18,y:B,yaw:0,pitch:-.28,f:-1,ramp:-1})
+ message(p.friday?errands():'沿台阶下到 B2，向前走。内有突然的尖叫声，可在菜单静音。',6)
+ save()
+}
 function panelOpen(id){
  stopMove();mode='archive';panel=id;feedback='';codeEntry='';fromJournal=false
  if(document.pointerLockElement)document.exitPointerLock()
@@ -1439,7 +2044,9 @@ function panelClose(){
 function paintPanel(){
  const body=$('paper'),button=(id,msg)=>'<button data-do="'+id+'">'+msg+'</button>'
  let title='',html='',tag='B1　/　陇南地下商场'
- if(pages[panel]){
+ if(panel.startsWith('guest')||panel==='review'||panel==='after'){
+  ;({html,title,tag}=storyPanel(button))
+ }else if(pages[panel]){
  let [name,date,words]=pages[panel]
  title=name
  html='<p class="ink">'+date+'</p><p>'+words+'</p>'
@@ -1448,7 +2055,7 @@ function paintPanel(){
  else html+='<small>已收录手记　·　柜台单据 '+collected()+' / 3</small>'
  }else if(panel==='journal'){
  title='雨季手记';tag='梅雨百货　 /　 '+place()
- html='<p>'+mission()+'</p><p class="ink">柜台单据　'+collected()+' / 3　　'+(p.unlocked?'北门已开':'北门未开')+'</p>'
+ html=missionCard()+(p.friday>=2?button('review','重读委托和已听过的话'):'')+'<h3>雨季来信</h3><p>'+mission()+'</p><p class="ink">柜台单据　'+collected()+' / 3　　'+(p.unlocked?'北门已开':'北门未开')+'</p>'
  html+=p.notes.map((id,i)=>button(id,(i+1)+'　'+pages[id][0])).join('<br>')||'<p>还没有收录旧物。到一楼南厅，沿 B1 标牌下楼。</p>'
  html+='<p><small>数字键翻阅　·　按 M 查看导览，J 收起手记</small></p>'
  }else if(panel==='lock'){
@@ -1460,11 +2067,13 @@ function paintPanel(){
  title='梅雨百货 · 旧收音机'
  html='<p>灯丝还亮着。转动旋钮，重新接收歇业那天下午的寻人广播。</p><output>FM　'+(p.fm/10).toFixed(1)+'　MHz</output><div id="dial"><i style="left:'+((p.fm-880)/2)+'%"></i></div><div id="bar"><b style="width:'+signal()*100+'%"></b></div><p>'+button('left','◀  0.1')+button('right','0.1  ▶')+button('listen','收听　↵')+'</p><p class="ink">'+(feedback||(p.notes.includes('freq')?'搪瓷牌上写着 FM 96.3 MHz。':'线索在拱道西侧的搪瓷牌上。'))+'</p><small>← → 微调　·　↑ ↓ 调整 1 MHz　·　Enter 收听</small>'
  }
+ body.scrollTop=0
  body.innerHTML='<header>'+tag+button('close','收起 ×')+'</header><h2>'+title+'</h2>'+html+'<footer><span>E / Esc　返回</span>'+button('journal','J　雨季手记')+'</footer>'
 }
 function signal(){return 1/(1+abs(p.fm-963)*.55)}
 function panelKey(k){
  if(k==='KeyM'){$('archive').hidden=true;panel='';wasPlaying=true;save();pause(true);return}
+ if(storyKey(k.replace(/^(Digit|Numpad)/,'')))return
  if(k==='KeyJ'||k==='journal'){
  if(panel==='journal'){panelClose();return}
  panel='journal';paintPanel();return
@@ -1520,12 +2129,352 @@ function b1Map(g,rect,label){
  label(x*2.25,z,name)
  label(x,z,p.notes.includes(id)?'✓':'○','#9d4427')
  }
- label(12,27,'南口大厅')
- $('tasks').innerHTML='<small>地下篇　 /　 雨季来信</small><h3>停播的寻人启事</h3><p>'+mission()+'</p><p>已收录单据　'+collected()+' / 3</p><p>沿商街向北。打开手电筒，进店靠近柜台，按 E 调查。按 J 可以重读已找到的旧物。</p><small>从南口大厅沿楼梯返回 1F</small>'
+ rect(6,24,2.8,8,'#855f49');label(6,24,'↑','#fff');label(15,24,'B2 停车库',undefined,1.72);label(12,29,'南口大厅')
+ $('tasks').innerHTML='<small>地下篇　 /　 雨季来信</small><h3>停播的寻人启事</h3><p>'+mission()+'</p><p>已收录单据　'+collected()+' / 3</p><p>沿商街向北。打开手电筒，进店靠近柜台，按 E 调查。按 J 可以重读已找到的旧物。</p><small>从南口大厅西侧返回 1F，东侧通往 B2</small>'+missionCard()
  $('legend').textContent='▲ 当前位置　　↑ 北　　○ 旧物'
 }
 
-const player={x:.16,z:14.18,y:0,yaw:.014,pitch:.066,f:0,ramp:-1,light:false,found:[],notes:[],fm:950,unlocked:false,broadcast:false},keys={},saveId='meiyu-walk-v3'
+// The four regulars share a silhouette, but keep their own clothes and gestures.
+// Coordinates in this batch are local to each figure, scaled in metres.
+function apparition(idx){
+ const first=scene.children.length,blouse=[0x60878f,0x617784,0x7d615d,0x64816d,0xc19b72][idx],
+ hair=0x233441,skin=0xccbfa3,shoe=0x253748,slate=0x3e5360
+ const male=idx===1||idx===3
+ function shape(profile,c){
+  const g=new T.LatheGeometry(profile.map(([y,r])=>new T.Vector2(r,y)),24)
+  put(g,0,0,0,1,1,.627,c)
+ }
+ for(let k of [-1,1]){
+  let z=k*.057
+  ball(.108*k,.377,z,.087,.349,.093,slate)
+  ball(.105*k,.111,z+.049,.098,.076,.169,shoe)
+ }
+ shape([[.43,.286],[.68,.234],[.84,.216],[1.11,.184],[1.29,.242],[1.36,.178],[1.39,.09],[1.39,.001]],blouse)
+ if(male)shape([[.394,.229],[.992,.23]],slate)
+ ball(0,1.384,-.019,.068,.071,.062,skin)
+ ball(0,1.565,.013,.137,.19,.143,skin)
+ ball(0,1.622,-.031,.154,.166,.157,hair)
+ ball(-.043,1.687,.095,.115,.069,.069,hair,4,[0,0,.41])
+ ball(.081,1.666,.097,.086,.081,.052,hair,4,[0,0,-.61])
+ if(!idx)ball(0,1.552,-.167,.09,.105,.082,hair)
+ if(idx===1)ball(0,1.713,.015,.178,.072,.202,slate)
+ if(idx===4){
+  for(let k of [-1,1])ball(k*.102,1.366,-.094,.071,.263,.062,hair)
+  shape([[.29,.293],[.76,.233],[1,.19]],0x546276)
+  for(let k of [-1,1])ball(.094+.034*k,1.718,.134,.048,.038,.019,0xee8551,4,[0,0,k*.6])
+ }
+ for(let k of [-1,1]){
+  if(!male)ball(k*.127,1.52,-.034,.041,.155,.113,hair)
+  ball(k*.054,1.571,.143,.028,.007,.008,hair,4,[0,0,k*.14])
+  ball(k*.054,1.601,.137,.028,.005,.006,hair,4,[0,0,-k*.21])
+  rod([k*.126,1.355,.127],[0,1.196,.159],.024,0xded8bd,4)
+  let elbow=[k*.255,1.023,.044],hand=[k*(idx?.106:.068),idx===3?.91:.926,.249]
+  rod([k*.186,1.264,0],elbow,.083,blouse,4)
+  ball(k*.186,1.263,0,.093,.084,.091,blouse)
+  ball(...elbow,.077,.08,.08,blouse)
+  rod(elbow,hand,.067,blouse,4)
+  ball(hand[0]-k*.027,hand[1]-.016,.282,.069,.045,.073,skin,4,[0,-k*.69,.14*k])
+  ball(hand[0]-k*.048,hand[1]+.01,.278,.041,.027,.056,skin)
+ }
+ ball(0,1.53,.145,.014,.029,.015,skin)
+ ball(0,1.497,.146,.029,.005,.007,0xa45b55)
+ for(let k=0;k<4;k++)ball(0,1.15-k*.078,.129,.012,.011,.012,skin)
+ if(!idx){
+  box(0,.632,.249,.406,.39,.126,0xb08557)
+  put(new T.TorusGeometry(.107,.014,6,21),0,.824,.25,1,1,1,0xbd9261)
+  for(let i=0;i<5;i++)ball(.042*cos(i*1.257),.65+.042*sin(i*1.257),.316,.031,.031,.012,0xd7c6a3)
+ }else if(idx===2)box(0,.903,.224,.208,.129,.061,0x375366)
+ flush()
+ const body=scene.children[first],opacity=uniform(0),heat=uniform(0)
+ body.material=new T.ShaderMaterial({transparent:true,uniforms:{opacity,heat,time:U.time,grain:U.grain},
+ vertexShader:`attribute vec3 tint;varying vec3 n,dir,dye,pos;uniform float time;
+ void main(){vec3 p=position;pos=p;
+ p.x+=.019*sin(10.*p.y+time*2.)*max(0.,1.-p.y)+.06*sin(4.*p.y+time)*max(0.,.52-p.y);
+ vec4 mv=modelViewMatrix*vec4(p,1.);
+ dir=-mv.xyz;n=normalMatrix*normal;dye=tint;
+ gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform sampler2D grain;uniform float time,opacity,heat;varying vec3 n,dir,dye,pos;
+ void main(){
+ vec3 N=normalize(n);float edge=pow(1.-abs(dot(N,normalize(dir))),2.);
+ float veil=texture2D(grain,pos.xy*vec2(1.7,.64)+vec2(0.,-time*.17)).r;
+ float a=smoothstep(.12,.77,pos.y+.26*(veil-.5))*opacity;
+ vec3 aura=mix(vec3(.34,.84,.89),vec3(1.,.6,.21),heat);
+ vec3 c=dye*dye*(.36+.44*max(0.,dot(N,vec3(-.44,.72,.39))))+aura*(edge*.94+.16*veil+.044);
+ gl_FragColor=vec4(c,a*(.63+.33*edge+.08*veil));}`})
+ delete body.userData.depth
+ // Let only the nearest skin or fabric layer tint each pixel of the apparition.
+ const front=body.material.clone()
+ front.uniforms=body.material.uniforms;front.colorWrite=false
+ const shell=new T.Mesh(body.geometry,front)
+ shell.renderOrder=2;body.renderOrder=3;body.add(shell)
+ body.visible=false
+ const dust=new T.BufferGeometry(),vertices=new Float32Array(3*162)
+ for(let i=0;i<vertices.length;i+=3){vertices[i]=R(-.43,.43);vertices[i+1]=R(-.02,1.84);vertices[i+2]=R(-.25,.25)}
+ dust.setAttribute('position',new T.BufferAttribute(vertices,3))
+ const sparks=new T.Points(dust,new T.ShaderMaterial({transparent:true,blending:T.AdditiveBlending,depthWrite:false,uniforms:{time:U.time,heat,opacity},
+ vertexShader:`uniform float time,heat;void main(){vec3 p=position;
+ p.y=mod(p.y+time*.14,1.89)+heat*(1.8+position.x);
+ p.x+=sin(time*1.36+position.z*41.)*(.07+.98*heat);p.z+=heat*sin(position.y*91.);
+ vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=clamp((5.+16.*heat)/(-mv.z),1.,8.);gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform float heat,opacity;void main(){gl_FragColor=vec4(mix(vec3(.37,.74,.75),vec3(1.,.69,.28),heat),opacity*(.51+heat)*(1.-smoothstep(.04,.5,length(gl_PointCoord-.5))));}`}))
+ sparks.frustumCulled=false;sparks.renderOrder=4;body.add(sparks)
+ return {body,opacity,heat,fade:-30}
+}
+const visitors=[{x:6,z:1.5,y:G,name:'提布袋的女人'},...wings.map(w=>({x:w.j*18.77,y:w.f*level,z:-3.48,name:w.who}))]
+visitors.forEach((v,i)=>{
+ Object.assign(v,apparition(i))
+ spot(v.x,v.y+1.28,v.z,'与'+v.name+'交谈','','guest'+i,2.95)
+})
+const passing=apparition(4)
+// Breath, an irregular glottal pulse and three moving vowel resonances. No external samples.
+function voice(scream,volume,pan=0){
+ if(!ac||mute)return
+ const rate=ac.sampleRate,dur=scream?1.47:2.82,len=floor(rate*dur)
+ const clip=ac.createBuffer(1,len,rate),wave=clip.getChannelData(0)
+ let phase=0,prior=0,peak=.01
+ for(let i=0;i<len;i++){
+  let t=i/rate,span=scream?t:Math.max(0,t-.14)%1.24
+  let f=scream?235+465*(1-Math.exp(-t*14))*clamp(1.31-t*.83):234+158*sin(span*2.57)-52*span
+  f*=1+.041*sin(35*t+.63*sin(8*t))+.014*sin(89*t)+.006*sin(126*t)
+  phase=(phase+f/rate)%1
+  const breath=rand()-.5,gate=scream?clamp(t*22)*clamp((1.44-t)*1.48):clamp(t*5)*clamp((dur-t)*3)*pow(max(0,sin(span*2.57)),.55)
+  let pulse=phase<.65?pow(sin(phase*PI/.65),1.64):0
+  let v=(pulse-prior)*rate/4200+breath*(scream?.39:.19);prior=pulse
+  wave[i]=v*gate*(.92+.07*sin(22*t)+.05*breath)
+ }
+ const out=ac.createBuffer(1,len,rate),mix=out.getChannelData(0)
+ for(let [freq,q,amp] of (scream?[[815,7,1],[1360,8,.57],[2870,6,.21]]:[[469,6,1],[955,9,.47],[2180,6,.14]])){
+  let a=0,b=0,r=Math.exp(-PI*freq/q/rate),coeff=0
+  for(let k=0;k<len;k++){
+   if(k%64===0)coeff=2*r*cos(tau*freq*(1+.116*sin(4.8*k/rate))/rate)
+   const val=wave[k]+coeff*a-r*r*b;b=a;a=val
+   mix[k]+=val*amp*freq/800
+  }
+ }
+ for(let n of mix)peak=max(peak,abs(n))
+ for(let k=0;k<len;k++)mix[k]=Math.tanh(mix[k]*2/peak)
+ const src=ac.createBufferSource(),g=ac.createGain(),panNode=ac.createStereoPanner(),echo=ac.createDelay()
+ src.buffer=out;src.connect(g);g.gain.value=volume;g.connect(panNode);panNode.pan.value=clamp(pan,-1,1)
+ panNode.connect(master);panNode.connect(reverb);panNode.connect(echo);echo.delayTime.value=.23
+ const tail=ac.createGain();tail.gain.value=.24;echo.connect(tail);tail.connect(reverb);src.start()
+}
+
+let screamedAt=-100,cryDue=0,heardOnce=false
+function clearVisitors(){
+ screamedAt=-100;cryDue=0;heardOnce=false;U.panic.value=0;U.projected.value=-20
+ for(let v of [...visitors,passing]){v.fade=-30;v.body.visible=false;v.opacity.value=0}
+ slideDoors(0,true)
+}
+function given(i){return !!(p.returned&(1<<i))}
+function present(i){
+ return i===0?(p.friday===1||p.friday===2)&&t-screamedAt>1.46:p.friday===2&&!given(i-1)
+}
+function release(i){
+ visitors[i].fade=t
+ for(let [k,f] of [392,494,587,784,988].entries())glass(f,.084,k*.23,i%2?.3:-.3)
+}
+function haunting(){
+ let deep=p.f===-2&&p.ramp===-1,shop=storeAt(Math.sign(p.x),p.f)
+ if(!p.friday&&deep&&p.z<11){
+  p.friday=1;screamedAt=t;cryDue=t+6
+  voice(true,.39);hit(116,1.65,.32,'sine',0,0,39)
+  message('一声尖叫从 A07 收费亭传来。',2.15)
+  save()
+ }
+ let age=t-screamedAt
+ U.panic.value=age<1.46?clamp(1.5-age)*(.82+.16*sin(age*19)):0
+ if(age<1.46&&deep)impact=max(impact,.78*(1-age/1.46))
+ if(p.friday===1&&!heardOnce&&age>=1.46&&deep){
+  message('灯又亮了。收费亭前多了一个拎布袋的女人。　靠近按 E',5.5);heardOnce=true
+ }
+ if(p.friday<3&&t>cryDue&&(deep||p.ramp===-3||p.f===0&&p.x>15&&p.z< -8||shop&&abs(p.x)>15.1&&abs(p.z-2)<9.9&&!given(shop.i))){
+  let v=deep||p.ramp===-3?visitors[0]:visitors[shop.i+1]
+  let x=v.x-p.x,z=v.z-p.z,d=hypot(x,z)
+  voice(false,.069+.103/(1+.1*d),(x*cos(p.yaw)-z*sin(p.yaw))/max(1,d))
+  cryDue=t+R(8.6,15)
+ }
+ const shadow=passing.body
+ let phase=(t%13)/13,drift=0
+ if(deep&&p.friday<3){
+  drift=p.friday===0?.53:max(0,sin(t*.54))*.33
+  shadow.position.set(p.friday===0?6+sin(t*.97)*2:12+6*cos(t*.77),G+.06,5.31)
+ }else if(p.friday<3&&p.f===0&&p.x>14&&p.z< -8){
+  shadow.position.set(20+1.4*sin(t*.7),.06,-14.5+2*cos(t*.51));drift=.41*max(0,sin(t*.77))
+ }else if(shop&&abs(p.x)>12&&p.friday<2&&abs(p.z-2)<10){
+  shadow.position.set(shop.j*21.9,p.y+.07,2.9-5*phase)
+  drift=sin(phase*PI)*.31
+ }
+ shadow.visible=drift>.024;passing.opacity.value=drift;shadow.rotation.y=t*.77
+ visitors.forEach((v,i)=>{
+  let a=clamp((t-v.fade)/2.86),vanish=a<1
+  v.body.visible=abs(p.y-v.y)<2.45&&(present(i)||vanish)
+  if(!v.body.visible)return
+  let d=hypot(p.x-v.x,p.z-v.z)
+  let dissolve=vanish?1-a:i?1:clamp((age-1.46)*1.26)
+  v.opacity.value=dissolve*clamp((d-.2)*2.1)*(.89+.049*sin(t*2.89+i))
+  v.heat.value=vanish?a:0
+  v.body.position.set(v.x+.075*sin(t*1.53+i),v.y+.065+.064*sin(t*1.73+i)+a*a*(vanish?.67:0),v.z+.04*cos(t))
+  v.body.rotation.y=Math.atan2(p.x-v.x,p.z-v.z)+.068*sin(t)
+ })
+}
+function allowedSpot(o){
+ if(o.id.startsWith('guest')){
+  let i=+o.id.slice(-1)
+  if(!present(i)||i&&p.z>1.79)return false
+  o.name=i?'交还旧物 · '+wings[i-1].who:p.friday===1?'与提布袋的女人交谈':p.returned===15?'把回音带给沈阿姨':'与沈阿姨交谈'
+ }
+ if(o.id==='keepsake')return p.friday===3
+ if(o.id.startsWith('shop')){
+  const w=wings[+o.id.slice(-1)]
+  o.name=(p.doors&(1<<w.i)?'拉下':'升起')+'卷帘门 · '+w.name
+  if((p.doors&1<<w.i)&&abs(abs(p.x)-15)<.55&&abs(p.z-7)<1.72)return false
+ }
+ if(o.id.startsWith('prop'))return abs(p.x)>15.15
+ return true
+}
+function useWing(id){
+ let i=+id.slice(-1)
+ if(id.startsWith('shop'))toggleDoor(i)
+ else if(id.startsWith('guest'))panelOpen(id)
+ else if(id.startsWith('prop')){
+  if(i===0)hit(2190,.59,.17,'noise')
+  if(i===1){hit(3800,1.3,.08,'noise');glass(622,.07,.6);glass(494,.08,1.27)}
+  if(i===2)[659,784,988,784,659].forEach((f,j)=>glass(f,.081,j*.339))
+  if(i===3){U.projected.value=t;for(let j=0;j<24;j++)hit(811,.13,.091,'noise',j*.106)}
+  message(wings[i].detail,5)
+ }else return false
+ return true
+}
+
+// At the goodbye the two figures share the same shot for the first time.
+const lastBalloon=new T.Group()
+{
+ let start=scene.children.length
+ ball(0,0,0,.295,.347,.295,0xff3930,18)
+ rod([0,-.31,0],[0,-1.06,0],.012,0xe7c783)
+ flush()
+ for(let m of scene.children.slice(start))lastBalloon.add(m)
+ scene.add(lastBalloon);lastBalloon.visible=false
+}
+let farewellStart=0
+function goodbye(){
+ p.friday=3;save();mode='farewell';farewellStart=t
+ $('archive').hidden=true;panel='';$('hud').hidden=true
+ release(0);visitors[0].fade=t+.76;passing.body.visible=false
+ hit(157,1.57,.21,'noise',0,0,473);melody(.74)
+}
+function farewellFrame(dt){
+ t+=dt;let a=t-farewellStart
+ U.time.value=t;U.flash.value=0
+ camera.position.set(6.21+.22*sin(a*.6),G+1.34,5.64-.178*a)
+ camera.lookAt(6,G+1.13+.219*a,1.43)
+ raiseBarrier(dt)
+ const mother=visitors[0],child=visitors[4]
+ for(let v of [mother,child]){
+  let daughter=v===child
+  v.body.visible=true
+  v.body.position.set(daughter?6.74:5.91,G+.09+.031*sin(t*3)+.38*v.heat.value,1.34)
+  v.body.rotation.y=daughter?-.81:.67
+  v.heat.value=clamp((a-(daughter?1.23:.76))/2.85)
+  v.opacity.value=(daughter?clamp(a*1.1):1)*.96*(1-v.heat.value)
+ }
+ lastBalloon.visible=true
+ lastBalloon.position.set(6.97+.09*sin(t*3),G+2.25+.096*sin(t*4)+max(0,a-1.82)*.74,1.74)
+ weatherTick(t);draw()
+ if(a>=4.85)endGoodbye()
+}
+function endGoodbye(){
+ lastBalloon.visible=false
+ visitors[4].body.visible=visitors[0].body.visible=false;visitors[0].fade=-30
+ raiseBarrier(0,true);panelOpen('after')
+}
+
+// This story can be finished independently of the original broadcast.
+const memories=[
+ ['收货员 · 老顾','“你那袋东西里，装着最后一顿夜饭吧？白盖子，磕掉一块蓝边。摸摸底下，有我拿钉子刻的名字。”',
+ '老顾用拇指捋了捋缺口。\n\n“歇业前一晚，沈秀芳还来我这儿买鸡蛋。她那小印刷铺接了百货大楼两万张店庆海报，忙得没工夫做饭。我多蒸了一碗蛋，送到她机器旁边。”\n\n“第二天，送货车来了。卷帘门没开。海报上印的都是明天。”'],
+ ['录音员 · 小梁','“我记得那盘带子。用铅笔倒带，转到两面都露出蓝色的塑料齿，才能听清小姑娘说了什么。”',
+ '卡座咔哒一响。有个女孩清了三次嗓子。\n\n“沈秀芳女士，听到广播，请到中庭来。你的女儿给你排到了一个气球。”\n\n小梁笑了。“她俩每个星期五都来，一个买菜，一个排队。平常都是大人找孩子，阿禾偏要录一回找妈妈的。”'],
+ ['修理工 · 蒋伯','“我这脚踏气筒还好好的，就是头上那颗小铜件松了。打起气来，走廊里全听得见漏风。”',
+ '蒋伯拧紧气嘴，踩了一脚。气球一点点鼓起来。\n\n“孩子来找我，说妈妈舍不得把家里最后几张海报当废纸卖，躲在车库哭。我让她挑个颜色。”\n\n“她要红的。她说，车库那么暗，妈妈一抬头就能看见红的。”'],
+ ['六排八座 · 阿禾','“六排，我坐靠过道的。旁边那个座位我一直替她留着。你手里还有另一半吗？”',
+ '阿禾把两道锯齿对齐。纸背上，一行小字也拼好了。\n\n「凭此券，可请妈妈休息两小时。过期也算数。」\n\n“那天她只敢来跟我说，家里的铺子没了，以后买不起电影票了。”\n\n“请你帮我告诉她。那两小时，我还没用呢。”']
+]
+const meeting='“吓着你了？一到四点四十，这道栏杆就放下来。我喊了好久，也没人听见。”\n\n“我姓沈。以前每到星期五，我就带女儿来这里买菜。后来商场关了，手上还有四件东西没还。”\n\n她把一只布袋放到你手里。袋底缝着一张小票，上面写了四家店的名字。'
+const confession='“我叫沈秀芳。商场倒闭那天，店庆的货款一分也没结。我卖了机器，卖了房子，印刷铺还是破了产。”\n\n“我到死都怨他们。变成了鬼，还守在这里，想着只要等到开门，我就能拿回钱，回家跟阿禾说，妈没有把你的日子弄坏。”\n\n你把两半电影票放到她手里。她摸着背面那行字，忽然问你。\n\n“原来她一直想要的，是我坐下来陪她两小时？”'
+const ending='栏杆第一次向上抬起。没有车开过去。\n\n黑暗里传来一阵漏风似的笑声。一只红气球在两排车顶上跳了两下，有人从另一头牵住了线。\n\n“妈，今天星期几？”\n“星期一呀。”\n“那就算星期五。”\n\n她终于松开了抓着账本的手。散落的纸页在半空翻了个身，变成两张并排的电影票。'
+const fridayTitle='星期五的气球'
+const countGiven=()=>wings.filter(w=>given(w.i)).length
+function errands(s=p){
+ if(!s.friday)return '从 B1 南口向东下楼，循哭声走向 B2 的 A07 收费亭。'
+ if(s.friday===1)return 'B2 · A07 收费亭前，靠近提布袋的女人，按 E 交谈。'
+ if(s.friday===3)return '怨灵已散。中庭许愿池边，留下了一只红气球。'
+ return s.returned===15?'四件旧物都已归还。回 B2 的 A07 收费亭，把阿禾的话带给沈阿姨。':'在各店门口按 E，进门走到尽头，沿箭头去后室。'
+}
+const receipt=()=>wings.map(w=>'<div class="row'+(given(w.i)?' paid':'')+'"><span>'+(given(w.i)?'✓ ':'○ ')+w.where+'</span><b>'+w.item+'</b></div>').join('')
+const missionCard=()=>'<div class="errands"><h3>'+fridayTitle+'　'+(p.friday===3?'已完成':p.friday===2?countGiven()+' / 4':'')+'</h3><p>'+errands()+'</p>'+(p.friday>=2?receipt():'')+'</div>'
+function storyPanel(btn){
+ let title=fridayTitle,html='',tag='B2　 /　 A07　·　停车票背面'
+ if(panel==='guest0'){
+  if(p.friday===1){
+   title='提布袋的女人';html='<p>'+meeting+'</p>'+btn('accept','接过布袋　↵')
+  }else if(p.returned!==15){
+   title='沈阿姨';html='<p>“还有人没等到你。纸条夹在袋口，字有点淡了。”</p>'+missionCard()
+  }else{
+   title='迟到的两个小时';html='<p>'+confession+'</p>'+btn('release','「她等你开场呢。」　送她离开　↵')
+  }
+ }else if(panel==='after'){
+  title='那就算星期五';tag='梅雨百货　 /　 '+fridayTitle
+  html='<p>'+ending+'</p><div id="record">委托完成　·　怨灵已散　 /　 旧物 4 件</div><p><small>回到一楼许愿池旁，可以找到她们的红气球。</small></p>'+btn('home','回中庭看看')+btn('close','留在这里')
+ }else if(panel==='review'){
+  tag='雨季手记　 /　 委托回放'
+  html=missionCard()+'<p>'+meeting+'</p>'+memories.map((m,i)=>given(i)?'<h3>'+m[0]+'</h3><p>'+m[2]+'</p>':'').join('')+(p.friday===3?'<h3>迟到的两个小时</h3><p>'+confession+'</p><h3>那就算星期五</h3><p>'+ending+'</p>':'')
+ }else{
+  const i=+panel.slice(-1)-1,w=wings[i],m=memories[i]
+  title=m[0];tag=w.where
+  if(given(i)){
+   html='<p>'+m[2]+'</p><div id="record">已归还　'+w.item+'　 /　 '+countGiven()+' 件</div><p>'+errands()+'</p>'+btn('close','道别　↵')
+  }else{
+   html='<p>'+m[1]+'</p><p class="ink">从沈阿姨的布袋里拿出</p><div class="items">'+[2,0,3,1].map((n,k)=>given(n)?'':btn('give'+n,(k+1)+'　'+wings[n].item)).join('')+'</div><p>'+(feedback||'点击物品或按对应数字。')+'</p>'
+  }
+ }
+ return {title,html,tag}
+}
+function storyKey(k){
+ if(panel==='journal'&&k==='review'&&p.friday>=2){panel='review';paintPanel();return true}
+ if(panel==='review'&&['Escape','KeyE','close'].includes(k)){panel='journal';paintPanel();return true}
+ if(panel==='after'&&k==='home'){$('archive').hidden=true;panel='';begin(true);save();return true}
+ if(!panel.startsWith('guest'))return false
+ const i=+panel.slice(-1)-1
+ if(i<0){
+  if(p.friday===1&&(k==='accept'||k==='Enter')){
+   p.friday=2;panelClose();glass(494);glass(659,.088,.26);message('接到委托　·　星期五的气球　　J 查看小票　/　M 查看店铺',6)
+  }else if(p.friday===2&&p.returned===15&&(k==='release'||k==='Enter')){
+   goodbye()
+  }
+ }else if(given(i)){if(k==='Enter')panelClose()}
+ else if(p.friday===2){
+  const n=k.startsWith('give')?+k.slice(-1):[2,0,3,1][Number(k)-1]
+  if(n===undefined||given(n))return true
+  if(i===n){p.returned|=1<<i;release(i);save();feedback=''}
+  else{feedback='对方摇了摇头。你把'+wings[n].item+'放回了袋里。';hit(202,.51,.097)}
+  paintPanel()
+ }
+ return true
+}
+function garageMap(rect,label){
+ rect(0,0,48,64,'#47645f');rect(0,0,47,63,'#ece4c9')
+ for(let x of [-12,0,12])for(let i=0;i<14;i++)rect(x,-26.5+i*3,5.16,2.7,i%4===2?'#dcd2b6':'#a9b8a9')
+ for(let x of [-18,-6,6,18])label(x,-18,'↑')
+ rect(6,24,2.8,8,'#3b7366');label(6,24,'↓','#fff');label(14,24,'返回 B1',undefined,1.75)
+ rect(4,-4,2.65,3,'#9a6136');label(6,1.5,'◎','#942c1a',2.88)
+ rect(15,-3,12,5,'#fbf5dd');label(15,-3,'A07 收费亭','#903a26',1.78)
+ label(-13,20,'B2  地下停车库')
+ $('tasks').innerHTML='<small>B2　 /　 南口停车场</small>'+missionCard()+'<p>沿中间车道往北走。按 F 开灯，按 E 交谈。原路上楼，或在暂停菜单选择「回到中庭」。</p>'
+ $('legend').textContent='▲ 你的位置　　 ↑ 北　　 ◎ 收费亭前'
+}
+
+const player={x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1,light:false,found:[],notes:[],fm:950,unlocked:false,broadcast:false,friday:0,returned:0,doors:0},keys={},saveId='meiyu-walk-v3'
 let mode='menu',played=false,drag=false,locked=false,wasPlaying=false,hud=true,t=0,last=0,stepDist=0,stride=0,vx=0,vz=0,impact=0,zone='',noticeUntil=0,zoneUntil=0,active=null,lastBump=-1,restored=null
 const p=player, IDs=['frog','game','bell'], complete=()=>IDs.every(a=>p.found.includes(a))
 // The existing save key remains valid for 1.0 and 1.1.
@@ -1536,18 +2485,27 @@ function decodeSave(raw){
  if(!obj||typeof obj!=='object'||!Array.isArray(obj.found))throw Error()
  for(let field of Object.keys(s))if(Object.hasOwn(obj,field))s[field]=obj[field]
  if(!['x','y','z','yaw','pitch','ramp','f'].every(k=>Number.isFinite(obj[k]))||
- !Number.isInteger(s.f)||s.f< -1||s.f>3||!Number.isInteger(s.ramp)||s.ramp< -2||s.ramp>2||
+ !Number.isInteger(s.f)||s.f< -2||s.f>3||!Number.isInteger(s.ramp)||s.ramp< -3||s.ramp>2||
  abs(s.x)>23.58||abs(s.z)>31.58||abs(s.pitch)>1.4||abs(s.yaw)>1e7||
  !['light','broadcast','unlocked'].every(k=>typeof s[k]==='boolean')||
  !Number.isInteger(s.fm)||s.fm<880||s.fm>1080||
  !Array.isArray(s.notes)||s.notes.some(id=>typeof id!=='string'||!Object.hasOwn(pages,id))||
  s.found.some(id=>!IDs.includes(id))||s.notes.length>Object.keys(pages).length||s.found.length>3||
  new Set(s.found).size!==s.found.length||new Set(s.notes).size!==s.notes.length)throw Error()
+ if(!Number.isInteger(s.doors)||s.doors<0||s.doors>15||!Number.isInteger(s.friday)||s.friday<0||s.friday>3||
+ !Number.isInteger(s.returned)||s.returned<0||s.returned>15||s.friday<2&&s.returned||s.friday===3&&s.returned!==15)throw Error()
+ if(s.ramp===-3&&(abs(s.x-6)>1.045||s.z<20||s.z>28||![-1,-2].includes(s.f)))throw Error()
  if(s.ramp===-2&&(abs(s.x+5)>1.47||s.z<19.5||s.z>27.5||![0,-1].includes(s.f)))throw Error()
  if(s.ramp>=0&&(s.x< -9.57||s.x> -7.87||abs(s.z)>5||![s.ramp,s.ramp+1].includes(s.f)))throw Error()
- const height=s.ramp===-2?-level*(s.z-19.5)/8:s.ramp<0?s.f*level:(s.ramp+(.5-s.z/10))*level
+ const height=s.ramp===-3?G+level*(s.z-20)/8:s.ramp===-2?-level*(s.z-19.5)/8:s.ramp<0?s.f*level:(s.ramp+(.5-s.z/10))*level
  if(abs(height-s.y)>.01)throw Error()
  if(!obj.notes&&s.f===0&&stairOpening(s.x,s.z,.4))Object.assign(s,{x:-5,z:17,y:0,yaw:PI,pitch:-.23,ramp:-1})
+ if(!Object.hasOwn(obj,'doors')){
+  const newStairs=abs(s.x-6)<1.78&&abs(s.z-24)<4.36
+  const newCabinets=abs(s.x-8.64)<.88&&(abs(s.z-25)<.65||abs(s.z-23.4)<.65)
+  if(s.f===-1&&(newStairs||newCabinets))Object.assign(s,{x:6,z:29.85,yaw:0,pitch:-.21})
+  if(storeAt(Math.sign(s.x),s.f)&&abs(s.x)>14.46&&abs(s.z-2)<10.36)Object.assign(s,{x:12.6*Math.sign(s.x),z:7,yaw:-Math.sign(s.x)*PI/2,pitch:0})
+ }
  return s
 }
 try{
@@ -1561,15 +2519,15 @@ function save(){
 }
 const currentSave=()=>played?p:restored
 function progress(s){
- const floorName=s.ramp===-2?'南口楼梯':s.ramp>=0?'西侧扶梯':s.f===-1?'B1 地下商街':(s.f+1)+'F'
- return floorName+'　·　试音 '+s.found.length+'/3　·　手记 '+s.notes.length+'/'+Object.keys(pages).length
+ const floorName=s.ramp===-3?'车库楼梯':s.f===-2?'B2 停车库':s.ramp===-2?'南口楼梯':s.ramp>=0?'西侧扶梯':s.f===-1?'B1 地下商街':(s.f+1)+'F'
+ return floorName+'　·　试音 '+s.found.length+'/3　·　手记 '+s.notes.length+'/'+Object.keys(pages).length+(s.friday?'　·　'+(s.friday===3?'气球 ✓':'归还 '+wings.filter(w=>s.returned&1<<w.i).length+'/4'):'')
 }
 function showMenu(){
  const s=currentSave()
  $('start').disabled=false
  $('start').innerHTML=(s?'继续游戏':'开始新游戏')+' <span>→</span>'
  $('restart').hidden=$('newGame').hidden=!s
- $('story').innerHTML=s?'<small>'+(played?'已暂停':'上次探索')+'　 /　'+progress(s)+'</small><br>'+(s.notes.includes('summer')?'雨季来信已读。商场仍可自由探索。':s.broadcast?'地下广播已恢复。回到中庭听听吧。':'楼下的广播，还在找一个叫小满的孩子。'):'梅雨季，商场早已歇业。<br>楼下的广播，还在找一个叫小满的孩子。'
+ $('story').innerHTML=s?'<small>'+(played?'已暂停':'上次探索')+'　 /　'+progress(s)+'</small><br>'+(s.friday?errands(s):s.notes.includes('summer')?'雨季来信已读。商场仍可自由探索。':s.broadcast?'地下广播已恢复。回到中庭听听吧。':'楼下的广播，还在找一个叫小满的孩子。'):'百货大楼歇业后的第十六天。<br>地下两层，有人攥着一张过期的电影票。'
  if(storageWarning)$('story').textContent=storageWarning
 }
 function manage(action=''){
@@ -1587,7 +2545,7 @@ function manage(action=''){
  $('saveSummary').textContent='即将导入　'+progress(incoming)
  $('saveMsg').textContent=s?'确认后会覆盖当前进度。建议先导出备份。':'导入后可在主菜单选择继续游戏。'
  }else if(action){
- $('saveMsg').textContent='将清除当前位置、试音、手记和全部解谜进度。'+(action==='new'?'随后从一楼中庭重新开始。':'随后返回主菜单。')+'此操作无法撤销，建议先导出备份。'
+ $('saveMsg').textContent='将清除当前位置、试音、手记、委托和全部解谜进度。'+(action==='new'?'随后从一楼中庭重新开始。':'随后返回主菜单。')+'此操作无法撤销，建议先导出备份。'
  }
  if(!saveBox.open)saveBox.showModal()
  $('cancelSave').focus()
@@ -1625,7 +2583,7 @@ $('commitSave').onclick=()=>{
  stopMove();Object.assign(p,JSON.parse(fresh));hud=true
  ac?.close();ac=null;master=null;nextBell=nextDrip=nextMusic=0
  t=stride=stepDist=noticeUntil=zoneUntil=impact=0;lastBump=-1;active=null
- lift=0;moveGate(0)
+ lift=0;moveGate(0);clearVisitors();raiseBarrier(0,true)
  for(let k of ['pool','memory','power','arcade','flash'])U[k].value=0
  U.frogTime.value=U.bellTime.value=-20;U.time.value=post.impact.value=0
  water.material.uniforms.drop.value.set(0,3,-30)
@@ -1645,12 +2603,12 @@ function pause(map=false){
  if(!map)showMenu()
 }
 function begin(reset=false){
- if(!played&&restored){Object.assign(p,restored);if(p.unlocked)moveGate(2);U.memory.value=+p.broadcast}
- if(reset)Object.assign(p,{x:.16,z:14.18,y:0,yaw:.014,pitch:.066,f:0,ramp:-1})
+ if(!played&&restored){Object.assign(p,restored);slideDoors(0,true);if(p.unlocked)moveGate(2);U.memory.value=+p.broadcast}
+ if(reset)Object.assign(p,{x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1})
  mode='run';wasPlaying=false;zone='';stopMove()
  $('menu').hidden=$('booklet').hidden=true;$('hud').hidden=!hud
  soundOn()
- if(!played&&!restored)message('回头前往南厅 B1　·　M 查看导览　·　F 手电筒',5)
+ if(!played&&!restored)message('南厅可下 B1 和 B2　·　M 导览　·　J 手记　·　F 手电筒',5)
  played=true
  try{canvas.requestPointerLock()?.catch(()=>message('按住鼠标拖动环视，或用方向键转头。',4))}catch{}
 }
@@ -1676,6 +2634,7 @@ window.onpagehide=save
 window.onkeyup=e=>keys[e.code]=false
 window.onkeydown=e=>{
  if(saveBox.open)return
+ if(mode==='farewell'){if(e.code==='Escape')endGoodbye();return}
  if(mode==='archive'){e.preventDefault();if(!e.repeat||e.code.startsWith('Arrow'))panelKey(e.code);return}
  if(e.repeat)return
  let k=e.code
@@ -1694,15 +2653,20 @@ window.onkeydown=e=>{
 }
 function photo(){
  draw()
- let link=document.createElement('a');link.download='梅雨百货_'+(p.f<0?'B1':(p.f+1)+'F')+'_'+Date.now()+'.jpg';link.href=canvas.toDataURL('image/jpeg',.95);link.click()
+ let link=document.createElement('a');link.download='梅雨百货_'+(p.f<0?'B'+(-p.f):(p.f+1)+'F')+'_'+Date.now()+'.jpg';link.href=canvas.toDataURL('image/jpeg',.95);link.click()
  hit(1600,.149,.18,'noise');hit(600,.1,.2,'noise',.128);message('留影已拍下',1.4)
 }
 function place(){
+ if(p.ramp===-3)return 'B2　停车库楼梯'
+ if(p.f===-2)return 'B2　'+(hypot(p.x-6,p.z-1.5)<7?'A07 · 旧收费亭':'地下停车库')
+ const w=storeAt(Math.sign(p.x),p.f)
+ if(w&&abs(p.x)>15&&abs(p.z-2)<10)return (p.f+1)+'F　'+w.name+(p.z<2?' · '+w.room:'')
  if(p.f===0&&abs(p.x+5)<2.5&&p.z>15&&p.z<=19.5)return '1F　南厅 · 地下商街入口'
  if(p.ramp===-2)return 'B1　南口楼梯'
  if(p.f===-1)return 'B1　'+(p.z>18.5?'陇南地下商场':p.z< -23?'旧广播室':p.z< -9?'三号洞':abs(p.x)>2.6?(p.z>13?'海鸥照相馆':p.z>4?'兰心裁缝铺':p.z< -1?'小波音像':'南方文具'):'北街')
  if(p.ramp>=0)return '西侧 · 停运扶梯'
  let prefix=(p.f+1)+'F　'
+ if(!p.f&&p.x>15&&p.z< -8&&p.z> -18)return prefix+'百货内场 · 旧柜组'
  if(!p.f&&p.z<-22)return prefix+'海星游艺厅'
  if(!p.f&&p.z>22)return prefix+'南厅 · 顾客服务中心'
  if(p.f===1&&p.x>11&&abs(p.z-2)<5)return prefix+'风铃汤屋'
@@ -1718,7 +2682,8 @@ function guide(){
  let g=$('map').getContext('2d');g.clearRect(0,0,480,610);g.save();g.translate(240,305);g.scale(8.45,8.45)
  function rect(x,z,w,d,c){g.fillStyle=c;g.fillRect(x-w/2,z-d/2,w,d)}
  function label(x,z,s,c='#21534c',sz=2.16){g.font='bold '+sz+'px Microsoft Yahei';g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,z)}
- if(p.f<0||p.ramp===-2)b1Map(g,rect,label)
+ if(p.ramp===-3||p.f===-2)garageMap(rect,label)
+ else if(p.f<0||p.ramp===-2)b1Map(g,rect,label)
  else{
  rect(0,0,49,65,'#385953');rect(0,0,48,64,'#fbf5dd')
  for(let j of [-1,1]){
@@ -1738,11 +2703,25 @@ function guide(){
  }
  rect(-5,23.5,3.6,8,'#98704a');label(-5,23,'B1','#fff',1.65);label(-5,20,'↓','#fff',1.8)
  }
+ if(p.f>=0&&p.ramp!==-2){
+ if(!p.f){rect(19.36,-13,8.68,10,'#b8b4a2');label(19.36,-13,'内场',undefined,1.65);label(21.9,-18,'↑',undefined,1.7)}
+ for(let w of wings){
+ let x=w.j*19.4,z=6.85
+ if(p.f!==w.f)continue
+ rect(x,2,8.73,19.57,given(w.i)?'#bedbc2':'#f2ce9f')
+ label(x,-3.48,w.room,'#703e2b',1.69)
+ label(x,2,'↑','#984c21')
+ label(x,z,w.name,'#80381f',1.72)
+ label(x,9.4,given(w.i)?'✓':'E 开门','#80381f',1.51)
+ }
+ $('tasks').insertAdjacentHTML('beforeend',p.friday>=1?missionCard():'<p>1F 东超市、西音像　/　2F 西乐园　/　3F 东影院</p><small>B2　从 B1 南口大厅东侧下楼</small>')
+ }
  g.translate(p.x,p.z);g.rotate(-p.yaw);g.fillStyle='#163f40';g.beginPath();g.moveTo(0,-2.7);g.lineTo(1.16,.95);g.lineTo(0,.58);g.lineTo(-1.16,.95);g.closePath();g.lineWidth=.49;g.strokeStyle='white';g.stroke();g.fill();g.restore()
 }
 function interact(){
  if(!active){message('靠近物件，面向它再试试。',1.5);return}
  let {text,id}=active,was=complete()
+ if(useWing(id))return
  if(id==='summer'&&!p.notes.includes('summer'))melody(.77)
  if(pages[id]||id==='lock'||id==='tune'){
  if(id==='lock'&&p.unlocked){message('卷帘门已经打开。');return}
@@ -1770,6 +2749,7 @@ function focus(){
  active=null
  const eye=camera.position,dir=camera.getWorldDirection(V())
  for(let o of spots){
+ if(!allowedSpot(o))continue
  if(o.id==='summer'&&!(p.broadcast&&complete()))continue
  if(o.id==='book'&&p.broadcast&&complete()&&p.x<5.26)continue
  if(o.id==='lock'&&p.unlocked)continue
@@ -1804,10 +2784,20 @@ function moveAxis(x,z){
  if(z<=19.5){f=0;r=-1}
  if(z>=27.5){f=-1;r=-1}
  }
- let y=r===-2?-level*(z-19.5)/8:r<0?f*level:(r+(.5-z/10))*level
- if(r===-1&&f<0){
+ if(r===-1&&abs(x-6)<1.4){
+  if(f===-1&&p.z>=28&&z<28)r=-3
+  if(f===-2&&p.z<=20&&z>20)r=-3
+ }
+ if(r===-3){
+  if(abs(x-6)>1.045)return 'metal'
+  if(z<=20){f=-2;r=-1}
+  if(z>=28){f=-1;r=-1}
+ }
+ let y=r===-3?G+level*(z-20)/8:r===-2?-level*(z-19.5)/8:r<0?f*level:(r+(.5-z/10))*level
+ if(r===-1&&(f===-2||f===-1)&&carStair(x,z))return 'metal'
+ if(r===-1&&f===-1){
  if(stairOpening(x,z)||abs(x)>9.46||z< -30.82||z>31.29)return 'stone'
- }else if(r===-1){
+ }else if(r===-1&&f>=0){
  if(!f){
  if(stairOpening(x,z))return 'metal'
  if(hypot(x/(rx+.46),(z-pondZ)/(rz+.455))<1)return 'rim'
@@ -1847,12 +2837,12 @@ function walk(dt){
  let dist=hypot(p.x-x,p.z-z);stride+=dist;stepDist+=dist
  if(stepDist>.797){
  stepDist=0
- let wetStep=p.f<0&&underWet.some(v=>hypot(p.x-v.x,p.z-v.z)<v.r)||p.y===0&&wet.some(v=>hypot(p.x-v.x,(p.z-v.z)/.68)<v.r)
+ let wetStep=p.f===-2||p.f<0&&underWet.some(v=>hypot(p.x-v.x,p.z-v.z)<v.r)||p.y===0&&wet.some(v=>hypot(p.x-v.x,(p.z-v.z)/.68)<v.r)
  step(p.ramp>=0||p.f===2&&abs(p.x)<10&&abs(p.z+9)<1.6?'metal':wetStep?'wet':'tile',s>3?1.15:.76)
  }
 }
 function update(dt){
- t+=dt;U.time.value=t;if(p.unlocked&&lift<1)moveGate(dt);walk(dt);kickCans(dt)
+ t+=dt;U.time.value=t;if(p.unlocked&&lift<1)moveGate(dt);slideDoors(dt);walk(dt);kickCans(dt);haunting();raiseBarrier(dt)
  impact*=Math.exp(-dt*9);post.impact.value=impact
  let bob=min(1,hypot(vx,vz)*.32)
  camera.position.set(p.x,p.y+1.613+.031*bob*sin(stride*7.88)+.005*sin(t*1.75)-impact*.052,p.z)
@@ -1869,7 +2859,8 @@ function update(dt){
 let elapsed=0,samples=0
 function loop(now){
  let dt=min(.07,(now-last)*.001);last=now
- if(mode==='run'){
+ if(mode==='farewell')farewellFrame(dt)
+ else if(mode==='run'){
  update(dt);draw()
  elapsed+=dt;samples++
  if(elapsed>2.7){
