@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>梅雨百货 ｜ V1.3 · 数到十再睁眼</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>梅雨百货 ｜ V1.4 · 后世水池</title>
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#101719;color:#fff8df;font:15px/1.65 "Microsoft YaHei",sans-serif;user-select:none}
 [hidden]{display:none!important}#screen,#menu,#hud,#booklet{position:absolute;inset:0;width:100%;height:100%}
@@ -165,7 +165,7 @@ button{touch-action:manipulation}
  .touch #menu #choices button{min-width:0;padding:6px 9px;font-size:13px;letter-spacing:.035em;background-color:#0c262bd4;min-height:40px}
  .touch #menu #choices button span{font-size:12px}
  .touch #menu #choices #start{background:#ffdf93;margin:0}
- .touch #menu #choices :is(#start,#park,#south,#garage){grid-column:1/-1}
+ .touch #menu #choices :is(#start,#portalTrip,#park,#south,#garage){grid-column:1/-1}
  .touch #menu footer{grid-row:3;grid-column:1;gap:0;line-height:1.25}
  .touch #gestures{font-size:11px}
  .touch #menu footer button{padding:6px 5px;min-height:35px}
@@ -180,18 +180,35 @@ button{touch-action:manipulation}
  .touch #menu header{height:20px}
 }
 @media(orientation:landscape) and (max-height:600px) and (min-width:550px){
- .touch #archive #paper:is([data-panel=lock],[data-panel=tune]){
+ .touch #archive #paper:is([data-panel=lock],[data-panel=tideLock],[data-panel=tune]){
   display:grid;grid-template-columns:44% 1fr;column-gap:14px;align-content:start;font-size:13px
  }
  .touch #paper .device{grid-column:2;grid-row:2/6;padding-top:6px}
- .touch #paper:is([data-panel=lock],[data-panel=tune]) :is(header,footer){grid-column:1/-1}
- .touch #paper:is([data-panel=lock],[data-panel=tune]) h2{font-size:17px;margin:10px 0 2px}
- .touch #paper:is([data-panel=lock],[data-panel=tune]) p{margin:4px 0;line-height:1.5}
+ .touch #paper:is([data-panel=lock],[data-panel=tideLock],[data-panel=tune]) :is(header,footer){grid-column:1/-1}
+ .touch #paper:is([data-panel=lock],[data-panel=tideLock],[data-panel=tune]) h2{font-size:17px;margin:10px 0 2px}
+ .touch #paper:is([data-panel=lock],[data-panel=tideLock],[data-panel=tune]) p{margin:4px 0;line-height:1.5}
  .touch #paper .device output{padding:3px;font-size:21px}
  .touch #paper .device #keys{margin-top:3px}
  .touch #paper .device button{padding:4px 6px;min-height:37px}
  .touch #paper .device #keys button{font-size:16px}
- .touch #paper:is([data-panel=lock],[data-panel=tune]) footer{margin-top:3px}
+ .touch #paper:is([data-panel=lock],[data-panel=tideLock],[data-panel=tune]) footer{margin-top:3px}
+}
+
+
+#choices #portalTrip{color:#baf7f6;background:linear-gradient(90deg,#337a8566,transparent)}
+#choices #portalTrip span{font-weight:bold;color:#baf7f6}
+#paper[data-panel=tideLock],#paper[data-panel=ticket]{border-color:#357477}
+.rub{display:flex;gap:6px;justify-content:space-between;font-size:14px;margin-block:13px}
+.rub span{background:#d0d7c0;padding:7px 9px;border-bottom:1px solid #749487}
+.swimticket{margin:12px 0;padding:14px 10px;text-align:center;background:#b6dad3;color:#155864;line-height:2;outline:1px dashed #497574;outline-offset:-6px}
+@media(orientation:landscape) and (max-height:600px){
+ .touch #menu #choices :is(#south,#garage){grid-column:auto}
+ .touch #menu #choices :is(#south,#garage) span{display:none}
+ .touch .rub{font-size:12px;gap:2px;margin:4px 0;flex-wrap:wrap}
+ .touch .rub span{padding:4px}
+}
+@media(max-width:460px){
+ .rub{font-size:12px;gap:3px}.rub span{padding:6px}
 }
 
 </style></head>
@@ -207,11 +224,12 @@ button{touch-action:manipulation}
 </div></div>
 <button id="skipRide" hidden>跳过　›</button>
 <div id="menu">
-<header><div class="logo"><svg viewBox="-25 -25 50 50"><g id="petal"><ellipse cy="-14" rx="7" ry="10"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3"/></svg>上海　/　数到十再睁眼　 V1.3</div><div class="date">2001.07.16　 MON　 16:40</div></header>
+<header><div class="logo"><svg viewBox="-25 -25 50 50"><g id="petal"><ellipse cy="-14" rx="7" ry="10"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3"/></svg>上海　/　后世水池　 V1.4</div><div class="date">2001.07.16　 MON　 16:40</div></header>
 <main><h1>梅雨百货</h1><div class="en">MEIYU DEPARTMENT STORE</div>
 <div id="story" class="story"></div>
 <nav id="choices" aria-label="主菜单">
 <button id="start" disabled>正在布置中庭…</button>
+<button id="portalTrip">前往后世水池入口<span>4F ↗</span></button>
 <button id="park">前往星星儿童乐园<span>5F ↑</span></button>
 <button id="garage">前往停车库入口<span>B2 ↓</span></button>
 <button id="south">前往地下街入口<span>B1 ↓</span></button>
@@ -223,7 +241,7 @@ button{touch-action:manipulation}
 <footer><div id="gestures">左手移动 · 右手环视 · 建议横屏</div><div id="controls"><span><kbd>WASD</kbd>移动</span><span>鼠标环视</span><span><kbd>Shift</kbd>快走</span><span><kbd>F</kbd>手电筒</span><span><kbd>E</kbd>互动</span><span><kbd>M</kbd>导览</span><span><kbd>J</kbd>手记</span><span><kbd>Esc</kbd>暂停</span></div>
 <div><button id="audioBtn">声音 开</button>　<button id="full">全屏</button></div></footer></div>
 <dialog id="saveBox" aria-labelledby="saveTitle">
-<div class="slip">梅雨百货　 /　 数到十再睁眼　 ·　 V1.3</div>
+<div class="slip">梅雨百货　 /　 后世水池　 ·　 V1.4</div>
 <h2 id="saveTitle">存档管理</h2><p id="saveSummary"></p>
 <div id="actions">
 <button id="backup">导出存档</button><button id="loadFile">导入存档</button>
@@ -237,7 +255,7 @@ button{touch-action:manipulation}
 <div class="line"><canvas width="480" height="610" id="map"></canvas><section id="tasks"><small>SUMMER 2001　/　特别活动</small><h3>找回水池的三段旋律</h3>
 <p>靠近下方三处，面向物件按 E 试音。三声集齐，中庭的喷泉就会重新开演。</p><div id="check"></div>
 <p>西侧扶梯已停运，可沿台阶步行。上楼后绕回扶梯南端，继续往上走。</p>
-<small>B1　从一楼南厅西侧下楼<br>3F　观景天桥　/　4F　屋顶回廊　/　5F　乐园</small></section></div>
+<small>B1　从一楼南厅西侧下楼<br>3F　观景天桥　/　4F　后世水池　/　5F　乐园</small></section></div>
 <footer><span id="legend">● 你的位置　　↑ 北　　橙圈为试音点</span><span>方向键转头　 C 留影　 H 隐藏界面　 P 暂停</span></footer></article></div>
 <div id="archive" hidden><article id="paper"></article></div>
 <div id="alert" hidden></div>
@@ -536,6 +554,11 @@ void main(){
  if(K>15.5&&K<16.5)b+=C*C*(.05+memory*1.91);
  #ifdef ART
  if(K>16.5&&K<17.5)b+=tex.rgb*tex.rgb*.28;
+ if(K>22.5&&K<23.5){
+  vec2 shimmer=vec2(sin(v.y*74.+time)*.009,cos(v.x*17.+time*.73)*.004)*(1.-v.y);
+  vec3 portal=texture2D(art,v+shimmer).rgb;
+  b=portal*portal*(.74+.07*sin(time*2.+v.y*13.));
+ }
  #endif
  if(K>4.5&&K<5.5)b+=C*C*1.9;
  if(K>9.5&&K<10.5){
@@ -659,6 +682,7 @@ function depthPass(cam,t,mat){
  for(let mesh of scene.children){mesh.visible=mesh.userData.show;if(mesh.userData.depth)mesh.material=mesh.userData.saved}
 }
 function draw(){
+ if(player.inside){drawPool();return}
  const p=camera.position
  const roof=p.y>18
  U.fair.value=+roof;camera.layers.set(+roof);torchCam.layers.set(+roof)
@@ -2150,6 +2174,64 @@ function ambience(t,p,yaw){
  if(U.pool.value&&t>nextMusic){melody(1/(1+dist(0,1,3)*.085));nextMusic=t+34}
 }
 
+// 《浅水尽头》. A long, slowly shifting minor ninth. Tail and dry paths share
+// their own bus, so leaving the baths doesn't leak scheduled notes into the mall.
+let tideScore=null
+function stopTideMusic(){
+ if(!tideScore)return
+ const {bus}=tideScore
+ if(ac)bus.gain.setTargetAtTime(0,ac.currentTime,.085)
+ tideScore=null
+}
+function tideAudio(){
+ if(!ac)return
+ const now=ac.currentTime
+ if(!tideScore){
+  for(let channel of [drizzle,buzz,wind,flow,drone])channel.gain.setTargetAtTime(0,now,.26)
+  const bus=ac.createGain(),send=ac.createGain()
+  bus.gain.value=.87;bus.connect(master)
+  send.gain.value=.7;send.connect(reverb);bus.connect(send)
+  tideScore={bus,next:now+.02,bar:0,drop:now+1.4}
+ }
+ const score=tideScore
+ if(now>=score.drop){
+  const pan=R(-.92,.92)
+  plop(pan,.059);hit(847,1.22,.021,'sine',.49,-pan,839)
+  score.drop=now+R(3.54,8.54)
+ }
+ if(now+.15<score.next)return
+ const at=max(now,score.next),i=score.bar%8
+ const chords=[
+  [38,45,53,64],[34,41,57,60],[29,41,52,57],[36,43,50,55],
+  [38,45,52,65],[31,43,50,58],[34,41,53,60],[33,45,52,62]
+ ]
+ const line=[[69,64],[65,62],[60,69],[67,0],[69,72],[70,65],[64,62],[57,0]]
+ function voice(note,delay,attack,life,v,pan,cents=0){
+  const osc=ac.createOscillator(),env=ac.createGain(),stereo=ac.createStereoPanner()
+  const t0=at+delay
+  osc.frequency.value=440*pow(2,(note-69+cents*.01)/12)
+  stereo.pan.value=pan
+  env.gain.setValueAtTime(0,t0)
+  env.gain.linearRampToValueAtTime(v,t0+attack)
+  env.gain.exponentialRampToValueAtTime(.00001,t0+life)
+  osc.connect(env);env.connect(stereo);stereo.connect(score.bus)
+  osc.start(t0);osc.stop(t0+life+.05)
+ }
+ chords[i].forEach((n,j)=>{
+  const gain=[.127,.078,.048,.033][j]
+  voice(n,.19*j,i===0?1.7:3.8,18,gain,j%2?.33:-.33)
+  voice(n+12,.25*j,4.3,19,gain*.46,j%2?-.62:.62,j%2?5:-7)
+ })
+ for(let j=0;j<2;j++){
+  const note=line[i][j]
+  if(!note)continue
+  const side=j?.61:-.61
+  for(let a=0;a<4;a++)voice(note,1.12+j*3.84+a*.96,.18+a*.23,7,.066*pow(.53,a),side*(a%2?-1:1),-a*2)
+  voice(note+12,1.13+j*3.84,.12,4,.011,-side)
+ }
+ score.next=at+8.64;score.bar++
+}
+
 const pages={
  summer:['雨季来信','2001 年 7 月 16 日　／　致陈师傅','爸：\n今天我回来了。楼下的灯还亮着。你最后那段广播，我从头听到了尾。\n\n小时候我每次故意跟你走散，都是想听你在喇叭里叫我。整条街的人都回头看我，只有你不知道我就躲在裁缝铺。\n\n照片我取走了。你看，发黄的那一角，还有我攥着你袖子的手。\n\n小满　留在一楼服务台'],
  history:['陇南地下商场沿革','1996 年 5 月　/　开市纪念','三号防空洞改成商场时，工人把旧洞壁留在北端。上面盖起百货大楼以后，洞里的广播室仍管着两层的喇叭。\n\n附在玻璃里的便条写着，老陈整理广播室时，把女儿的三件东西分别寄存在照相馆、裁缝铺和音像店。\n\n开门用的三个数，就是三张单据上的柜号。按落款日期，先早后晚。'],
@@ -2196,7 +2278,9 @@ function panelClose(){
 function paintPanel(){
  const body=$('paper'),button=(id,msg)=>'<button data-do="'+id+'">'+msg+'</button>'
  let title='',html='',tag='B1　/　陇南地下商场'
- if(panel.startsWith('seek')||['elevator','hints','circle'].includes(panel)){
+ if(panel==='ticket'||p.inside&&(panel==='journal'||panel==='tideLock')){
+  ;({html,title,tag}=tidePanel(button))
+ }else if(panel.startsWith('seek')||['elevator','hints','circle'].includes(panel)){
   ;({html,title,tag}=seekPanel(button))
  }else if(panel.startsWith('guest')||panel==='review'||panel==='after'){
   ;({html,title,tag}=storyPanel(button))
@@ -2209,7 +2293,7 @@ function paintPanel(){
  else html+='<small>已收录手记　·　柜台单据 '+collected()+' / 3</small>'
  }else if(panel==='journal'){
  title='雨季手记';tag='梅雨百货　 /　 '+place()
- html=seekCard()+(p.seek>=2?button('hints','打开寻人卡 · 线索与回忆'):'')+missionCard()+(p.friday>=2?button('review','重读委托和已听过的话'):'')+'<h3>雨季来信</h3><p>'+mission()+'</p><p class="ink">柜台单据　'+collected()+' / 3　　'+(p.unlocked?'北门已开':'北门未开')+'</p>'
+ html=tideCard()+(p.tide===5?button('ticket','重读旧泳票'):'')+seekCard()+(p.seek>=2?button('hints','打开寻人卡 · 线索与回忆'):'')+missionCard()+(p.friday>=2?button('review','重读委托和已听过的话'):'')+'<h3>雨季来信</h3><p>'+mission()+'</p><p class="ink">柜台单据　'+collected()+' / 3　　'+(p.unlocked?'北门已开':'北门未开')+'</p>'
  html+=p.notes.map((id,i)=>button(id,(i+1)+'　'+pages[id][0])).join('<br>')||'<p>还没有收录旧物。到一楼南厅，沿 B1 标牌下楼。</p>'
  html+='<p><small>数字键翻阅　·　按 M 查看导览，J 收起手记</small></p>'
  }else if(panel==='lock'){
@@ -2222,11 +2306,11 @@ function paintPanel(){
  html='<p>灯丝还亮着。转动旋钮，重新接收歇业那天下午的寻人广播。</p><output>FM　'+(p.fm/10).toFixed(1)+'　MHz</output><div id="dial"><i style="left:'+((p.fm-880)/2)+'%"></i></div><div id="bar"><b style="width:'+signal()*100+'%"></b></div><p>'+button('left','◀  0.1')+button('right','0.1  ▶')+button('listen','收听　↵')+'</p><p class="ink">'+(feedback||(p.notes.includes('freq')?'搪瓷牌上写着 FM 96.3 MHz。':'线索在拱道西侧的搪瓷牌上。'))+'</p><small>← → 微调　·　↑ ↓ 调整 1 MHz　·　Enter 收听</small>'
  }
  body.dataset.panel=panel
- const scroll=panel==='lock'||panel==='tune'?body.scrollTop:0
+ const scroll=panel==='tideLock'||panel==='lock'||panel==='tune'?body.scrollTop:0
  body.innerHTML='<header>'+tag+button('close','收起 ×')+'</header><h2>'+title+'</h2>'+html+'<footer><span>E / Esc　返回</span>'+button('journal','J　雨季手记')+'</footer>'
  if(touchMode){
   body.innerHTML=touchText(body.innerHTML)
-  if(panel==='lock'||panel==='tune'){
+  if(panel==='tideLock'||panel==='lock'||panel==='tune'){
    const controls=document.createElement('div')
    controls.className='device'
    const footer=body.querySelector('footer')
@@ -2240,11 +2324,12 @@ function paintPanel(){
 function signal(){return 1/(1+abs(p.fm-963)*.55)}
 function panelKey(k){
  if(k==='KeyM'){$('archive').hidden=true;panel='';wasPlaying=true;save();pause(true);return}
+ if(tideKey(k.replace(/^(Digit|Numpad)/,'')))return
  if(seekKey(k.replace(/^(Digit|Numpad)/,'')))return
  if(storyKey(k.replace(/^(Digit|Numpad)/,'')))return
  if(k==='KeyJ'||k==='journal'){
  if(panel==='journal'){panelClose();return}
- panel='journal';paintPanel();return
+ panel='journal';feedback='';paintPanel();return
  }
  if(['Escape','KeyE','close'].includes(k)){
  if(fromJournal&&pages[panel]){fromJournal=false;panel='journal';paintPanel();return}
@@ -2252,6 +2337,7 @@ function panelKey(k){
  }
  k=k.replace(/^(Digit|Numpad)/,'')
  if(panel==='journal'){
+ if(p.inside)return
  const id=pages[k]?k:p.notes[Number(k)-1];if(!id||!p.notes.includes(id))return
  fromJournal=true;panel=id
  }else if(panel==='lock'){
@@ -3097,7 +3183,7 @@ function seekCard(s=p){
  return '<div class="errands"><h3>'+seekTitle+(s.seek===3?'　✓':'')+'</h3><p>'+seekHint(s)+'</p>'+
  (s.seek===2?companions.map((v,i)=>'<div class="row'+(hasPal(i,s)?' paid':'')+'"><b>'+(hasPal(i,s)?'✓ ':'☆ ')+v.name+'</b><span>'+v.where+'</span></div>').join(''):'')+'</div>'
 }
-const levels=['1F　海星游艺厅','2F　风铃汤屋','3F　观景天桥','4F　屋顶回廊','5F　星星儿童乐园']
+const levels=['1F　海星游艺厅','2F　风铃汤屋','3F　观景天桥','4F　后世水池 · 北廊','5F　星星儿童乐园']
 function liftTo(f){
  stopMove()
  if(f===4)buildPark()
@@ -3105,6 +3191,7 @@ function liftTo(f){
  active=null
  glass(659,.083);glass(494,.081,.19)
  if(f===4){nextLaugh=t+4;message(seekHint(),4)}
+ else if(f===3)message('向东走，北廊白色拱门通往后世水池。',5)
  else message('已到 '+levels[f]+'。北厅电梯在你身后。',3)
  save()
 }
@@ -3219,7 +3306,606 @@ function parkMap(rect,label){
  $('legend').textContent='▲ 当前位置　　↑ 北'
 }
 
-const player={x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1,light:false,found:[],notes:[],fm:950,unlocked:false,broadcast:false,friday:0,returned:0,doors:0,seek:0,pals:0},keys={},saveId='meiyu-walk-v3'
+// 后世水池 · An isolated, lazily built world. No live mall meshes in its reflection.
+const basin=new T.Scene(),basinBlocks=[],basinSpots=[]
+const valves=[
+ {x:16,z:15,name:'日',dots:5,north:0,note:'太阳沉进水里。'},
+ {x:0,z:-5,name:'星',dots:3,north:-18,note:'第一颗星亮了。'},
+ {x:-16,z:15,name:'月',dots:7,north:18,note:'月牙浮了上来。'}
+]
+let tideView=null,atlas=null
+const basinU={crossing:uniform(-20),toss:uniform(-20),turns:uniform(V()),time:U.time,grain:U.grain,flash:U.flash,surface:uniform(.72),reflecting:uniform(0),phase:uniform(0),
+ drawbridge:uniform(0),daylight:uniform(0),shadowMapPool:uniform(null),fromSun:uniform(new T.Matrix4()),eye:U.eye,
+ ripple:uniform(V(0,0,-20)),aspectScale:uniform(new T.Vector2()),orientation:uniform(new T.Matrix4())}
+const poolVS=`
+attribute vec3 tint;
+attribute float kind;
+varying vec3 P,N,C;
+varying vec2 st;
+varying float K;
+uniform float time,surface,drawbridge,daylight,toss;
+uniform vec3 turns;
+void main(){
+ P=position;N=normal;C=tint;K=kind;st=uv;
+ if(K==5.) P.y+=drawbridge*6.;
+ if(K==6.) P.y+=daylight*7.;
+ if(K>=20.&&K<23.){
+  float x=K==20.?16.:(K==21.?0.:-16.);
+  float a=.96*(K==20.?turns.x:(K==21.?turns.y:turns.z));
+  mat2 spin=mat2(cos(a),sin(a),-sin(a),cos(a));
+  P.xy=vec2(x,2.05)+spin*(P.xy-vec2(x,2.05));
+  N.xy=spin*N.xy;
+ }
+ if(K==8.){
+  float age=time-toss;
+  float bob=exp(-age*1.57)*sin(age*6.8);
+  P.y+=surface+sin(time*1.4)*.027+.29*bob;
+  P.z-=.64*age*exp(-age);
+  P.xz+=vec2(sin(time*.36),cos(time*.21))*.14;
+ }
+ gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
+}`
+const poolFS=`
+uniform sampler2D art,grain,shadowMapPool;
+uniform float time,surface,reflecting,phase,flash;
+uniform mat4 fromSun;
+varying vec3 P,N,C;
+varying vec2 st;
+varying float K;
+float sunlight(vec3 pos){
+ vec3 q=(fromSun*vec4(pos,1.)).xyz*.5+.5;
+ float s=0.;
+ vec2 f=fract(q.xy*SUNRES-.5);
+ vec2 base=q.xy-f/SUNRES;
+ for(int j=0;j<2;j++)for(int i=0;i<2;i++){
+  vec2 w=mix(1.-f,f,vec2(i,j));
+  s+=w.x*w.y*step(q.z-.00038,texture2D(shadowMapPool,base+vec2(i,j)/SUNRES).r);
+ }
+ return s;
+}
+// A distorted interference field on the tiles, projected up the walls.
+float caustics(vec2 q){
+ float a=time*.47;
+ q+=.42*sin(q.yx*1.91+a)+.19*cos(q*3.41-a*.67);
+ vec3 v=vec3(q,a);
+ mat3 m=mat3(-2.,-1.,2., 3.,-2.,1., 1.,2.,2.);
+ vec3 r=m*v*.53,b=m*r*.41,c=m*b*.39;
+ float d=min(length(.5-fract(r)),min(length(.5-fract(b)),length(.5-fract(c))));
+ return pow(clamp(1.48*d,0.,1.),5.);
+}
+float glaze(vec2 uv){
+ vec2 edge=.5-abs(fract(uv)-.5),width=max(fwidth(uv),vec2(.001));
+ vec2 grout=1.-smoothstep(.016-width*.45,.016+width*.45,edge);
+ float seam=max(grout.x,grout.y);
+ float noise=texture2D(grain,(floor(uv)+.5)/512.).g;
+ float lip=smoothstep(.03,.01+0.04,fract(uv.y))*(1.-smoothstep(.05,.069,fract(uv.y)));
+ return mix(.974,1.+.035*noise-.335*seam+.124*lip,1.-smoothstep(.2,.85,max(width.x,width.y)));
+}
+void main(){
+ if(reflecting>.5&&P.y<surface-.012)discard;
+ vec3 n=normalize(N),e=normalize(cameraPosition-P),a=abs(n);
+ vec3 l=normalize(vec3(-.62,1.,-.34));
+ float range=distance(cameraPosition,P);
+ float light=sunlight(P+n*.064);
+ float lit=light*max(0.,dot(n,l));
+ vec3 c=C*C;
+ vec2 uv=a.y>.8?P.xz:vec2(a.x>a.z?P.z:P.x,P.y);
+ float finish=1.;
+ if(K<.5||K==5.||K==6.){
+  finish=glaze(uv*5.)*(.966+.057*texture2D(grain,uv*.09).r);
+  if(K<.5&&a.y<.1&&P.y<1.21&&P.y>=1.)c*=vec3(.13,.48,.6);
+  if(K<.5&&a.y<.1&&P.y<1.4&&P.y>=1.35)c*=vec3(.35,.63,.72);
+ }
+ #ifdef ART
+  vec4 tex=texture2D(art,st);
+  if(tex.a<.45)discard;
+  c*=tex.rgb*tex.rgb;
+ #endif
+ float ambient=.315+.093*n.y-.062*n.x+.028*n.z;
+ float skylight=.5+.5*cos((P.x-3.)*.3927);
+ float openSky=smoothstep(.1,.96,skylight);
+ float tint=exp(-abs(P.y-surface)*.42);
+ vec3 bounced=vec3(.025,.13,.155)*tint*(1.-max(0.,n.y));
+ vec3 irradiance=(vec3(.76,.933,1.03)*ambient+bounced)*(.695+.35*openSky)
+  +vec3(.79,.725,.615)*lit;
+ float pool=caustics(uv*.69+P.y*.15);
+ irradiance+=pool*(.9*lit+.26*tint+.08)*vec3(.48,.92,.98);
+ float ambientEdge=(1.-.22*exp(-abs(P.y)*3.))*(1.-.29*exp(-abs(P.y-12.8)*.97)*(1.-a.y));
+ vec3 col=irradiance*c*finish*ambientEdge;
+ vec3 spec=reflect(-e,n);
+ float beam=pow(max(0.,dot(spec,l)),48.)*light;
+ float fresnel=pow(1.-max(0.,dot(n,e)),4.);
+ col+=vec3(.72,.88,.93)*(.13*beam+.066*fresnel)*finish;
+ if(K==2.)col=vec3(.021,.055,.071)+vec3(.54,.65,.73)*pow(.52+.48*spec.y,4.)+.4*beam+.33*fresnel;
+ if(K==3.)col=c*1.35;
+ if(K>=10.&&K<13.)col=phase>K-10.?vec3(.08,.9,.58):vec3(.26,.018,.007);
+ if(K>12.5&&K<16.)col+=c*.56;
+ if(K==8.)col+=vec3(.23,.044,.01)*C+.6*beam;
+ if(flash>.5){
+  float cone=-(viewMatrix*vec4(-e,0.)).z;
+  col+=.23*c*smoothstep(.9,.99,cone)/(1.+range*range*.07);
+ }
+ float d=max(0.,surface-P.y);
+ if(d>0.){
+  vec3 damp=exp(-vec3(4.1,.71,.59)*d);
+  col=col*damp+vec3(.004,.166,.192)*(1.-damp);
+ }
+ float fog=1.-exp(-.000224*range*range);
+ if(K==16.){
+  vec2 sky=st+vec2(.003*time,0.);
+  float vapor=smoothstep(.28,.88,texture2D(grain,sky*.74).r+.2*texture2D(grain,sky*2.).r);
+  col=mix(vec3(.17,.57,.87),vec3(.96,.99,1.),clamp(1.-st.y*1.12+.55*vapor,0.,1.));
+ }
+ gl_FragColor=vec4(mix(col,vec3(.59,.79,.86),fog),1.);
+}`
+// Reconstruct the surface hit per camera ray. Refract the actual tile pass and
+// sample a clipped, mirrored camera. No secondary depth buffer for the water.
+const tideFS=`
+uniform sampler2D baseTex,depthTex,mirrorTex,grain;
+uniform mat4 orientation;
+uniform vec2 aspectScale;
+uniform vec3 eye,ripple;
+uniform float time,surface,crossing;
+varying vec2 st;
+float depthAt(vec2 uv){return .045/(1.-texture2D(depthTex,uv).r*(1.-.045/105.));}
+vec3 throughWater(vec2 uv){
+ vec3 ray=mat3(orientation)*vec3((uv-.5)*aspectScale,-1.);
+ vec3 dry=texture2D(baseTex,uv).rgb;
+ float bottom=depthAt(uv),dist=(surface-eye.y)/min(-.00001,ray.y);
+ if(dist>=bottom||ray.y>=0.)return dry;
+ vec3 p=eye+ray*dist;
+ vec2 u=p.xz;
+ vec2 s=vec2(time*.013,time*.006);
+ vec2 a=texture2D(grain,u*.077+s).rr+texture2D(grain,u.yx*.13-s).rr;
+ vec2 b=texture2D(grain,u*.043-s).rr+texture2D(grain,u.yx*.08+s).rr;
+ vec2 shift=vec2(a.r,b.r)-1.;
+ shift+=.13*sin(u.yx*8.+time*1.26+shift*5.7)+.055*cos(u*18.-time*1.8);
+ vec2 foot=u-ripple.xy;
+ float age=time-ripple.z,ring=length(foot)-age*1.65;
+ shift+=foot/max(.01,length(foot))*cos(ring*22.)*exp(-abs(ring)*5.-age*1.6);
+ float h=clamp((bottom-dist)*3.,0.,1.);
+ shift*=h/(1.+dist*.067);
+ vec3 n=normalize(vec3(shift.x*.185,1.,shift.y*.185));
+ vec3 r=normalize(ray);
+ float f=pow(1.-clamp(dot(-r,n),0.,1.),3.);
+ vec2 bent=uv+shift*vec2(.026,.04);
+ if(depthAt(bent)<dist)bent=uv;
+ vec3 submerged=texture2D(baseTex,bent).rgb;
+ vec2 q=vec2(uv.x,1.-uv.y)+vec2(.072,.11)*shift;
+ vec3 reflected=texture2D(mirrorTex,q).rgb;
+ vec3 col=mix(submerged,reflected,.105+.84*f);
+ float glint=pow(max(0.,dot(reflect(r,n),normalize(vec3(-.62,1.,-.34)))),320.);
+ col+=glint*.74+vec3(.07,.11,.11)*smoothstep(.1,.66,length(shift));
+ return col;
+}
+void main(){
+ float age=time-crossing;
+ float weight=1.-smoothstep(.0,1.28,age);
+ vec2 uv=st;
+ if(weight>.0){
+  vec2 d=st-.5;
+  float radius=length(d*aspectScale);
+  uv+=weight*(.064*sin(radius*18.-age*12.)-.13)*d;
+ }
+ gl_FragColor=vec4(mix(throughWater(uv),vec3(.52,.84,.88),weight*weight),1.);
+}`
+
+// Rounded portal in the old shutter. The lit arch is visible from the elevator.
+function poolEntrance(){
+ const y=3*level,x=5,z=-22.64
+ const door=paint(512,768,(g,w,h)=>{
+  g.beginPath();g.arc(256,256,255,PI,tau);g.lineTo(511,h);g.lineTo(1,h);g.closePath();g.clip()
+  let v=g.createLinearGradient(0,0,0,h)
+  v.addColorStop(0,'#417b92');v.addColorStop(.63,'#95d0dc');v.addColorStop(.64,'#60c7d5');v.addColorStop(1,'#0c748e');g.fillStyle=v;g.fillRect(0,0,w,h)
+  for(let i=0;i<7;i++){
+   let r=245*pow(.68,i),b=487-r*.89
+   g.strokeStyle='rgba(255,255,250,'+(1-i*.13)+')';g.lineWidth=r*.15
+   g.beginPath();g.moveTo(256-r,487+r*.34);g.arc(256,b,r,PI,tau);g.lineTo(256+r,487+r*.34);g.stroke()
+  }
+  for(let i=0;i<600;i++){g.fillStyle='rgba(244,255,252,'+R(.06,.49)+')';g.fillRect(R(0,w),R(504,h),R(1,79),R(.45,3))}
+ })
+ box(x,y+1.95,z-.135,3.95,3.9,.13,0x19505c)
+ board(x,y+1.62,z,2.1,3.24,door,0,23)
+ for(let j of [-1,1]){
+  box(x+1.64*j,y+1.95,z,.045,3.89,.053,0x9bebf3,5)
+  box(x+1.098*j,y+1.08,z,.068,2.16,.11,0xb2dfdb,5)
+ }
+ put(new T.TorusGeometry(1.1,.035,8,56,PI),x,y+2.16,z,1,1,1,0xc5f8f3,5)
+ board(x,y+3.57,z+.03,2.33,.49,sign('后 世 水 池','#1a4a55','#c2f4eb','4 F    /    L I D O    ·    0 0 : 0 0'),0,17)
+ spot(x,y+1.53,z+.04,'穿过水面 · 后世水池','','portal',3.56)
+ flush()
+}
+poolEntrance()
+
+function tideTile(i,mural){
+ return paint(512,768,(g,w,h)=>{
+  g.fillStyle='#faf3df';g.fillRect(0,0,w,h)
+  g.lineWidth=8;g.strokeStyle='#165061';g.strokeRect(12,12,488,744)
+  g.fillStyle='#165061';g.fillRect(26,26,460,295)
+  g.fillStyle='#fff3d3';g.textAlign='center';g.textBaseline='middle'
+  g.font='bold 166px SimSun,serif';g.fillText(valves[i].name,256,157)
+  g.font='bold 27px Georgia';g.fillText(['S   O   L','S T E L L A','L  U  N  A'][i],256,280)
+  if(mural){
+   for(let [x,y] of [
+    [[0,0],[2,0],[1,1],[2,2],[0,2]],
+    [[0,2],[1,1],[2,0]],
+    [[0,0],[2,0],[0,1],[1,1],[2,1],[0,2],[2,2]]
+   ][i]){
+    g.fillStyle='#0e6586';g.fillRect(78+124*x,363+124*y,108,108)
+   }
+  }else{
+   g.strokeStyle='#c54527';g.lineWidth=7;g.beginPath();g.arc(256,537,173,0,tau);g.stroke()
+  }
+ })
+}
+function buildBasin(){
+ if(tideView)return
+ const start=scene.children.length,firstSpot=spots.length
+ const pearl=0xfffcf1,aqua=0x347d90,red=0xe5371d,silver=0xbacaca
+ // Keep the original voxel bake and mall collision set unchanged.
+ function block(x,z,w,d){basinBlocks.push({x,z,w:w/2,d:d/2})}
+ function slab(x,y,z,w,h,d,c=pearl,k=0){put(cube,x,y,z,w,h,d,c,k)}
+ function wall(x,z,w,d){slab(x,6.39,z,w,12.82,d);block(x,z,w,d)}
+ function arch(x,z,r,height,thick,side=false){
+  const shape=new T.Shape()
+  shape.moveTo(-r,height);shape.absarc(0,height,r,PI,0,true)
+  shape.lineTo(r,12.8);shape.lineTo(-r,12.8);shape.closePath()
+  let g=new T.ExtrudeGeometry(shape,{depth:thick,curveSegments:22,bevelEnabled:false})
+  put(g,x-(side?thick/2:0),0,z-(side?0:thick/2),1,1,1,pearl,0,[0,side?PI/2:0,0])
+ }
+ slab(0,-.3,0,85,.6,113)
+ wall(0,-56.5,85,1);wall(0,56.5,85,1)
+ for(let j of [-1,1])wall(j*42.5,0,1,112)
+ // Light wells and deep beams cast a single baked sun shadow across the nave.
+ slab(0,13.78,0,86,.2,114,0xe6faff,3)
+ for(let x=-40;x<=40;x+=16)slab(x+2,13.19,0,8,.78,112)
+ for(let z=-56;z<=56;z+=8){
+  slab(0,13.19,z,84,.78,z%16?1.6:.32)
+  for(let x=-32;x<=32;x+=16)slab(x+2,13.4,z,.16,.26,8)
+ }
+ for(let z of [32,16,0]){
+  for(let x=-32;x<=32;x+=16)arch(x,z,6.6,4.4,2.8)
+  for(let x=-40;x<=40;x+=16){
+   wall(x,z,2.8,2.8)
+   if(z!==32)arch(x,z+8,6.6,3.4,2.8,true)
+  }
+ }
+ // Raised southern apron, six ankle-deep steps.
+ slab(0,.54,50,84,1.08,12)
+ for(let i=0;i<5;i++)slab(0,(i+1)*.09,40.625+i*.75,84,(i+1)*.18,.75)
+ for(let j of [-1,1]){
+  const x=j*5.6
+  rod([x,.85,40.2],[x,2.03,44.2],.053,silver,2)
+  rod([x,2.03,44.2],[x,2.03,45.2],.053,silver,2)
+  for(let [a,b] of [[40.2,.85],[45.2,2.03]])rod([x,0,a],[x,b,a],.054,silver,2)
+  block(x,42.7,.11,5.1)
+ }
+ function ladder(x,z){
+  for(let j of [-1,1]){
+   const u=x+.37*j
+   rod([u,0,z],[u,1.76,z],.048,silver,2)
+   put(new T.TorusGeometry(.32,.048,9,24,PI),u,1.76,z-.32,1,1,1,silver,2,[0,PI/2,0])
+   rod([u,1.76,z-.64],[u,.19,z-.64],.048,silver,2)
+  }
+  for(let i=0;i<5;i++)rod([x-.37,.22+.28*i,z],[x+.37,.22+.28*i,z],.047,silver,2)
+  block(x,z-.32,.9,.68)
+ }
+ function ring(x,z){
+  for(let i=0;i<8;i++){
+   put(new T.TorusGeometry(.53,.139,12,10,PI/4),x,2.33,z,1,1,1,i%2?red:pearl,1,[0,0,PI/8+i*PI/4])
+  }
+  for(let j of [-1,1])rod([x+j*.19,2.69,z-.25],[x+j*.19,2.69,z+.16],.027,silver,2)
+ }
+ for(let j of [-1,1]){
+  // A pair of absurdly high windows. The clouds barely move.
+  for(let z of [24,8,-9]){
+   put(new T.TorusGeometry(4.22,.25,12,64),41.8*j,6.73,z,1,1,1,pearl,1,[0,PI/2,0])
+   put(new T.CircleGeometry(4.22,64),41.94*j,6.73,z,1,1,1,pearl,16,[0,-j*PI/2,0])
+  }
+ }
+ ring(8,33.59);ladder(8,34.3);ladder(-8,18.3);ring(-24,1.593);ring(24,17.59)
+ // One drifting beach ball, six fabric panels.
+ for(let i=0;i<6;i++)put(new T.SphereGeometry(.328,11,18,i*PI/3,PI/3),-2.65,.072,37.82,1,1,1,i%2?red:pearl,8,[.72,.2,.37])
+ spot(-2.65,.62,37.82,'碰一碰皮球','','beachball',2.9)
+ board(0,4.84,55.98,8,1.9,sign('无人时请勿下水','#1a5b6d','#fff6df','梅 雨 泳 场      /      1 9 9 1   ·   夏'),PI,14)
+ board(0,2.86,55.98,9.4,1.63,paint(1400,240,g=>{
+  g.fillStyle='#eee8d3';g.fillRect(0,0,1400,240);g.fillStyle='#245667';g.textAlign='center'
+  g.font='bold 55px SimSun, serif';g.fillText(valveVerse,700,139,1300)
+ }),PI,13)
+ spot(0,2.67,55.9,'阅读池边的刻字','','sluice',3.86)
+ for(let [i,v] of valves.entries()){
+  let {x,z,name,north}=v
+  slab(x,2.68,z,2.6,5.36,1.2);block(x,z,2.6,1.2)
+  slab(x,5.39,z,2.61,.12,1.21,aqua)
+  for(let j of [-1,1])slab(x,2.66,z+j*.61,2.08,3.12,.016,pearl,1)
+  board(x,2.66,z+.633,2.08,3.12,tideTile(i,false))
+  board(x,2.66,z-.633,2.08,3.12,tideTile(i,false),PI)
+  for(let j of [-1,1]){
+   let y=2.05,d=z+j*.883
+   put(new T.TorusGeometry(.55,.062,12,48),x,y,d,1,1,1,red,20+i)
+   rod([x,y,z],[x,y,d+.13*j],.128,silver,2)
+   for(let q=0;q<6;q++)rod([x,y,d],[x+.55*cos(q*PI/3),y+.55*sin(q*PI/3),d],.034,red,20+i)
+   ball(x,y,d+j*.133,.107,.107,.05,pearl,10+i)
+   slab(x,4.7,z+j*.61,1.65,.13,.072,pearl,10+i)
+   spot(x,1.94,d,'转动「'+name+'」阀','','valve'+i,3.55)
+  }
+  // Separate counting tablets on the far side of the sluice.
+  slab(north,2.56,-36,3.6,5.12,1.6)
+  slab(north,5.19,-36,3.61,.14,1.61,aqua)
+  block(north,-36,3.6,1.6)
+  for(let j of [-1,1]){
+   board(north,2.46,-36+j*.817,2.48,3.72,tideTile(i,true),j<0?PI:0)
+   spot(north,1.75,-36+j*.817,'拓下「'+name+'」砖画','','tile'+i,3.74)
+  }
+ }
+ for(let j of [-1,1]){
+  wall(23.5*j,-20,37,2.4)
+  wall(j*9,-36,3,3)
+  wall(j*27,-36,3,3)
+  for(let x of [26,35])for(let z of [-29,-43])wall(x*j,z,2.66,2.66)
+  arch(18*j,-36,7.5,3.96,2.94)
+  for(let z of [-28,-44])for(let x of [9,18]){
+   put(new T.CylinderGeometry(1.57,1.57,12.8,48),x*j,6.4,z,1,1,1,pearl)
+   block(x*j,z,3,3)
+  }
+ }
+ arch(0,-36,7.5,3.96,3)
+ arch(0,-20,5,4.9,2.4)
+ slab(0,3,-20,10,6,.66,aqua,5)
+ slab(0,7.5,-20,10,3,.73,pearl)
+ for(let i=0;i<3;i++)slab((i-1)*2,6.35,-19.57,1.06,.19,.095,pearl,10+i)
+ board(0,7.63,-19.61,7,1.57,sign('回　水　闸','#176274','#fffbea','0 2    /    E C H O   B A T H S'),0,14)
+ spot(0,1.55,-19.56,'查看回水闸','','sluice',3.45)
+ // The stairwell is physically sealed until the mosaic lock opens.
+ for(let j of [-1,1])wall(j*3.55,-50,1.1,12)
+ for(let i=0;i<24;i++)slab(0,(i+1)*.09,-44.25-i*.5,6,.18*(i+1),.5)
+ slab(0,3.48,-44,6,7,.22,aqua,6)
+ slab(0,9.84,-44,6,5.95,.25)
+ board(0,7.98,-43.85,5.66,1.24,sign('出　口　↑','#175262','#f6f0dc','4 F    /    R E T U R N'),0,14)
+ slab(0,7.68,-55.93,5.97,7.16,.08,0xffffff,3)
+ board(0,5.72,-55.81,2.6,.58,sign('再往前一点。','#fffee8','#205967'),0,14)
+ spot(0,5.73,-55.68,'迎着光走回四楼','','wake',3.3)
+ slab(3.55,1.72,-43.91,1.48,3.44,.74);block(3.55,-43.91,1.48,.74)
+ board(3.55,2.74,-43.52,1.45,.38,sign('密 码 锁','#0c4859','#ffe4a2'),0,14)
+ slab(3.55,1.72,-43.42,1.02,1.36,.23,0x154357,1)
+ for(let i=0;i<12;i++){
+  const x=3.55+(i%3-1)*.27,y=2.14-floor(i/3)*.27
+  slab(x,y,-43.28,.201,.192,.084,i===11?red:pearl,1)
+  const key=paint(80,80,(g,w,h)=>{
+   g.fillStyle=i===11?'#d54025':'#f9f2dc';g.fillRect(0,0,w,h)
+   g.fillStyle=i===11?'#ffffff':'#1a4458';g.font='bold 60px Arial';g.textAlign='center';g.textBaseline='middle'
+   g.fillText('123456789×0↵'[i],40,43)
+  })
+  board(x,y,-43.234,.193,.186,key,0,13)
+ }
+ spot(3.55,1.73,-43.17,'操作出口密码锁','','tideLock',3.54)
+ flush()
+ basinSpots.push(...spots.splice(firstSpot))
+ const size=min(compact?1536:3072,renderer.capabilities.maxTextureSize)
+ const sun=new T.OrthographicCamera(-74,74,74,-74,1,204)
+ sun.position.set(-62,100,-34);sun.lookAt(0,0,0);sun.updateMatrixWorld()
+ basinU.fromSun.value.multiplyMatrices(sun.projectionMatrix,sun.matrixWorldInverse)
+ atlas=target(size,size,true)
+ for(let mesh of scene.children.slice(start)){
+  const art=mesh.material.uniforms.art
+  mesh.material.dispose()
+  mesh.material=new T.ShaderMaterial({vertexShader:poolVS,fragmentShader:poolFS,uniforms:{...basinU,art},
+   defines:{SUNRES:size+'.0',...(art.value?{ART:1}:{})},side:T.DoubleSide})
+  basin.add(mesh)
+ }
+ // The sun can pass through the luminous panels and both movable gates.
+ basin.overrideMaterial=new T.ShaderMaterial({vertexShader:poolVS,uniforms:basinU,side:T.DoubleSide,fragmentShader:
+  'varying float K; void main(){if(K==3.||K==5.||K==6.||K==8.)discard;gl_FragColor=vec4(1.);}'})
+ renderer.setRenderTarget(atlas);renderer.render(basin,sun);renderer.setRenderTarget(null)
+ basin.overrideMaterial.dispose();basin.overrideMaterial=null
+ basinU.shadowMapPool.value=atlas.depthTexture
+ basin.background=new T.Color(.72,.86,.92)
+ tideView=target(1,1)
+ const waterPass=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+  vertexShader:'varying vec2 st; void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:tideFS,
+  uniforms:{...basinU,baseTex:uniform(view.texture),depthTex:uniform(view.depthTexture),mirrorTex:uniform(reflection.texture)}
+ }))
+ basinWater.add(waterPass)
+}
+const basinWater=new T.Scene()
+function drawPool(){
+ buildBasin()
+ const h=basinU.surface.value
+ camera.layers.set(0);mirror.copy(camera)
+ mirror.position.y=2*h-camera.position.y
+ mirror.rotation.set(-camera.rotation.x,camera.rotation.y,-camera.rotation.z,'YXZ')
+ basinU.reflecting.value=1;renderer.setRenderTarget(reflection);renderer.render(basin,mirror)
+ basinU.reflecting.value=0;renderer.setRenderTarget(view);renderer.render(basin,camera)
+ const scale=2*Math.tan(camera.fov*PI/360)
+ basinU.orientation.value.copy(camera.matrixWorld);basinU.aspectScale.value.set(camera.aspect*scale,scale)
+ tideView.setSize(view.width,view.height)
+ renderer.setRenderTarget(tideView);renderer.render(basinWater,screenCam)
+ post.src.value=tideView.texture
+ renderer.setRenderTarget(null);renderer.render(screenScene,screenCam)
+ post.src.value=view.texture;frame++
+}
+
+// 0–2 = correct valves so far, 3 = drained, 4 = exit opened, 5 = returned.
+const portalLanding={x:5,z:-19.29,y:level*3,yaw:0,pitch:.075,f:3,ramp:-1,inside:false}
+const valveVerse='太阳沉没，第一颗星亮了。又过很久，水面上才浮起一弯月牙。'
+const tidePassword=valves.slice().reverse().map(v=>v.dots).join('')
+const tileRead=(i,s=p)=>!!(s.tiles&(1<<i))
+function tideHint(s=p){
+ if(s.tide<3)return '转动三座水阀　'+s.tide+' / 3　·　按 J 看池边的刻字。'
+ if(s.tide===3)return '穿过北边回水闸。调查三幅砖画，解开北面楼梯右边的密码锁。'
+ if(s.tide===4||s.inside)return '沿北墙中央的白色台阶走到光里，按 E 返回四楼。'
+ return '一张湿漉漉的泳票夹在手记里。'
+}
+function tidePlace(){
+ return '后世水池　/　'+(p.z< -43&&abs(p.x)<3?'归途':p.z< -20?'回声池':p.z>40?'南岸':p.x< -9?'西池':p.x>9?'东池':'中央拱廊')
+}
+function basinHeight(x,z){
+ if(z>40.25)return clamp((z-40.25)/3.75)*1.08
+ return abs(x)<=3&&z< -44?clamp((-44-z)/12)*4.32:0
+}
+function blockedPool(x,z,gate,stairs){
+ if(abs(x)>41.69||abs(z)>55.67)return true
+ if(!gate&&abs(z+20)<.63||!stairs&&z< -43.6&&abs(x)<3.1)return true
+ for(let b of basinBlocks){
+  if(abs(x-b.x)<b.w+.28&&abs(z-b.z)<b.d+.28)return true
+ }
+ return false
+}
+function poolMove(x,z){
+ if(blockedPool(x,z,basinU.drawbridge.value>.37,basinU.daylight.value>.35))return 'stone'
+ p.x=x;p.z=z;p.y=basinHeight(x,z);return ''
+}
+function initBasin(){
+ buildBasin()
+ basinU.phase.value=p.tide
+ basinU.turns.value.set(+(p.tide>=1),+(p.tide>=2),+(p.tide>=3))
+ basinU.surface.value=p.tide>=3?.155:.72
+ basinU.drawbridge.value=+(p.tide>=3);basinU.daylight.value=+(p.tide>=4)
+ basinU.ripple.value.set(0,0,-20)
+ basinU.toss.value=basinU.crossing.value=-20
+ if(blockedPool(p.x,p.z,p.tide>=3,p.tide>=4))Object.assign(p,{x:0,z:45.8,y:1.08,yaw:0,pitch:0})
+}
+function poolTick(dt){
+ basinU.phase.value=p.tide
+ for(let i=0;i<3;i++){
+  const v=basinU.turns.value
+  v.setComponent(i,clamp(v.getComponent(i)+dt*(p.tide>i?1.63:-2.74)))
+ }
+ if(p.tide>=3){
+  basinU.surface.value=max(.155,basinU.surface.value-dt*.129)
+  basinU.drawbridge.value=min(1,basinU.drawbridge.value+dt*.254)
+ }
+ if(p.tide>=4)basinU.daylight.value=min(1,basinU.daylight.value+dt*.313)
+}
+function toPortal(){
+ const leaving=p.inside
+ stopMove();Object.assign(p,portalLanding)
+ active=null;zone='';$('prompt').hidden=true;stopTideMusic();save()
+ message(leaving?'暂时回到了四楼。重进水池，解谜进度会保留。':'旧卷帘门上有一层水。面朝它按 E。',4.6)
+}
+$('portalTrip').onclick=()=>{begin();toPortal()}
+function enterPool(){
+ stopMove();Object.assign(p,{inside:true,f:3,ramp:-1,x:0,z:45.8,y:1.08,yaw:.035,pitch:.013})
+ initBasin();basinU.crossing.value=t;active=null;zone='';$('prompt').hidden=true
+ hit(661,3,.15,'sine',0,0,165);plop(.4,.1)
+ message(p.tide?'水面还记得你。'+tideHint():'入口消失了。按 J 查看池边刻字，按 M 辨认水阀方位。',7)
+ save()
+}
+function tideFocus(o){
+ if(o.id==='wake')return p.tide>=4
+ if(o.id==='sluice')return p.tide<3
+ if(o.id==='tideLock')return p.tide===3
+ if(o.id.startsWith('valve')){
+  let i=+o.id.slice(-1)
+  o.name='「'+valves[i].name+'」阀 · '+(i<p.tide?'已开启':'转动')
+ }
+ return true
+}
+function usePool(id){
+ if(id==='beachball'){
+  basinU.toss.value=t;basinU.ripple.value.set(-2.65,37.82,t);plop(0,.14);glass(587,.072,.38,-.61)
+  message('球皮上有两行钢笔字。小的那行写着「爸，接住！」',5.5)
+  return
+ }
+ if(id.startsWith('valve')){
+  let i=+id.slice(-1)
+  if(i<p.tide){message('这座水阀已经亮了。'+tideHint());return}
+  hit(430,.56,.121,'noise',0,0,93)
+  if(i===p.tide){
+   p.tide++;glass([294,440,587][i],.14)
+   message(valves[i].note+'　'+p.tide+' / 3')
+   if(p.tide===3){
+    hit(135,5,.22,'noise',0,0,49);hit(69,4,.13,'sine',.18,0,43)
+    message('池水正往下退。北边的回水闸升起来了。',6)
+   }
+  }else{
+   p.tide=0;hit(174,1.54,.13,'triangle',0,0,75)
+   message('水流倒转，三阀复位。再读一遍池边的刻字。',4)
+  }
+  save();return
+ }
+ if(id.startsWith('tile')){
+  const i=+id.slice(-1)
+  p.tiles|=1<<i;glass([392,493.88,659.25][i],.098)
+  message('拓下了「'+valves[i].name+'」的 '+valves[i].dots+' 块蓝砖。已收进手记。',4)
+  save();return
+ }
+ if(id==='wake'){
+  p.tide=5;toPortal();noticeUntil=0
+  for(let [i,n] of [147,220,294,330,440,587].entries())glass(n,.105,.24*i,i%2?.37:-.37)
+  panelOpen('ticket');return
+ }
+ panelOpen(id==='sluice'?'journal':id)
+}
+function tideCard(){
+ return '<div class="errands"><h3>后世水池'+(p.tide===5?'　✓':'')+'</h3><p>'+(p.tide===5?tideHint():('4F 北廊，电梯以东的白色拱门。'+(p.tide?'　'+tideHint():'')))+'</p></div>'
+}
+function tideNotes(){
+ return '<div class="rub">'+valves.map((v,i)=>'<span>'+v.name+'　'+(tileRead(i)?v.dots+' 块':'未拓')+'</span>').join('')+'</div>'
+}
+function tidePanel(btn){
+ let tag='后世水池　/　无人值守',title='',html=''
+ if(panel==='ticket'){
+  title='一张旧泳票';tag='4F　/　后世水池　·　已逃出'
+  html='<div class="swimticket"><b>梅 雨 百 货　 ·　 露 天 泳 场</b><br>1991.07.16　　　夜场　　　亲子票　№ 0004</div><p>四楼又响起了雨声。你摊开手，掌心里多了一张泳票。</p><p>十年前的那个晚上，你只肯往爸爸伸出的手上游。每次指尖快碰到，他就悄悄往后退一步。</p><p>“爸，还有多远？”<br>“两米。再往前一点。”</p><p>你一直以为，那天自己只游了两米。直到现在，才看见票根背面爸爸的字。</p><p class="ink">“七月十六，第一次游完五十米。没让我扶。下回记得带相机。”</p>'
+ }else if(panel==='tideLock'){
+  title='回声池 · 出口锁'
+  html='<p>“回声从最后一个字开始。”<br>把开阀顺序倒过来，输入三幅画各自的蓝砖数。</p>'+tideNotes()
+  html+='<output>'+codeEntry.padEnd(3,'_').split('').join('　')+'</output><div id="keys">'+['1','2','3','4','5','6','7','8','9','退格','0','确认'].map(v=>btn(v,v)).join('')+'</div><small>'+(feedback||'数字键输入，Enter 确认')+'</small>'
+ }else{
+  title='池边的刻字'
+  html='<p>「'+valveVerse+'」</p><p class="ink">'+tideHint().split('　·')[0]+'</p>'
+  if(p.tide<3)html+='<p>照刻字里的先后顺序开阀。转错了，水会倒流，三阀都要重开。</p><p>已经亮起　'+(valves.slice(0,p.tide).map(v=>v.name).join(' → ')||'无')+'</p>'
+  else html+='<p>“回声从最后一个字开始。”<br>水阀亮起的顺序　日 → 星 → 月</p>'+tideNotes()
+  if(p.tide<4)html+=btn('tideClue','再给我一点提示')+(feedback?'<p class="ink">'+feedback+'</p>':'')
+  if(p.tide===5)html+=btn('ticket','重读那张泳票')
+  html+='<p><small>按 M 查看地图　·　临时离开可在菜单选择「暂离水池」。</small></p>'
+ }
+ return {tag,title,html}
+}
+function tideKey(k){
+ if(k==='ticket'&&p.tide===5){panel='ticket';paintPanel();return true}
+ if(!p.inside)return false
+ if(panel==='journal'&&k==='tideClue'){
+  feedback=p.tide<3?'下一座是'+['东池的日阀。','中间偏北的星阀。','西池的月阀。'][p.tide]:'看月、星、日三幅画，分别在东边、西边和正中央。每一幅只数蓝色方块。'
+  paintPanel();return true
+ }
+ if(panel!=='tideLock')return false
+ if(/^[0-9]$/.test(k)){
+  if(codeEntry.length<3){codeEntry+=k;hit(391+Number(k)*29,.19,.051)}
+  feedback=''
+ }else if(k==='Backspace'||k==='退格'){codeEntry=codeEntry.slice(0,-1);feedback=''}
+ else if(['确认','Enter','NumpadEnter'].includes(k)){
+  if(codeEntry===tidePassword){
+   p.tide=4;panelClose();hit(153,2.8,.18,'noise',0,0,52)
+   glass(440,.1,.14);glass(659,.1,.51)
+   message('最后一道闸门正在升起。沿白阶，走到光里。',6);return true
+  }
+  codeEntry='';feedback='没有开。按 月 → 星 → 日 重试。';hit(125,.41,.1,'triangle')
+ }else return false
+ paintPanel();return true
+}
+function basinMap(g,rect,label,p){
+ g.scale(.56,.56)
+ rect(0,0,86,114,'#39605f');rect(0,0,84,112,'#a8d8d7');rect(0,48,84,16,'#faf3da')
+ rect(0,-38,84,36,'#cfebe5')
+ for(let b of basinBlocks)rect(b.x,b.z,b.w*2,b.d*2,'#638782')
+ const mark=(x,z,s,c='#225353')=>label(x,z,s,c,3.45)
+ for(let i=0;i<3;i++){
+  const v=valves[i]
+  rect(v.x,v.z,8,7,i<p.tide?'#2f7463':'#aa4539')
+  mark(v.x,v.z,(i<p.tide?'✓':'')+v.name,'#fff')
+  mark(v.north,-32,tileRead(i)?v.name+' '+v.dots:'◇')
+ }
+ rect(0,-20,10,2.4,p.tide<3?'#aa4539':'#cff2eb')
+ mark(0,-16,'回水闸');mark(0,51,'南岸')
+ rect(0,-51,6,10,'#f9f7de')
+ mark(13,-50,'↑ 出口');mark(11,-41,'锁','#a14524')
+ $('legend').textContent='▲ 你的位置　 ↑ 北　 ◇ 砖画'
+ $('tasks').innerHTML='<small>4F　/　未知水域</small><h3>后世水池</h3><p>'+tideHint()+'</p><p>'+valveVerse+'</p>'+(p.tide>=3?tideNotes():'<p>红色为未开的水阀，亮起后变绿。</p>')
+}
+
+const player={x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1,light:false,found:[],notes:[],fm:950,unlocked:false,broadcast:false,friday:0,returned:0,doors:0,seek:0,pals:0,inside:false,tide:0,tiles:0},keys={},saveId='meiyu-walk-v3'
 let mode='menu',played=false,drag=false,locked=false,wasPlaying=false,hud=true,t=0,last=0,stepDist=0,stride=0,vx=0,vz=0,impact=0,zone='',noticeUntil=0,zoneUntil=0,active=null,lastBump=-1,restored=null
 const p=player, IDs=['frog','game','bell'], complete=()=>IDs.every(a=>p.found.includes(a))
 // The existing save key remains valid for 1.0 and 1.1.
@@ -3231,7 +3917,7 @@ function decodeSave(raw){
  for(let field of Object.keys(s))if(Object.hasOwn(obj,field))s[field]=obj[field]
  if(!['x','y','z','yaw','pitch','ramp','f'].every(k=>Number.isFinite(obj[k]))||
  !Number.isInteger(s.f)||s.f< -2||s.f>4||!Number.isInteger(s.ramp)||s.ramp< -3||s.ramp>2||
- abs(s.x)>23.58||abs(s.z)>31.58||abs(s.pitch)>1.4||abs(s.yaw)>1e7||
+ (!s.inside&&(abs(s.x)>23.58||abs(s.z)>31.58))||abs(s.pitch)>1.4||abs(s.yaw)>1e7||
  !['light','broadcast','unlocked'].every(k=>typeof s[k]==='boolean')||
  !Number.isInteger(s.fm)||s.fm<880||s.fm>1080||
  !Array.isArray(s.notes)||s.notes.some(id=>typeof id!=='string'||!Object.hasOwn(pages,id))||
@@ -3241,6 +3927,13 @@ function decodeSave(raw){
  !Number.isInteger(s.returned)||s.returned<0||s.returned>15||s.friday<2&&s.returned||s.friday===3&&s.returned!==15)throw Error()
  if(!Number.isInteger(s.seek)||s.seek<0||s.seek>3||!Number.isInteger(s.pals)||s.pals<0||s.pals>15||
   s.seek<2&&s.pals||s.seek===3&&s.pals!==15||s.f===4&&s.ramp!==-1)throw Error()
+ if(typeof s.inside!=='boolean'||!Number.isInteger(s.tide)||s.tide<0||s.tide>5||
+ !Number.isInteger(s.tiles)||s.tiles<0||s.tiles>7||s.tide<3&&s.tiles)throw Error()
+ if(s.inside){
+  if(s.f!==3||s.ramp!==-1||abs(s.x)>41.69||abs(s.z)>55.67||abs(basinHeight(s.x,s.z)-s.y)>.01||
+   s.tide<3&&s.z< -19.37||s.tide<4&&abs(s.x)<3&&s.z< -43.6)throw Error()
+  return s
+ }
  if(s.ramp===-3&&(abs(s.x-6)>1.045||s.z<20||s.z>28||![-1,-2].includes(s.f)))throw Error()
  if(s.ramp===-2&&(abs(s.x+5)>1.47||s.z<19.5||s.z>27.5||![0,-1].includes(s.f)))throw Error()
  if(s.ramp>=0&&(s.x< -9.57||s.x> -7.87||abs(s.z)>5||![s.ramp,s.ramp+1].includes(s.f)))throw Error()
@@ -3266,6 +3959,7 @@ function save(){
 }
 const currentSave=()=>played?p:restored
 function progress(s){
+ if(s.inside)return '4F　·　后世水池　/　'+(s.tide<3?'水阀 '+s.tide+'/3':s.tide===3?'回声池':'归途')
  const floorName=s.ramp===-3?'车库楼梯':s.f===-2?'B2 停车库':s.ramp===-2?'南口楼梯':s.ramp>=0?'西侧扶梯':s.f===-1?'B1 地下商街':(s.f+1)+'F'
  return floorName+'　·　试音 '+s.found.length+'/3　·　手记 '+s.notes.length+'/'+Object.keys(pages).length+(s.friday?'　·　'+(s.friday===3?'气球 ✓':'归还 '+wings.filter(w=>s.returned&1<<w.i).length+'/4'):'')+(s.seek?'　·　'+(s.seek===3?'捉迷藏 ✓':'伙伴 '+palCount(s)+'/4'):'')
 }
@@ -3273,8 +3967,11 @@ function showMenu(){
  const s=currentSave()
  $('start').disabled=false
  $('start').innerHTML=(s?'继续游戏':'开始新游戏')+' <span>→</span>'
- $('restart').hidden=$('newGame').hidden=!s
- $('story').innerHTML=s?'<small>'+(played?'已暂停':'上次探索')+'　 /　'+progress(s)+'</small><br>'+(s.seek?seekHint(s):s.friday?errands(s):s.notes.includes('summer')?'雨季来信已读。商场仍可自由探索。':s.broadcast?'地下广播已恢复。回到中庭听听吧。':'楼下的广播，还在找一个叫小满的孩子。'):'百货大楼歇业后的第十六天。<br>顶楼的孩子数到九，忽然没了声音。'
+ $('newGame').hidden=!s
+ $('restart').hidden=!s||!!s.inside
+ for(let id of ['south','garage','park'])$(id).hidden=!!s?.inside
+ $('portalTrip').innerHTML=s?.inside?'暂离水池<span>4F ↩</span>':'前往后世水池入口<span>4F ↗</span>'
+ $('story').innerHTML=s?'<small>'+(played?'已暂停':'上次探索')+'　 /　'+progress(s)+'</small><br>'+(s.inside?tideHint(s):s.seek?seekHint(s):s.friday?errands(s):s.notes.includes('summer')?'雨季来信已读。商场仍可自由探索。':s.broadcast?'地下广播已恢复。回到中庭听听吧。':'楼下的广播，还在找一个叫小满的孩子。'):'百货大楼歇业后的第十六天。<br>四楼多了一扇门。门后，水声一直没停。'
  if(touchMode)$('story').innerHTML=touchText($('story').innerHTML)
  if(storageWarning)$('story').textContent=storageWarning
 }
@@ -3329,7 +4026,7 @@ $('commitSave').onclick=()=>{
  played=false;restored=next;wasPlaying=false;pending='';incoming=null;storageWarning=''
  saveBox.close()
  stopMove();Object.assign(p,JSON.parse(fresh));hud=true
- ac?.close();ac=null;master=null;nextBell=nextDrip=nextMusic=0
+ stopTideMusic();ac?.close();ac=null;master=null;nextBell=nextDrip=nextMusic=0
  t=stride=stepDist=noticeUntil=zoneUntil=impact=0;lastBump=-1;active=null
  lift=0;moveGate(0);clearVisitors();resetPark();raiseBarrier(0,true)
  for(let k of ['pool','memory','power','arcade','flash'])U[k].value=0
@@ -3414,7 +4111,7 @@ function pause(map=false){
  if(!map)showMenu()
 }
 function begin(reset=false){
- if(!played&&restored){Object.assign(p,restored);slideDoors(0,true);if(p.unlocked)moveGate(2);U.memory.value=+p.broadcast}
+ if(!played&&restored){Object.assign(p,restored);if(p.inside)initBasin();slideDoors(0,true);if(p.unlocked)moveGate(2);U.memory.value=+p.broadcast}
  if(reset)Object.assign(p,{x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1})
  mode='run';wasPlaying=false;zone='';stopMove()
  $('menu').hidden=$('booklet').hidden=true;$('hud').hidden=!hud
@@ -3469,10 +4166,11 @@ window.onkeydown=e=>{
 }
 function photo(){
  draw()
- let link=document.createElement('a');link.download='梅雨百货_'+(p.f<0?'B'+(-p.f):(p.f+1)+'F')+'_'+Date.now()+'.jpg';link.href=canvas.toDataURL('image/jpeg',.95);link.click()
+ let link=document.createElement('a');link.download='梅雨百货_'+(p.inside?'后世水池':p.f<0?'B'+(-p.f):(p.f+1)+'F')+'_'+Date.now()+'.jpg';link.href=canvas.toDataURL('image/jpeg',.95);link.click()
  hit(1600,.149,.18,'noise');hit(600,.1,.2,'noise',.128);message('留影已拍下',1.4)
 }
 function place(){
+ if(p.inside)return tidePlace()
  if(p.f===4)return '5F　'+(p.x>8&&p.z<11?'星星淘气堡':p.x< -7&&p.z<11?'彩虹滑道 · 海洋球池':p.z>23?'乐园南门':'星星儿童乐园 · 飞椅')
  if(p.ramp===-3)return 'B2　停车库楼梯'
  if(p.f===-2)return 'B2　'+(hypot(p.x-6,p.z-1.5)<7?'A07 · 旧收费亭':'地下停车库')
@@ -3494,12 +4192,15 @@ function place(){
 }
 const defaultTasks=$('tasks').innerHTML,defaultLegend=$('legend').textContent
 function guide(){
+ const p=currentSave()||player
+ if(p.inside)buildBasin()
  $('tasks').innerHTML=defaultTasks;$('legend').textContent=defaultLegend
  $('check').innerHTML=['1F　许愿池 · 指挥蛙','1F　海星游艺厅 · 兑换台','2F　风铃汤屋 · 门前'].map((v,i)=>p.found.includes(IDs[i])?'<b>✓　'+v+'</b>':'○　'+v).join('<br>')
  let g=$('map').getContext('2d');g.clearRect(0,0,480,610);g.save();g.translate(240,305);g.scale(8.45,8.45)
  function rect(x,z,w,d,c){g.fillStyle=c;g.fillRect(x-w/2,z-d/2,w,d)}
  function label(x,z,s,c='#21534c',sz=2.16){g.font='bold '+sz+'px Microsoft Yahei';g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,z)}
- if(p.f===4)parkMap(rect,label)
+ if(p.inside)basinMap(g,rect,label,p)
+ else if(p.f===4)parkMap(rect,label)
  else if(p.ramp===-3||p.f===-2)garageMap(rect,label)
  else if(p.f<0||p.ramp===-2)b1Map(g,rect,label)
  else{
@@ -3521,7 +4222,8 @@ function guide(){
  }
  rect(-5,23.5,3.6,8,'#98704a');label(-5,23,'B1','#fff',1.65);label(-5,20,'↓','#fff',1.8)
  }
- if(p.f>=0&&p.f<4&&p.ramp!==-2){
+ if(!p.inside&&p.f>=0&&p.f<4&&p.ramp!==-2){
+ if(p.f===3){rect(5,-22.5,9.6,2.7,'#146c78');label(5,-22.5,'后世水池','#fff',1.65);$('tasks').insertAdjacentHTML('afterbegin',tideCard())}
  rect(-5,-22.5,6.1,2.6,'#883e35');label(-5,-22.5,'电梯','#fff',1.73)
  if(!p.f){rect(19.36,-13,8.68,10,'#b8b4a2');label(19.36,-13,'内场',undefined,1.65);label(21.9,-18,'↑',undefined,1.7)}
  for(let w of wings){
@@ -3535,7 +4237,7 @@ function guide(){
  }
  $('tasks').insertAdjacentHTML('beforeend',p.friday>=1?missionCard():'<p>1F 东超市、西音像　/　2F 西乐园　/　3F 东影院</p><small>B2　从 B1 南口大厅东侧下楼</small>')
  }
- if(p.f>=0&&p.ramp===-1){
+ if(!p.inside&&p.f>=0&&p.ramp===-1){
   if(p.seek===2){
    for(let [i,v] of companions.entries())if(v.f===p.f&&!hasPal(i)){
     g.beginPath();g.arc(v.x,v.z,1.4,0,tau);g.fillStyle='#983f31';g.fill();label(v.x,v.z,'★','#fff',2.14)
@@ -3546,11 +4248,13 @@ function guide(){
  }
  if(touchMode)$('tasks').innerHTML=touchText($('tasks').innerHTML)
  $('booklet').querySelector('article').scrollTop=0
- g.translate(p.x,p.z);g.rotate(-p.yaw);g.fillStyle='#163f40';g.beginPath();g.moveTo(0,-2.7);g.lineTo(1.16,.95);g.lineTo(0,.58);g.lineTo(-1.16,.95);g.closePath();g.lineWidth=.49;g.strokeStyle='white';g.stroke();g.fill();g.restore()
+ g.translate(p.x,p.z);if(p.inside)g.scale(1.72,1.72);g.rotate(-p.yaw);g.fillStyle='#163f40';g.beginPath();g.moveTo(0,-2.7);g.lineTo(1.16,.95);g.lineTo(0,.58);g.lineTo(-1.16,.95);g.closePath();g.lineWidth=.49;g.strokeStyle='white';g.stroke();g.fill();g.restore()
 }
 function interact(){
  if(!active){message('靠近物件，面向它再试试。',1.5);return}
  let {text,id}=active,was=complete()
+ if(p.inside)return usePool(id)
+ if(id==='portal')return enterPool()
  if(id==='slide'){startRide('slide');return}
  if(id==='seek0'&&p.seek===3){startRide('encore');return}
  if(id==='elevator'||id.startsWith('seek')){panelOpen(id);return}
@@ -3581,8 +4285,8 @@ function interact(){
 function focus(){
  active=null
  const eye=camera.position,dir=camera.getWorldDirection(V())
- for(let o of spots){
- if(!allowedSpot(o))continue
+ for(let o of (p.inside?basinSpots:spots)){
+ if(p.inside?!tideFocus(o):!allowedSpot(o))continue
  if(o.id==='summer'&&!(p.broadcast&&complete()))continue
  if(o.id==='book'&&p.broadcast&&complete()&&p.x<5.26)continue
  if(o.id==='lock'&&p.unlocked)continue
@@ -3598,6 +4302,7 @@ function focus(){
  if(active)$('prompt').innerHTML=(touchMode?'':'<kbd>E</kbd>　')+active.name
 }
 function moveAxis(x,z){
+ if(p.inside)return poolMove(x,z)
  let f=p.f,r=p.ramp
  // A flight can only be entered through one of its ends.
  if(f>=0&&f<4&&r===-1&&x>-9.65&&x< -7.79){
@@ -3671,12 +4376,15 @@ function walk(dt){
  let dist=hypot(p.x-x,p.z-z);stride+=dist;stepDist+=dist
  if(stepDist>.797){
  stepDist=0
- let wetStep=p.f===-2||p.f<0&&underWet.some(v=>hypot(p.x-v.x,p.z-v.z)<v.r)||p.y===0&&wet.some(v=>hypot(p.x-v.x,(p.z-v.z)/.68)<v.r)
+ if(p.inside&&p.y<basinU.surface.value)basinU.ripple.value.set(p.x,p.z,t)
+ let wetStep=p.inside?p.y<basinU.surface.value:p.f===-2||p.f<0&&underWet.some(v=>hypot(p.x-v.x,p.z-v.z)<v.r)||p.y===0&&wet.some(v=>hypot(p.x-v.x,(p.z-v.z)/.68)<v.r)
  step(p.ramp>=0||p.f===2&&abs(p.x)<10&&abs(p.z+9)<1.6?'metal':wetStep?'wet':'tile',s>3?1.15:.76)
  }
 }
 function update(dt){
- t+=dt;U.time.value=t;if(p.unlocked&&lift<1)moveGate(dt);slideDoors(dt);walk(dt);kickCans(dt);haunting();seekTick(dt);raiseBarrier(dt)
+ t+=dt;U.time.value=t
+ if(p.inside){poolTick(dt);walk(dt)}
+ else{if(p.unlocked&&lift<1)moveGate(dt);slideDoors(dt);walk(dt);kickCans(dt);haunting();seekTick(dt);raiseBarrier(dt)}
  impact*=Math.exp(-dt*9);post.impact.value=impact
  let bob=min(1,hypot(vx,vz)*.32)
  camera.position.set(p.x,p.y+1.613+.031*bob*sin(stride*7.88)+.005*sin(t*1.75)-impact*.052,p.z)
@@ -3684,8 +4392,12 @@ function update(dt){
  U.flash.value=p.light?1:0;$('lamp').hidden=!p.light;$('light').classList.toggle('on',p.light)
  U.pool.value=complete()?min(1,U.pool.value+dt*.52):0
  U.power.value=p.found.includes('bell')?1:0;U.arcade.value=p.found.includes('game')?1:0
- if(p.f!==4){weatherTick(t);animateGarden(t)}
- ambience(t,camera.position,p.yaw);focus()
+ if(p.inside)tideAudio()
+ else{
+  if(p.f!==4){weatherTick(t);animateGarden(t)}
+  ambience(t,camera.position,p.yaw)
+ }
+ focus()
  let name=place()
  if(name!==zone){if(name==='1F　南厅 · 顾客服务中心'&&p.broadcast&&complete()&&!p.notes.includes('summer'))message('柜台左手边，压着一封写给陈师傅的信。',5);zone=name;zoneUntil=t+3.3;$('place').textContent=name}
  $('place').style.opacity=t<zoneUntil?1:0
@@ -3694,6 +4406,7 @@ function update(dt){
 let elapsed=0,samples=0
 function loop(now){
  let dt=min(.07,(now-last)*.001);last=now
+ if(mode==='archive'&&p.inside)tideAudio()
  if(mode==='ride')rideFrame(dt)
  else if(mode==='farewell')farewellFrame(dt)
  else if(mode==='run'){
