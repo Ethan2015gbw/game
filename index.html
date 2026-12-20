@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>梅雨百货 ｜ V1.4 · 后世水池</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>梅雨百货 ｜ V1.5 · 晴日百货</title>
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#101719;color:#fff8df;font:15px/1.65 "Microsoft YaHei",sans-serif;user-select:none}
 [hidden]{display:none!important}#screen,#menu,#hud,#booklet{position:absolute;inset:0;width:100%;height:100%}
@@ -84,6 +84,12 @@ h2{font:700 26px SimSun,serif;letter-spacing:.14em;margin:0}article header{borde
 #booklet .paid,#paper .paid{color:#35614e}
 @media(max-height:740px){#booklet #tasks p{margin:4px 0}#booklet #tasks h3{margin:4px 0}#booklet .errands{margin:6px 0;padding:5px 0}#booklet #tasks{font-size:13px}}
 @media(max-height:790px){#menu{padding:3vh 5vw;gap:9px}#menu .story{margin:12px 0}#choices button{padding-block:6px}#controls{gap:8px}}
+#sunrise{position:absolute;inset:0;pointer-events:none;background:#fffbdd;opacity:0}
+#voices{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:max-content;max-width:70%;color:#fffae9;font-size:clamp(13px,1.25vw,18px);letter-spacing:.06em;padding:7px 15px;background:#142d31dc;border-left:3px solid #ffd785}
+#menu #choices #dayTrip{color:#ffdf93}
+#menu #story{max-width:38em}
+#hud.sunny #place{padding:6px 14px;background:#163335ca;border-bottom:2px solid #e9ba57}
+#hud.sunny #note,#hud.sunny #prompt{background:#133135ed;color:#fff6d9}
 #choices #park{color:#ffdc89;background:linear-gradient(90deg,#95611c45,transparent)}
 #choices #park span{font-weight:bold}
 .floors{display:grid;gap:5px}.floors span{padding:10px 16px}.floors button{text-align:left}
@@ -211,10 +217,16 @@ button{touch-action:manipulation}
  .rub{font-size:12px;gap:3px}.rub span{padding:6px}
 }
 
+@media(orientation:landscape) and (max-height:550px){
+.touch #menu #choices:has(#dayTrip:not([hidden])) :is(#dayTrip,#portalTrip,#park,#garage,#south){grid-column:auto}
+.touch #menu #choices:has(#dayTrip:not([hidden])) button span{display:none}
+.touch #menu #choices:has(#dayTrip:not([hidden])) button{font-size:12px}
+.touch #voices{top:17%;max-width:65%;font-size:12px}
+}
 </style></head>
 <body>
 <canvas id="screen"></canvas>
-<div id="hud" hidden><i id="ret"></i><div id="place"></div><div id="lamp" hidden>◀ ▰　手电筒</div><div id="prompt" hidden></div><div id="note" hidden></div>
+<div id="hud" hidden><div id="voices" hidden></div><i id="ret"></i><div id="place"></div><div id="lamp" hidden>◀ ▰　手电筒</div><div id="prompt" hidden></div><div id="note" hidden></div>
 <div id="pad">
 <div id="quick"><button id="shoot" aria-label="留影"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
 <button id="journal">手记</button><button id="guideTap">地图</button><button id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button></div>
@@ -223,12 +235,14 @@ button{touch-action:manipulation}
 <button id="action">互动</button>
 </div></div>
 <button id="skipRide" hidden>跳过　›</button>
+<div id="sunrise"></div>
 <div id="menu">
-<header><div class="logo"><svg viewBox="-25 -25 50 50"><g id="petal"><ellipse cy="-14" rx="7" ry="10"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3"/></svg>上海　/　后世水池　 V1.4</div><div class="date">2001.07.16　 MON　 16:40</div></header>
+<header><div class="logo"><svg viewBox="-25 -25 50 50"><g id="petal"><ellipse cy="-14" rx="7" ry="10"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3"/></svg>上海　/　晴日百货　 V1.5</div><div class="date">2001.07.16　 MON　 16:40</div></header>
 <main><h1>梅雨百货</h1><div class="en">MEIYU DEPARTMENT STORE</div>
 <div id="story" class="story"></div>
 <nav id="choices" aria-label="主菜单">
 <button id="start" disabled>正在布置中庭…</button>
+<button hidden id="dayTrip"></button>
 <button id="portalTrip">前往后世水池入口<span>4F ↗</span></button>
 <button id="park">前往星星儿童乐园<span>5F ↑</span></button>
 <button id="garage">前往停车库入口<span>B2 ↓</span></button>
@@ -241,7 +255,7 @@ button{touch-action:manipulation}
 <footer><div id="gestures">左手移动 · 右手环视 · 建议横屏</div><div id="controls"><span><kbd>WASD</kbd>移动</span><span>鼠标环视</span><span><kbd>Shift</kbd>快走</span><span><kbd>F</kbd>手电筒</span><span><kbd>E</kbd>互动</span><span><kbd>M</kbd>导览</span><span><kbd>J</kbd>手记</span><span><kbd>Esc</kbd>暂停</span></div>
 <div><button id="audioBtn">声音 开</button>　<button id="full">全屏</button></div></footer></div>
 <dialog id="saveBox" aria-labelledby="saveTitle">
-<div class="slip">梅雨百货　 /　 后世水池　 ·　 V1.4</div>
+<div class="slip">梅雨百货　 /　 晴日百货　 ·　 V1.5</div>
 <h2 id="saveTitle">存档管理</h2><p id="saveSummary"></p>
 <div id="actions">
 <button id="backup">导出存档</button><button id="loadFile">导入存档</button>
@@ -342,9 +356,9 @@ function bake(){
  for(let p=0;p<N;p++)data[p]=255*pow(light[p],.55)
  let t=new T.Data3DTexture(data,W,H,D);t.format=T.RedFormat;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;U.vox.value=t
 }
-const uniform=value=>({value}),U={fair:uniform(0),encore:uniform(0),vox:uniform(null),grain:uniform(noise),sunMap:uniform(sunTex.depthTexture),torchMap:uniform(lampTex.depthTexture),sunM:uniform(new T.Matrix4()),torchM:uniform(new T.Matrix4()),sun:uniform(sunDir),eye:uniform(camera.position),time:uniform(0),flash:uniform(0),reflected:uniform(0),power:uniform(0),arcade:uniform(0),pool:uniform(0),bellTime:uniform(-20),frogTime:uniform(-20),projected:uniform(-20),panic:uniform(0),memory:uniform(0),floorMirror:uniform(noise),viewport:uniform(new T.Vector2()),mirrorY:uniform(.08)}
+const uniform=value=>({value}),U={openDay:uniform(0),fair:uniform(0),encore:uniform(0),vox:uniform(null),grain:uniform(noise),sunMap:uniform(sunTex.depthTexture),torchMap:uniform(lampTex.depthTexture),sunM:uniform(new T.Matrix4()),torchM:uniform(new T.Matrix4()),sun:uniform(sunDir),eye:uniform(camera.position),time:uniform(0),flash:uniform(0),reflected:uniform(0),power:uniform(0),arcade:uniform(0),pool:uniform(0),bellTime:uniform(-20),frogTime:uniform(-20),projected:uniform(-20),panic:uniform(0),memory:uniform(0),floorMirror:uniform(noise),viewport:uniform(new T.Vector2()),mirrorY:uniform(.08)}
 const vertexShader=`
-uniform float time,bellTime,frogTime,pool;
+uniform float time,bellTime,frogTime,pool,openDay;
 attribute vec3 tint;
 attribute float kind;
 varying vec3 P,Norm,C;
@@ -352,6 +366,7 @@ varying float K;
 varying vec2 v;
 void main(){
  P=(modelMatrix*vec4(position,1.)).xyz;Norm=mat3(modelMatrix)*normal;C=tint;K=kind;v=uv;
+ if(kind< -90.){if(openDay>.5){gl_Position=vec4(2.,2.,2.,1.);return;} K=-100.-kind;}
  if(kind>17.5&&kind<18.5)P.x+=max(0.,19.-P.y)*.013*sin(time*.63+P.z*.47);
  if(kind>9.5&&kind<10.5){
  float dt=time-bellTime;
@@ -372,7 +387,7 @@ uniform sampler2D grain,sunMap,torchMap,art;
 uniform mat4 sunM,torchM;
 uniform float time,flash,reflected,power,arcade,pool;
 uniform vec3 eye,sun;
-uniform float memory,mirrorY,projected,panic,fair,encore;
+uniform float openDay,memory,mirrorY,projected,panic,fair,encore;
 uniform vec2 viewport;
 uniform sampler2D floorMirror;
 varying vec3 P,Norm,C;
@@ -530,12 +545,36 @@ void main(){
  }
  if(K>2.5&&K<3.5)b=mix(b,vec3(.4,.192,.094),smoothstep(.585,.704,mottled+below*.048));
  if(K<4.5&&n.y>.68)b=mix(b,vec3(.6,.565,.496),.17*micro);
+ if(openDay>.5){
+  // Clear marble, warm bounce from the shop windows, direct light through the roof ribs.
+  b=C;
+  #ifdef ART
+   b*=tex.rgb;
+  #endif
+  weather=mix(.955+.09*(micro-.5),weather,K<.5?.24:.095);
+  if(K<.5)weather*=1.-.22*smoothstep(.478,.5,max(abs(fract(uv.x*1.25)-.5),abs(fract(uv.y*1.25)-.5)));
+  float room=smoothstep(9.,16.,max(abs(P.x),abs(P.z)-8.));
+  vec3 ceiling=vec3(mod(P.x+2.,4.)-2.,mod(P.y,4.6)-3.78,mod(P.z+2.,4.)-2.);
+  float bulbs=(.5+.5*max(0.,-dot(n,normalize(ceiling))))/(1.+.24*dot(ceiling,ceiling));
+  if(fair>.5){
+   l=l*.64+vec3(.49,.57,.65)*(.88+.26*n.y)+vec3(.64,.48,.23)*exp(-.28*abs(P.x-4.))*(.69+.31*n.y);
+  }else if(P.y<-.35){
+   l=l*.6+vec3(.58,.54,.45)*(.81+.23*n.y)+vec3(.67,.64,.51)*bulbs;
+   if(P.y< -4.88)l*=.71;
+  }else{
+   l=vec3(.24,.25,.27)+vec3(.41,.52,.67)*amb+room*(vec3(.29,.235,.16)+vec3(.63,.5,.31)*bulbs);
+   l*=.91+.13*n.y;
+   l+=vec3(1.16,.918,.58)*nd*day+vec3(.108,.074,.04)*max(0.,-dot(n,sun));
+   if(K>5.5&&K<6.5)l+=vec3(.29,.33,.16);
+   sp+=vec3(1.,.72,.34)*pow(max(0.,dot(n,normalize(sun+e))),52.)*day;
+  }
+ }
  b=pow(b,vec3(2.04))*max(.13,weather)*l+gloss*sp*(1.-below*.48);
  if(K<.5&&reflected<.5&&abs(P.y-mirrorY)<.11&&n.y>.9){
  float puddle=smoothstep(.42,.63,mottled);
  vec2 st=gl_FragCoord.xy/viewport;
  vec3 rt=texture2D(floorMirror,vec2(st.x,1.-st.y)+vec2(micro-.5,dirt.g-.5)*.006).rgb;
- b=mix(b,rt,puddle*(.16+.34*pow(1.-max(e.y,0.),2.)));
+ b=mix(b,rt,(openDay>.5?.62:puddle)*(.16+.34*pow(1.-max(e.y,0.),2.)));
  }
  if(K>17.5&&K<18.5){
  float rim=pow(1.-abs(dot(n,e)),2.);
@@ -575,11 +614,14 @@ void main(){
 
  if(K>7.5&&K<8.5)b+=vec3(.18,.28,.34)*sky*(.14+.86*pow(1.-max(0.,dot(n,e)),3.));
  float mist=1.-exp(-dist*dist*(P.y< -4.88?.00009:.000156));
- if(fair<.5)b=mix(b,mix(vec3(.32,.416,.46),vec3(.034,.056,.059),below),mist*.68);
+ if(openDay>.5)b=mix(b,vec3(.92,.87,.75),mist*.34);
+ else if(fair<.5)b=mix(b,mix(vec3(.32,.416,.46),vec3(.034,.056,.059),below),mist*.68);
  else b=mix(b,vec3(.013,.047,.068),mist*1.14);
  gl_FragColor=vec4(b,1.);
 }`
 // Batch static geometry. Colour is specified in display RGB, shading is linear.
+// Separate abandoned props within the existing batches. Their colliders follow the same switch.
+let ruined=false
 let batches=new Map(),colliders=[],spots=[];
 const cube=new T.BoxGeometry(),sphere=new T.SphereGeometry(1,18,13),low=new T.SphereGeometry(1,8,5),plane=new T.PlaneGeometry(),tube=new T.CylinderGeometry(1,1,1,10),rock=new T.DodecahedronGeometry(1,1);
 {
@@ -600,7 +642,7 @@ function put(g,x,y,z,w,h,d,c,k=2,rot=null,tex=null){
  a.set(p.getX(i)*w,p.getY(i)*h,p.getZ(i)*d).applyQuaternion(q)
  t.p.push(a.x+x,a.y+y,a.z+z)
  a.set(n.getX(i)/w,n.getY(i)/h,n.getZ(i)/d).applyQuaternion(q).normalize()
- t.n.push(a.x,a.y,a.z);t.v.push(v.getX(i),v.getY(i));t.c.push(...co);t.k.push(k)
+ t.n.push(a.x,a.y,a.z);t.v.push(v.getX(i),v.getY(i));t.c.push(...co);t.k.push(ruined?-100-k:k)
  }
  if(g.index)for(let i of g.index.array)t.i.push(i+base);else for(let i=0;i<p.count;i++)t.i.push(i+base)
 }
@@ -613,7 +655,7 @@ function flush(){
  let mesh=new T.Mesh(g,m);scene.add(mesh);mesh.userData.depth=new T.MeshBasicMaterial({map:tex,alphaTest:tex?.image? .45:0,side:T.DoubleSide})
  }batches.clear()
 }
-function solid(x,y,z,w,h,d,sound='stone'){colliders.push({x,y,z,w:w/2,h:h/2,d:d/2,sound})}
+function solid(x,y,z,w,h,d,sound='stone'){colliders.push({ruined,x,y,z,w:w/2,h:h/2,d:d/2,sound})}
 function box(x,y,z,w,h,d,c,k=2,block=false,rot=null){
  put(cube,x,y,z,w,h,d,c,k,rot)
  if(block)solid(x,y,z,w,h,d,typeof block==='string'?block:'stone')
@@ -668,7 +710,7 @@ void main(){
  col*=1.-impact*rr*.91;
  gl_FragColor=vec4(col,1.);
 }` })))
-let quality=1,frame=0;
+let quality=1,frame=0,sunDirty=true;
 function resize(){
  camera.aspect=innerWidth/innerHeight;camera.fov=compact&&camera.aspect<.85?87:70;camera.updateProjectionMatrix()
  let s=(compact?min(devicePixelRatio,1.56,980/max(innerWidth,innerHeight),620/min(innerWidth,innerHeight)):min(devicePixelRatio,1620/innerWidth,1000/innerHeight))*quality,w=floor(innerWidth*s),h=floor(innerHeight*s)
@@ -686,7 +728,7 @@ function draw(){
  const p=camera.position
  const roof=p.y>18
  U.fair.value=+roof;camera.layers.set(+roof);torchCam.layers.set(+roof)
- if(!frame)depthPass(sunCam,sunTex,U.sunM.value)
+ if(!frame||sunDirty){sunDirty=false;depthPass(sunCam,sunTex,U.sunM.value)}
  if(U.flash.value){
  torchCam.position.copy(p);torchCam.quaternion.copy(camera.quaternion);depthPass(torchCam,lampTex,U.torchM.value)
  }
@@ -740,7 +782,7 @@ const water=new T.Mesh(new T.CircleGeometry(1,112),new T.ShaderMaterial({
  uniform vec2 size;
  uniform vec3 eye,drop;
  uniform sampler2D grain,reflectTex;
- uniform float time,pool,flash;
+ uniform float time,pool,flash,openDay;
  void main(){
  vec2 uv=gl_FragCoord.xy/size;float t=time;
  vec2 st=p.xz*.16;vec3 a=texture2D(grain,st).rgb;
@@ -753,14 +795,20 @@ const water=new T.Mesh(new T.CircleGeometry(1,112),new T.ShaderMaterial({
  float algae=smoothstep(.59,.76,a.r+.14*(a.g-.5)+.16*texture2D(grain,st*4.).r);
  vec3 water=mix(vec3(.043,.068,.042),ref,.24+.56*fres*fres);
  water=mix(water,vec3(.1,.165,.042)*(.38+a.g),algae*.9);
+ if(openDay>.5){
+  water=mix(vec3(.036,.396,.477),ref,.28+.49*fres*fres);
+  water+=vec3(.42,.54,.48)*pow(max(0.,1.-abs(n.x+n.y)*10.),3.)*.26;
+ }
  water+=vec3(.035,.073,.057)*pool+max(0.,wave)*.18+flash*.14*exp(-dot(uv-.5,uv-.5)*86.);
  gl_FragColor=vec4(water,1.);
  }`}))
 water.rotation.x=-PI/2;water.scale.set(rx,rz,1);water.position.set(0,.08,pondZ);scene.add(water)
+ruined=true
 for(let i=0;i<660;i++){
  let [x,z]=poolPoint(rand()*tau,1-pow(rand(),3)*.95),s=R(.012,.059)
  put(plane,x,.086+R(0,.004),z,s,s*1.35,1,pick([0x998344,0x578449,0xe0b86d,0xbdc584]),2,[-PI/2,rand()*tau,0])
 }
+ruined=false
 function frog(x,z,s,yaw,c,wand=false){
  function f(u,y,v,w,h,d,col,k=4,tilt=0){
  ball(x+s*(cos(yaw)*u+sin(yaw)*v),.075+y*s,z+s*(cos(yaw)*v-sin(yaw)*u),w*s,h*s,d*s,col,k,[tilt,yaw,0])
@@ -904,6 +952,7 @@ function buildShop(w){
  post(23.71,2,6,3.1,.715,sign(j<0?room+'  →':'←  '+room,'#19413a','#d0ecb2','内 场    /    KEEP CLEAR'),17)
  post(23.71,1.79,-3.6,1.5,2.09,emblem)
  for(let x of [16,20,23])block(x,3.94,2,.18,.24,19.5,iron,3)
+ ruined=true
  for(let k=0;k<16;k++){
   let z=11.2-k*1.18
   block(19.45,3.81,z,8.41,.07,.064,steel,3)
@@ -913,12 +962,15 @@ function buildShop(w){
    if(rand()<.13)dangling(x*j,z,y+3.98,R(.85,1.89))
   }
  }
+ ruined=false
  for(let z of [-4,0,5,9])tubeLight(19*j,z,y+3.66,z===5||z===-4)
+ ruined=true
  for(let k=0;k<170;k++){
   let z=R(-7.6,11.75),x=R(15.3,23.6),s=R(.035,.28)
   block(x,.016,z,s,.018,s*R(.25,1.68),pick([0xb4ac99,0x8c8682,0xccbb9f,0x75675d]),2,false,[.03,rand()*tau,.015])
   if(k%6===0)block(x,3.7,z,s,.036,s*2,0xb4b4a5,2,false,[R(-1,1),rand(),rand()])
  }
+ ruined=false
  // Stacks of unsold folding cartons and a shadowed inventory desk.
  for(let n=0;n<12;n++){
   let x=15.88+n%4*.94,z=-6.9+.86*floor(n/4)
@@ -934,6 +986,7 @@ function buildShop(w){
  detailRoom(i,j,y)
  // Only the supermarket has a fallen bicycle, outlined in turquoise under the beam.
  if(i===0){
+  ruined=true
   for(let z of [-4.4,-5.57]){
    put(new T.TorusGeometry(.35,.044,7,28),21.97,y+.096,z,1,1,1,black,3,[PI/2,0,0])
    put(new T.TorusGeometry(.306,.022,6,24),21.97,y+.096,z,1,1,1,0x32978c,3,[PI/2,0,0])
@@ -944,6 +997,7 @@ function buildShop(w){
   rod([22.6,y+.06,-5.39],[22.6,y+.47,-5.39],.035,steel)
   dot(22.55,.154,-4.67,.094,.09,.159,black)
  }
+ ruined=false
  if(i<2){
   for(let z of [3.57,9.44,11.14]){
    block(18.74,.94,z,4.06,1.88,.62,i?0x684437:0x70736a,2,'wood')
@@ -1014,7 +1068,7 @@ function underShutter(s,w){
 }
 function slideDoors(dt,snap=false){
  for(let d of shopDoors){
-  let target=Number(!!(p.doors&(1<<d.w.i)))
+  let target=U.openDay.value||Number(!!(p.doors&(1<<d.w.i)))
   // A player can walk under a shutter between lowering it and the first contact.
   if(!target&&underShutter(p,d.w)){
    target=1;p.doors|=1<<d.w.i
@@ -1041,6 +1095,7 @@ function detailRoom(i,j,y){
  const pipe=(x,h,z,u,l,v,r,c)=>rod([j*x,y+h,z],[j*u,y+l,v],r,c)
  const disc=(x,h,z,r,c)=>pipe(x,h,z,x,h,z+.045,r,c)
  const seat=0x6b3531,mint=0x529b8f
+ ruined=true
  // Overhead loose plaster, water stains and coiled wires.
  for(let k=0;k<34;k++){
   let x=R(15.51,23.5),z=R(-7.5,1.6),r=R(.11,.49)
@@ -1052,6 +1107,7 @@ function detailRoom(i,j,y){
   for(let n=0;n<38;n++)path.push(V(j*(20.3+.76*sin(n*.41)+n*.032),y+.031+.008*b,-5.71+b*.05+cos(n*.39)*.39))
   put(new T.TubeGeometry(new T.CatmullRomCurve3(path),50,.015,5),0,0,0,1,1,1,black,3)
  }
+ ruined=false
  board(19.88*j,y+1.75,-6.261,.48,.67,voucher('交班记录','六月三十日','末班','库房'))
  for(let k=0;k<5;k++){
   const z=-6.8+k*1.7
@@ -1105,13 +1161,18 @@ function sign(text,bg='#24464c',fg='#fff4cc',sub='',style='serif'){
  for(let i=0;i<3100;i++){g.fillStyle='rgba(35,27,16,'+R(.02,.23)+')';g.fillRect(rand()*w,rand()*h,R(1,4),R(1,5))}
  });signs.set(key,t);return t
 }
+function datePoster(g,year){
+ g.fillStyle='#224f51';g.fillRect(0,434,384,78)
+ g.fillStyle='#fff3d8';g.textAlign='center';g.font='26px Georgia'
+ g.fillText(year+'   SUMMER   SALE',192,474)
+}
 const emblem=paint(384,512,g=>{
  g.fillStyle='#f2d994';g.fillRect(0,0,384,512)
  for(let i=0;i<14;i++){
  g.fillStyle=['#dd5248','#df8c60','#29857d'][i%3];g.beginPath();g.arc(188,301,289-i*19,0,tau);g.fill()
  }
  g.fillStyle='#224f51';g.fillRect(0,352,384,160)
- g.fillStyle='#fff3d8';g.textAlign='center';g.font='bold 58px serif';g.fillText('清凉一夏',192,424);g.font='26px Georgia';g.fillText('2001   SUMMER   SALE',192,474)
+ g.fillStyle='#fff3d8';g.textAlign='center';g.font='bold 58px serif';g.fillText('清凉一夏',192,424);datePoster(g,2001)
  g.fillStyle='#f5dc80';g.beginPath();g.arc(190,238,112,0,tau);g.fill()
  for(let j of [-1,1]){g.beginPath();g.arc(190+j*79,158,42,0,tau);g.fill();g.fillStyle='#252733';g.beginPath();g.arc(190+j*79,158,24,0,tau);g.fill();g.fillStyle='#f5dc80'}
  g.fillStyle='#a53937';g.beginPath();g.arc(190,228,80,0,PI);g.fill()
@@ -1212,7 +1273,9 @@ for(let f=0;f<=4;f++){
   board(14.87,3.42,z,4.74,1.02,sign('百 货 内 场','#81352d','#f0c792','北 廊 入 口    →'),-PI/2)
  }else if(wing&&i===2){buildShop(wing)}else if(wing&&i===1){
  box(j*15,y+2,z,.36,4,9.67,iron,3,'metal');board(j*14.8,y+1.47,z,9.42,2.86,shutter,-j*PI/2)
+ ruined=true
  board(j*14.79,y+3.39,z,3.45,.78,sign('内 场 封 闭','#642c29','#dfcc91','请 走 隔 壁 店 门'),-j*PI/2)
+ ruined=false
  }else if(!bath){
  board(j*14.74,y+3.36,z,4.45,1,shopSign(i+f*4+(j>0?3:0)),-j*PI/2)
  box(j*15,y+3.48,z,.5,1.24,9.69,0xb4a188,2,true)
@@ -1227,9 +1290,14 @@ for(let f=0;f<=4;f++){
  box(j*15,y+1.43,z+side*3.31-(cut?1:0),.17,2.9,cut?.91:2.91,0x416064,8,'metal')
  box(j*14.86,y+1.43,z+side*1.87,.12,2.9,.09,steel,3)
  counter(j*19.8,y,z+side*2.6,4.9,1.14)
+ const studio=f===3&&j===-1&&i===1
+ ruined=studio&&side<0
  for(let a=0;a<5;a++)box(j*R(18,21),y+1.2,z+side*2.64,.44,.36,.52,pick([0x96664b,0xd09b65,0x947658]))
+ ruined=false
  }
+ ruined=f===3&&j===-1&&i===1
  board(23.72*j,y+1.97,z,1.57,2.13,emblem,-j*PI/2)
+ ruined=false
  }
  }}
  for(let i=-4;i<=4;i++){
@@ -1326,7 +1394,9 @@ flush()
  box(14.14,h-.23,z,.009,.22,.057,pick([0xffc77a,0xe7e4d3,0xe98b80]),10)
  }
  spot(14.14,y+2.38,2,'拨动玻璃风铃','纸签背后有一行小字。「今年夏天，也要一起来。」','bell',3)
+ ruined=true
  board(23.71,y+1.85,2,3.34,.76,sign('浴 场 检 修 中','#973a38'),-PI/2)
+ ruined=false
  solid(10.7,1.7,1.5,1.36,3.41,9.5)
  solid(10.7,y+1.81,1.5,1.36,3.61,9.5)
  solid(10.7,by+1.7,1.5,1.36,3.41,9.5)
@@ -1399,6 +1469,7 @@ board(5.8,.62,23.61,3.22,.695,sign('顾 客 服 务 中 心'),PI)
 spot(5.8,1.1,23.62,'翻看值班簿','7 月 16 日，雨。广播、喷泉停用。青蛙、游戏厅、二楼风铃各试音一次可复位。','book')
 box(5.8,1.048,24,.55,.036,.36,0xe8daba)
 for(let i=0;i<7;i++)box(5.8,1.068,23.89+i*.034,.43,.002,.011,0x6f5b4a)
+ruined=true
 const wet=[]
 for(let i=0;i<18;i++){
  let x=R(-18,18),z=R(23.8,29.6),r=R(.51,1.81);if(stairOpening(x,z,r))continue;wet.push({x,z,r})
@@ -1414,7 +1485,9 @@ for(let i=0;i<1050;i++){
 for(let f=0;f<4;f++){
  let y=f*level
  for(let j of [-1,1]){
+ ruined=false
  board(j*10.66,y+2.12,-5.58,.784,.334,sign((f+1)+' F','#794436'))
+ ruined=true
  for(let k=0;k<3;k++){
  let z=R(-14,17),x=j*R(13.69,14.13)
  if(storeAt(j,f)&&abs(z-7)<2)continue
@@ -1422,6 +1495,7 @@ for(let f=0;f<4;f++){
  box(x,y+.306,z,.12,.618,.66,0xb69a71)
  }}
 }
+ruined=false
 // An old coin-operated viewfinder and a forgotten cassette deck.
 {
  let y=level*2
@@ -1449,6 +1523,7 @@ const notice=paint(384,524,g=>{
  g.beginPath();g.arc(286,428,56,0,tau);g.strokeStyle='#ad483bb0';g.stroke();g.fillStyle='#ad483ba8';g.font='51px serif';g.fillText('★',260,445)
  for(let i=0;i<2000;i++){g.fillStyle='rgba(68,39,24,'+R(.015,.19)+')';g.fillRect(rand()*384,rand()*524,rand()*6,rand()*8)}
 })
+ruined=true
 for(let f=0;f<4;f++)for(let j of [-1,1])for(let i=0;i<4;i++){
  if((i===2&&storeAt(j,f))||(i+f+j)%3===0||f===1&&j===1&&i===2)continue
  let z=-13+i*10+1.27,y=level*f+1.56
@@ -1471,6 +1546,7 @@ for(let i=0;i<53;i++){
  if(stairOpening(x,z,s))continue
  board(x,.003,z,s,s,crack,R(0,tau),2,-PI/2)
 }
+ruined=false
 flush();bake()
 const cans=[]
 for(let [x,z] of [[-3.3,12.85],[4,11.71],[-8.64,9.74],[.24,-18.28],[3.45,23.9],[-12.43,-1.81],[12.1,8.61],[13.8,-10.1],[7.67,18],[-4.9,-8.86],[-12.1,15.6],[.6,27.8]]){
@@ -1548,8 +1624,10 @@ for(let i=0;i<32;i++){
  let z=19.625+i*.25,y=-level*(i+1)/32
  box(-5,y-.092,z,3.54,.184,.252,0xaca69b)
  box(-5,y+.004,z-.104,3.48,.018,.035,0xc19f58,3)
+ ruined=true
  if(i%2===0)for(let j=0;j<4;j++)ball(-6.37+R(-.24,.24),y+.039,z,.137,.091,R(.07,.18),old,2,[rand(),rand(),rand()],rock)
 }
+ruined=false
 box(-5,B+1.86,19.46,3.6,3.75,.18,old,2,true)
 direction(-5,B+2.61,28.04,'出口   ↑   一楼南厅','S O U T H    H A L L',0)
 board(-5,B+2.61,27.937,3.3,.758,sign('B1    ←   北街','#154b45','#f5e9ba','照 相    •    音 像    •    服 装'),PI,17)
@@ -1618,17 +1696,19 @@ for(let k=0;k<31;k++){
  for(let j=-2;j<=2;j++){
  let x=j*1.061
  box(x-.531,B+3.149,z-.5,.041,.046,1,steel,3)
- let u=rand()
+ let u=rand();ruined=u<=.23
  if(u>.23)box(x,B+3.155,z-.51,1.03,.036,.96,pick([0xb2aca0,0x999482,0xb9b3a6]))
  else if(u<.052)box(x,B+2.842,z-.52,1.028,.039,.951,old,2,false,[R(-.95,.95),.04,.073])
  else if(u<.104)dangling(x,z-.46,B+3.723,R(.81,1.89))
  }
 }
+ruined=false
 for(let i=0;i<10;i++)tubeLight(0,16-i*2.5,B+3.07,i%4===0)
 for(let z of [24,28])tubeLight(1.2,z,B+3.64,z===28)
 for(let [x,z] of [[8.65,25],[8.62,23.4],[1.76,10],[-1.86,1.3],[1.83,-6.91]]){
- cabinet(x,z,1.17,.74);rubble(x,z+.68,.63)
+ cabinet(x,z,1.17,.74);ruined=true;rubble(x,z+.68,.63);ruined=false
 }
+ruined=true
 for(let i=0;i<82;i++){
  let z=R(-8.49,21.91),x=pick([-1,1])*R(1.48,2.34)
  if(i%6===0)rubble(x,z,.67,11)
@@ -1639,6 +1719,7 @@ for(let i=0;i<27;i++){
  board(x,B+.004,z,r,r,crack,rand()*tau,2,-PI/2)
 }
 for(let j=0;j<4;j++)box(-2.2,B+.47,10+j*.08,.06,1.16,1.26,0xa7a596,2,false,[.07,.17,-.41])
+ruined=false
 // Sliding gate and its keypad.
 box(0,B+3.31,-9,3.64,1.58,.44,old)
 for(let j of [-1,1])box(j*1.55,B+1.31,-9,.31,2.63,.49,patina,3,true)
@@ -1658,7 +1739,9 @@ let lift=0
 function moveGate(dt){
  lift=min(1,lift+dt*.59)
  for(let obj of gates){obj.scale.y=1-lift*.98;obj.position.y=(B+2.52)*lift*.98}
- doorBlock.y=B+1.26+lift*2.47
+ // Keep the top of the collider below the ground floor as the shutter rolls up.
+ doorBlock.h=1.26*(1-lift*.98)
+ doorBlock.y=B+2.52-doorBlock.h
 }
 // The original passage is narrower than the shopping arcade.
 slab(0,-16,3.7,14.4,0x8e8276)
@@ -1759,7 +1842,7 @@ const crown=x=>18.49+2.39*(1-x*x/100),canopyStart=scene.children.length
 {
  const glassMat=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,transparent:true,depthWrite:false,
  vertexShader:`varying vec3 q;void main(){q=position;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
- fragmentShader:`varying vec3 q;uniform sampler2D grain;uniform float time;
+ fragmentShader:`varying vec3 q;uniform sampler2D grain;uniform float time,openDay;
  void main(){
  vec2 st=q.xz;
  vec3 dirt=texture2D(grain,st*.22).rgb;
@@ -1767,6 +1850,7 @@ const crown=x=>18.49+2.39*(1-x*x/100),canopyStart=scene.children.length
  vec2 f=abs(fract((st+vec2(10.,18.))/vec2(2.,3.))-.5);
  float rim=smoothstep(.39,.5,max(f.x,f.y));
  float wave=smoothstep(.68,.73,beads)*.25;
+ if(openDay>.5){gl_FragColor=vec4(.64,.87,.95,.042+rim*.15);return;}
  gl_FragColor=vec4(mix(vec3(.09,.2,.23),vec3(.59,.72,.72),wave+dirt.r*.55),.17+rim*.23+dirt.g*.08+wave);
  }`})
  const geom=new T.PlaneGeometry(20,36,10,12);geom.rotateX(-PI/2)
@@ -1829,7 +1913,7 @@ spot(1.15,1.45,9.97,'读气球上的字条','妈，这回我把线系在你手�
   box(x,1.83,z,.83,3.66,.89,0xd1c6a9,2,true)
   for(let i=0;i<6;i++)box(x,.49+i*.553,z,.844,.012,.905,0x6d6d65)
   box(x,.11,z,.882,.216,.937,iron,3)
-  board(x,1.66,z+.45,.536,.73,notice)
+  ruined=true;board(x,1.66,z+.45,.536,.73,notice);ruined=false
  }
  for(let z of [-10.9,-13,-15]){
   box(18.13,.42,z,1.96,.84,.83,0x9f906c,2,true)
@@ -1839,6 +1923,7 @@ spot(1.15,1.45,9.97,'读气球上的字条','妈，这回我把线系在你手�
   }
   box(18.13,1.25,z,1.99,.028,.855,0x657878,8)
  }
+ ruined=true
  for(let n=0;n<10;n++){
   let z=-8.49-n
   box(19.49,3.51,z,8.57,.068,.061,old,3)
@@ -1848,8 +1933,10 @@ spot(1.15,1.45,9.97,'读气球上的字条','妈，这回我把线系在你手�
    else dangling(x,z,3.9,R(1.01,1.64))
   }
  }
+ ruined=false
  for(let x of [17.12,21.24])rod([x,3.76,-8],[x,3.76,-18],.12,iron)
  tubeLight(18,-9.4,3.43,false);tubeLight(21.97,-14.1,3.44,true)
+ ruined=true
  for(let q=0;q<114;q++){
   let x=R(15.5,23.58),z=R(-17.75,-8.35),s=R(.043,.38)
   box(x,.022,z,s,.03,s*R(.59,1.66),pick([ivory,lime,old,wood]),2,false,[.061,R(0,6),.045])
@@ -1863,8 +1950,11 @@ spot(1.15,1.45,9.97,'读气球上的字条','妈，这回我把线系在你手�
    box(x+.51*j,.079+u*.034,z,.032,.043,1.19,steel,3)
   }
  }
+ ruined=false
+ ruined=true
  hang(18.08,2.64,-13.88,sign('店 庆 酬 宾','#a43127','#ffe2a4','七 月 一 日     /     全 场 七 折'),3.39)
  board(18.14,1.283,-12.91,.473,.621,voucher('送货存根','2001.06.30','贰万张','沈记印刷'),0,17,-PI/2)
+ ruined=false
  spot(18.16,1.37,-12.89,'翻开褪色的送货存根','店庆海报两万张，送货人沈秀芳。签收栏空着。背面歪歪扭扭画了两个牵手看电影的小人。','bill12',2.48)
  flush()
  streetMeshes.push(...scene.children.slice(start))
@@ -2026,7 +2116,7 @@ box(4,G+2.52,-4.3,2.58,.3,3.16,0x2f4e49)
 box(4,G+1.055,-2.86,2.24,.076,.369,ivory,3)
 box(4,G+2.31,-2.809,2.16,.073,.109,0xf3b75c,5)
 board(4,G+1.82,-2.901,1.95,.48,sign('收费处','#7b291c','#ffdb8c','P    /    A 0 7'),0,17)
-board(3.43,G+.55,-2.872,.51,.69,notice,0)
+ruined=true;board(3.43,G+.55,-2.872,.51,.69,notice,0);ruined=false
 box(5.57,G+.61,-3.21,.49,1.22,.53,0xd28b33,3,'metal')
 box(5.57,G+1.24,-3.21,.28,.12,.33,0xff6041,15)
 flush()
@@ -2035,12 +2125,14 @@ flush()
 const boom=scene.children.at(-1)
 boom.position.set(5.57,G+1.08,-3.19)
 function raiseBarrier(dt,snap=false){
- let a=p.friday===3?1.49:.368
+ let a=U.openDay.value||p.friday===3?1.49:.368
  boom.rotation.z=snap?a:clamp(a,boom.rotation.z-dt*.53,boom.rotation.z+dt*.53)
 }
 boom.rotation.z=.368
+ruined=true
 for(let i=0;i<144;i++)box(R(2,9),G+.017,R(-4,6),R(.03,.214),.011,R(.09,.31),pick([old,lime,wood,iron]),2,false,[.019,R(0,6),.012])
 for(let i=0;i<39;i++)board(R(-19,19),G+.006,R(-27,26),1.81,1.81,crack,R(0,6),2,-PI/2)
+ruined=false
 flush()
 const garageMeshes=scene.children.slice(garageStart)
 
@@ -2050,13 +2142,22 @@ const skyDome=new T.Mesh(new T.SphereGeometry(78,32,16),new T.ShaderMaterial({
  vertexShader:`varying vec3 ray;
  void main(){ray=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);}`,
  fragmentShader:`varying vec3 ray;
- uniform sampler2D grain;uniform float time;
+ uniform sampler2D grain;uniform float time,openDay;uniform vec3 sun;
  void main(){
  vec3 d=normalize(ray);vec2 p=d.xz/(max(.06,d.y)+.19);
  vec2 move=vec2(time*.002,time*.0012);
  float fog=texture2D(grain,p*.33+move).r*.59+texture2D(grain,p*.82-move).r*.26+texture2D(grain,p*1.72+move).r*.15;
  float veil=texture2D(grain,p*.18+move*.37).r;
  vec3 col=mix(vec3(.085,.121,.151),vec3(.54,.64,.69),smoothstep(.26,.73,fog*.72+veil*.28));
+ if(openDay>.5){
+  vec3 blue=mix(vec3(.6,.83,1.),vec3(.025,.305,.73),smoothstep(.05,.98,d.y));
+  float cloud=smoothstep(.61,.77,fog*.82+.18*veil);
+  float dist=length(sun-d);
+  blue=mix(blue,vec3(.94,.96,1.),cloud*.92);
+  blue+=vec3(1.,.815,.47)*(.28*exp(-dist*5.)+.58*exp(-dist*23.));
+  gl_FragColor=vec4(mix(blue,vec3(1.,1.,.92),1.-smoothstep(.033,.04,dist)),1.);
+  return;
+ }
  gl_FragColor=vec4(mix(vec3(.43,.51,.53),col,smoothstep(.06,.86,d.y)),1.);
  }`
 }))
@@ -2068,16 +2169,19 @@ rainLines.frustumCulled=false;scene.add(rainLines)
 function weatherTick(sec){
  let downstairs=camera.position.y<-.58
  for(let obj of envelopes)obj.visible=p.broadcast&&complete()&&!downstairs
- rainLines.visible=!downstairs
+ rainLines.visible=!downstairs&&!U.openDay.value
  let deep=camera.position.y< -4.88
  for(let obj of subMeshes)obj.visible=!deep&&(downstairs||camera.position.z>10)
  for(let obj of garageMeshes)obj.visible=deep||downstairs&&camera.position.z>9
  for(let obj of parkingStairs)obj.visible=downstairs
  for(let obj of canopy)obj.visible=!downstairs
  for(let obj of keepsake)obj.visible=!downstairs&&p.friday===3
+ if(!downstairs&&!skyDome.visible)sunDirty=true
  skyDome.visible=!downstairs
  for(let obj of streetMeshes)obj.visible=!downstairs||camera.position.z>17
- if(downstairs)return
+ flies.visible=!downstairs&&!U.openDay.value
+ for(const c of cans)c.can.visible=!downstairs&&!U.openDay.value
+ if(downstairs||U.openDay.value)return
  for(let i=0;i<rainPos.length;i+=6){
  let x=9.6*sin(i*191.13),z=17.45*cos(i*113.014)
  let y=22-((sec*(7.7+1.6*sin(i))+i*.367)%22)
@@ -2148,6 +2252,7 @@ function melody(gain=1){
 function ambience(t,p,yaw){
  if(!ac)return
  let now=ac.currentTime,dist=(x,y,z)=>hypot(x-p.x,y-p.y,z-p.z),pan=(x,z)=>((x-p.x)*cos(yaw)-(z-p.z)*sin(yaw))/max(1,hypot(x-p.x,z-p.z))
+ if(U.openDay.value)return summerAudio(t,p,dist,pan)
  let edge=abs(hypot(p.x/rx,(p.z-pondZ)/rz)-1)*6
  let low=clamp((1.61-p.y)/3.9)
  drizzle.gain.setTargetAtTime((.041+.011*sin(t*.39))*(1-.97*low)/(1+.23*max(0,abs(p.x)-9,abs(p.z)-17)),now,.38)
@@ -2232,6 +2337,66 @@ function tideAudio(){
  score.next=at+8.64;score.bar++
 }
 
+// A soft stereo crowd bed, made from overlapping, wordless vowel fragments.
+// Each fragment wraps across the loop. The bed and the till sounds go through the existing mute.
+let crowdBed=null,registerDue=0,dayBar=0
+function crowdSound(){
+ const rate=16000,frames=rate*12,buffer=ac.createBuffer(2,frames,rate)
+ for(let side=0;side<2;side++){
+  const ch=buffer.getChannelData(side)
+  for(let i=0;i<255;i++){
+   const len=floor(rate*R(.16,.54)),start=floor(rand()*frames),base=R(103,273)
+   const formant=pick([390,480,610,750]),peak=R(.012,.049)
+   const shift=R(-.27,.19),f0=base*tau/rate
+   const h=max(2,Math.round(formant/base)),k=Math.round(R(1150,2100)/base)
+   let phase=0
+   for(let n=0;n<len;n++){
+    const u=n/len,amp=peak*sin(PI*u)**2
+    phase+=f0*(1+u*shift+.025*sin(u*8))
+    ch[(start+n)%frames]+=amp*(.27*sin(phase)+.34*sin(2*phase)+.32*sin(h*phase)+.19*sin((h+1)*phase)+.1*sin(k*phase)+.085*R(-1,1))
+   }
+  }
+ }
+ const source=ac.createBufferSource(),bus=ac.createGain()
+ bus.gain.value=0;source.buffer=buffer;source.loop=true
+ source.connect(bus);bus.connect(master);source.start()
+ return {source,volume:bus.gain,ctx:ac}
+}
+function summerAudio(t,pos,dist,pan){
+ const now=ac.currentTime
+ if(crowdBed?.ctx!==ac){
+  crowdBed=crowdSound();registerDue=dayBar=dayChime=0
+ }
+ const crowd=pos.y< -5?.065:pos.y<0&&pos.z< -8?.03:.56
+ crowdBed.volume.setTargetAtTime(crowd,now,.24)
+ for(let ch of [drizzle,buzz,drone])ch.gain.setTargetAtTime(0,now,.12)
+ wind.gain.setTargetAtTime(crowd*.06,now,.3)
+ flow.gain.setTargetAtTime(.11/(1+dist(0,1,3)*.26),now,.22)
+ if(t>registerDue){
+  let till=null,best=9
+  for(let c of chats){
+   const d=dist(c.x,c.f*level+1,c.z)
+   if(d<best){best=d;till=c}
+  }
+  if(till){
+   const a=pan(till.x,till.z),v=.067/(1+.16*best)
+   hit(2045,.15,v,'noise',0,a,620)
+   hit(1280,.62,v,'sine',.058,a)
+   hit(1865,.39,v*.48,'sine',.11,a)
+  }
+  registerDue=t+R(3.3,7.4)
+ }
+ if(t<dayChime)return
+ const i=dayBar++%8,root=[196,146.83,164.81,123.47,130.81,196,146.83,196][i]
+ const tune=[[494,587,784],[659,0,587],[494,440,392],[370,0,294],[330,392,523],[494,0,392],[440,494,587],[392,0,0]][i]
+ const volume=pos.y<0?.26:.72
+ hit(root,2.45,.052*volume,'triangle')
+ hit(root*1.5,1.66,.026*volume,'sine',.42,.34)
+ tune.forEach((f,n)=>{if(f)glass(f,.045*volume,.4*n,.29*sin(i+n))})
+ dayChime=t+(i===7?9:1.6)
+}
+
+
 const pages={
  summer:['雨季来信','2001 年 7 月 16 日　／　致陈师傅','爸：\n今天我回来了。楼下的灯还亮着。你最后那段广播，我从头听到了尾。\n\n小时候我每次故意跟你走散，都是想听你在喇叭里叫我。整条街的人都回头看我，只有你不知道我就躲在裁缝铺。\n\n照片我取走了。你看，发黄的那一角，还有我攥着你袖子的手。\n\n小满　留在一楼服务台'],
  history:['陇南地下商场沿革','1996 年 5 月　/　开市纪念','三号防空洞改成商场时，工人把旧洞壁留在北端。上面盖起百货大楼以后，洞里的广播室仍管着两层的喇叭。\n\n附在玻璃里的便条写着，老陈整理广播室时，把女儿的三件东西分别寄存在照相馆、裁缝铺和音像店。\n\n开门用的三个数，就是三张单据上的柜号。按落款日期，先早后晚。'],
@@ -2251,14 +2416,14 @@ function mission(){
  return '在北街的照相馆、裁缝铺、音像店找三张单据。'
 }
 function goSouth(){
- begin()
+ chapterTrip()
  Object.assign(p,{x:-5,z:15.55,f:0,ramp:-1,y:0,yaw:PI,pitch:-.117})
  message('一楼南厅　·　沿台阶下到 B1，按 F 开灯，按 J 翻阅手记。',5)
  save()
 }
 $('south').onclick=goSouth
 $('garage').onclick=()=>{
- begin()
+ chapterTrip()
  Object.assign(p,{x:6,z:30.18,y:B,yaw:0,pitch:-.28,f:-1,ramp:-1})
  message(p.friday?errands():'沿台阶下到 B2，向前走。内有突然的尖叫声，可在菜单静音。',6)
  save()
@@ -2278,7 +2443,9 @@ function panelClose(){
 function paintPanel(){
  const body=$('paper'),button=(id,msg)=>'<button data-do="'+id+'">'+msg+'</button>'
  let title='',html='',tag='B1　/　陇南地下商场'
- if(panel==='ticket'||p.inside&&(panel==='journal'||panel==='tideLock')){
+ if(panel.startsWith('talk')){
+  ;({html,title,tag}=marketTalk(panel))
+ }else if(panel==='ticket'||p.inside&&(panel==='journal'||panel==='tideLock')){
   ;({html,title,tag}=tidePanel(button))
  }else if(panel.startsWith('seek')||['elevator','hints','circle'].includes(panel)){
   ;({html,title,tag}=seekPanel(button))
@@ -2293,7 +2460,7 @@ function paintPanel(){
  else html+='<small>已收录手记　·　柜台单据 '+collected()+' / 3</small>'
  }else if(panel==='journal'){
  title='雨季手记';tag='梅雨百货　 /　 '+place()
- html=tideCard()+(p.tide===5?button('ticket','重读旧泳票'):'')+seekCard()+(p.seek>=2?button('hints','打开寻人卡 · 线索与回忆'):'')+missionCard()+(p.friday>=2?button('review','重读委托和已听过的话'):'')+'<h3>雨季来信</h3><p>'+mission()+'</p><p class="ink">柜台单据　'+collected()+' / 3　　'+(p.unlocked?'北门已开':'北门未开')+'</p>'
+ html=dayJournal(button)+tideCard()+(p.tide===5?button('ticket','重读旧泳票'):'')+seekCard()+(p.seek>=2?button('hints','打开寻人卡 · 线索与回忆'):'')+missionCard()+(p.friday>=2?button('review','重读委托和已听过的话'):'')+'<h3>雨季来信</h3><p>'+mission()+'</p><p class="ink">柜台单据　'+collected()+' / 3　　'+(p.unlocked?'北门已开':'北门未开')+'</p>'
  html+=p.notes.map((id,i)=>button(id,(i+1)+'　'+pages[id][0])).join('<br>')||'<p>还没有收录旧物。到一楼南厅，沿 B1 标牌下楼。</p>'
  html+='<p><small>数字键翻阅　·　按 M 查看导览，J 收起手记</small></p>'
  }else if(panel==='lock'){
@@ -2323,6 +2490,7 @@ function paintPanel(){
 }
 function signal(){return 1/(1+abs(p.fm-963)*.55)}
 function panelKey(k){
+ if(k==='changeDate'&&panel==='journal'){panelClose();changeDate();return}
  if(k==='KeyM'){$('archive').hidden=true;panel='';wasPlaying=true;save();pause(true);return}
  if(tideKey(k.replace(/^(Digit|Numpad)/,'')))return
  if(seekKey(k.replace(/^(Digit|Numpad)/,'')))return
@@ -2590,6 +2758,12 @@ function haunting(){
  })
 }
 function allowedSpot(o){
+ if(o.id.startsWith('talk'))return U.openDay.value&&p.ramp===-1&&p.f===chats[Number(o.id.slice(4))].f&&
+  (abs(o.x)<15||abs(p.x)>15)&&(p.f!==-1||abs(p.x)>2.48)
+ if(U.openDay.value){
+  if(o.id==='seek0')return p.f===4&&p.seek===3&&seekSpot(o)
+  if(!['elevator','slide','portal','view','bell','game','frog','radio','keepsake','summer','history','photo','tape','sew','freq'].includes(o.id))return false
+ }
  if(o.id==='elevator')return p.ramp===-1&&abs(o.y-p.y-1.46)<.01
  if(o.id==='slide')return p.f===4
  if(o.id.startsWith('seek'))return seekSpot(o)
@@ -3025,10 +3199,12 @@ function buildPark(){
   }
  }
  for(let x=-23;x<=23;x+=2)box(x,Y+6.663,0,.058,.096,64,0x393539,3)
+ ruined=true
  for(let i=0;i<37;i++){
   let x=pick([-1,1])*R(7.2,22.7),z=R(-31,30)
   box(x,Y+6.422,z,R(.29,1.81),.035,R(.36,1.85),0x867770,2,false,[R(-.82,.91),R(0,.2),.25])
  }
+ ruined=false
  liftDoor(0,Y,31.61,true)
  // A ticket booth with glass panes, a handwritten sign, and a chair left outside.
  counter(-9,Y,18.85,4.33,1.7)
@@ -3036,7 +3212,7 @@ function buildPark(){
  box(-9,Y+3.2,18.85,4.4,.42,1.94,0x396776)
  box(-9,Y+2,18.12,4,1.89,.035,0x34505c,8)
  board(-9,Y+3.15,19.86,3.19,.75,sign('乐 园 售 票 处','#933340','#ffe9b9','每 人 贰 元    /    限 乘 一 次'),0,17)
- board(-9,Y+1.64,19.49,.8,1.08,notice,0,17)
+ ruined=true;board(-9,Y+1.64,19.49,.8,1.08,notice,0,17);ruined=false
  for(let side of [-1,1])for(let d of [-1,1])rod([-7.31+side*.23,Y,20.41+d*.21],[-7.31+side*.21,Y+(d>0?.54:1.05),20.41+d*.2],.026,steel)
  box(-7.31,Y+.55,20.41,.59,.077,.54,wood,2,'wood')
  box(-7.31,Y+.97,20.19,.54,.221,.073,wood)
@@ -3049,6 +3225,7 @@ function buildPark(){
   }
  }
  board(0,Y+3,-31.68,13,3,sign('数 到 十 再 睁 眼','#982f41','#f8dca4','梅 雨 百 货    ★    童 年 游 园 会'),0,17)
+ ruined=true
  for(let i=0;i<356;i++){
   let x=R(-22,22),z=R(-30,31)
   box(x,Y+.018,z,R(.09,.35),.022,R(.07,.38),pick([0x936d51,0xccccad,0xc8a972,0x64524a]),2,false,[0,R(0,PI),0])
@@ -3056,6 +3233,7 @@ function buildPark(){
  }
  for(let i=0;i<6;i++)box(11+R(-1.6,1),Y+.084,15+R(-2,2),1.1,.13,2,pick(candy),4,false,[.036,R(0,4),.014])
  board(9,Y+.024,18,3.8,.95,sign('游 乐 须 知','#ede3cb','#993431'),.69,7,-PI/2)
+ ruined=false
  for(let j of [-1,1])board(6.4*j,Y+1.63,20.437,.764,.934,emblem)
  flush()
  attraction(12,0,1);attraction(0,1,.81);attraction(-12,2,.73)
@@ -3190,12 +3368,12 @@ function liftTo(f){
  Object.assign(p,{x:f===4?0:-5,z:f===4?24.46:-20.63,f,y:f*level,ramp:-1,yaw:f===4?0:PI,pitch:0})
  active=null
  glass(659,.083);glass(494,.081,.19)
- if(f===4){nextLaugh=t+4;message(seekHint(),4)}
+ if(f===4){nextLaugh=t+4;message(U.openDay.value?'欢迎来到星星儿童乐园。':seekHint(),4)}
  else if(f===3)message('向东走，北廊白色拱门通往后世水池。',5)
  else message('已到 '+levels[f]+'。北厅电梯在你身后。',3)
  save()
 }
-$('park').onclick=()=>{begin();liftTo(4)}
+$('park').onclick=()=>{chapterTrip();liftTo(4)}
 function seekPanel(btn){
  let title=seekTitle,html='',tag='5F　/　星星儿童乐园'
  if(panel==='elevator'){
@@ -3256,6 +3434,7 @@ function rideFrame(dt){
  const sliding=rideMode==='slide',u=clamp(rideTime/(sliding?2.47:8.2))
  U.time.value=t;U.flash.value=0
  if(sliding){
+  if(U.openDay.value)marketTick(dt)
   const v=clamp(u*1.34),[y,z]=slidePoint(v*v)
   camera.position.set(-14.48,roofY+y+.94,z+max(0,u-.746)*17.5)
   if(u>.75)scatter(-14.48,camera.position.z,dt,true)
@@ -3263,7 +3442,8 @@ function rideFrame(dt){
  }else{
   const a=PI*(1-cos(PI*u))
   spinners[0].rotation.y=a;U.encore.value=clamp(rideTime*.66)
-  kids.forEach((v,i)=>{
+  if(U.openDay.value){U.encore.value=1;marketTick(dt,a)}
+  else kids.forEach((v,i)=>{
    atSeat(i,a)
    v.heat.value=.4+.6*u;v.opacity.value*=clamp((.93-u)*7)
    v.body.position.y+=max(0,u-.78)*3.3
@@ -3661,10 +3841,10 @@ function buildBasin(){
  for(let i=0;i<24;i++)slab(0,(i+1)*.09,-44.25-i*.5,6,.18*(i+1),.5)
  slab(0,3.48,-44,6,7,.22,aqua,6)
  slab(0,9.84,-44,6,5.95,.25)
- board(0,7.98,-43.85,5.66,1.24,sign('出　口　↑','#175262','#f6f0dc','4 F    /    R E T U R N'),0,14)
+ board(0,7.98,-43.85,5.66,1.24,sign('出　口　↑','#175262','#f6f0dc','1 9 9 9   /   M E I Y U'),0,14)
  slab(0,7.68,-55.93,5.97,7.16,.08,0xffffff,3)
  board(0,5.72,-55.81,2.6,.58,sign('再往前一点。','#fffee8','#205967'),0,14)
- spot(0,5.73,-55.68,'迎着光走回四楼','','wake',3.3)
+ spot(0,5.73,-55.68,'迎着光走进昔日百货','','wake',3.3)
  slab(3.55,1.72,-43.91,1.48,3.44,.74);block(3.55,-43.91,1.48,.74)
  board(3.55,2.74,-43.52,1.45,.38,sign('密 码 锁','#0c4859','#ffe4a2'),0,14)
  slab(3.55,1.72,-43.42,1.02,1.36,.23,0x154357,1)
@@ -3733,7 +3913,7 @@ const tileRead=(i,s=p)=>!!(s.tiles&(1<<i))
 function tideHint(s=p){
  if(s.tide<3)return '转动三座水阀　'+s.tide+' / 3　·　按 J 看池边的刻字。'
  if(s.tide===3)return '穿过北边回水闸。调查三幅砖画，解开北面楼梯右边的密码锁。'
- if(s.tide===4||s.inside)return '沿北墙中央的白色台阶走到光里，按 E 返回四楼。'
+ if(s.tide===4||s.inside)return '沿北墙中央的白色台阶走到光里，按 E 走进昔日百货。'
  return '一张湿漉漉的泳票夹在手记里。'
 }
 function tidePlace(){
@@ -3779,12 +3959,13 @@ function poolTick(dt){
 }
 function toPortal(){
  const leaving=p.inside
- stopMove();Object.assign(p,portalLanding)
+ stopMove();Object.assign(p,portalLanding);season(sunny())
  active=null;zone='';$('prompt').hidden=true;stopTideMusic();save()
  message(leaving?'暂时回到了四楼。重进水池，解谜进度会保留。':'旧卷帘门上有一层水。面朝它按 E。',4.6)
 }
 $('portalTrip').onclick=()=>{begin();toPortal()}
 function enterPool(){
+ p.visit=false;season(false);$('voices').hidden=true
  stopMove();Object.assign(p,{inside:true,f:3,ramp:-1,x:0,z:45.8,y:1.08,yaw:.035,pitch:.013})
  initBasin();basinU.crossing.value=t;active=null;zone='';$('prompt').hidden=true
  hit(661,3,.15,'sine',0,0,165);plop(.4,.1)
@@ -3831,9 +4012,7 @@ function usePool(id){
   save();return
  }
  if(id==='wake'){
-  p.tide=5;toPortal();noticeUntil=0
-  for(let [i,n] of [147,220,294,330,440,587].entries())glass(n,.105,.24*i,i%2?.37:-.37)
-  panelOpen('ticket');return
+  p.tide=5;enterSummer(true);return
  }
  panelOpen(id==='sluice'?'journal':id)
 }
@@ -3847,7 +4026,7 @@ function tidePanel(btn){
  let tag='后世水池　/　无人值守',title='',html=''
  if(panel==='ticket'){
   title='一张旧泳票';tag='4F　/　后世水池　·　已逃出'
-  html='<div class="swimticket"><b>梅 雨 百 货　 ·　 露 天 泳 场</b><br>1991.07.16　　　夜场　　　亲子票　№ 0004</div><p>四楼又响起了雨声。你摊开手，掌心里多了一张泳票。</p><p>十年前的那个晚上，你只肯往爸爸伸出的手上游。每次指尖快碰到，他就悄悄往后退一步。</p><p>“爸，还有多远？”<br>“两米。再往前一点。”</p><p>你一直以为，那天自己只游了两米。直到现在，才看见票根背面爸爸的字。</p><p class="ink">“七月十六，第一次游完五十米。没让我扶。下回记得带相机。”</p>'
+  html='<div class="swimticket"><b>梅 雨 百 货　 ·　 露 天 泳 场</b><br>1991.07.16　　　夜场　　　亲子票　№ 0004</div><p>走出水池，阳光落在手背上。人群从身旁涌过，掌心里多了一张泳票。</p><p>一九九一年那个晚上，你只肯往爸爸伸出的手上游。每次指尖快碰到，他就悄悄往后退一步。</p><p>“爸，还有多远？”<br>“两米。再往前一点。”</p><p>你一直以为，那天自己只游了两米。直到现在，才看见票根背面爸爸的字。</p><p class="ink">“七月十六，第一次游完五十米。没让我扶。下回记得带相机。”</p>'
  }else if(panel==='tideLock'){
   title='回声池 · 出口锁'
   html='<p>“回声从最后一个字开始。”<br>把开阀顺序倒过来，输入三幅画各自的蓝砖数。</p>'+tideNotes()
@@ -3905,7 +4084,586 @@ function basinMap(g,rect,label,p){
  $('tasks').innerHTML='<small>4F　/　未知水域</small><h3>后世水池</h3><p>'+tideHint()+'</p><p>'+valveVerse+'</p>'+(p.tide>=3?tideNotes():'<p>红色为未开的水阀，亮起后变绿。</p>')
 }
 
-const player={x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1,light:false,found:[],notes:[],fm:950,unlocked:false,broadcast:false,friday:0,returned:0,doors:0,seek:0,pals:0,inside:false,tide:0,tiles:0},keys={},saveId='meiyu-walk-v3'
+// The five chapter endings are the source of truth, including for V1.4 saves.
+// A pool ticket also permits a visit while some rainy-day stories are still open.
+function chapters(s){
+ return [['中庭试音',IDs.every(k=>s.found.includes(k))],['地下广播',s.broadcast],
+  ['星期五的气球',s.friday===3],['后世水池',s.tide===5],['数到十再睁眼',s.seek===3]]
+}
+function finished(s=p){return chapters(s).every(v=>v[1])}
+function sunny(s=p){return !s.inside&&s.tide===5&&(s.visit||finished(s))}
+const opening={x:0,z:19.63,y:0,yaw:0,pitch:.105,f:0,ramp:-1,inside:false,light:false}
+const summerMeshes=[],marketBlocks=[],chats=[]
+let marketReady=false,dayChime=0
+function season(on){
+ if(U.openDay.value===+on)return
+ if(on&&!marketReady){
+  const saved=seed
+  seed=19990716
+  buildMarket();buildCrowd()
+  seed=saved;marketReady=true
+ }
+ datePoster(emblem.image.getContext('2d'),on?1999:2001);emblem.needsUpdate=true
+ U.openDay.value=+on;sunDirty=true;$('hud').classList.toggle('sunny',on)
+ for(const m of summerMeshes)m.visible=on
+ if(marketReady)crowdRoot.visible=on
+ clearVisitors();resetPark();raiseBarrier(0,true)
+ if(on){
+  U.pool.value=1;U.memory.value=1
+  if(!p.inside&&marketBlocks.some(b=>abs(b.y-p.y)<1.1&&abs(p.x-b.x)<b.w+.27&&abs(p.z-b.z)<b.d+.27))Object.assign(p,opening)
+ }else{
+  if(ac&&crowdBed?.ctx===ac){
+   for(const gain of [crowdBed.volume,wind.gain,flow.gain])gain.setTargetAtTime(0,ac.currentTime,.12)
+  }
+  U.pool.value=+complete();U.memory.value=+p.broadcast
+ }
+ $('voices').hidden=true;dayChime=0;zone=''
+}
+function enterSummer(fromPool=false){
+ const final=finished()
+ stopTideMusic();stopMove()
+ Object.assign(p,opening,{visit:!final})
+ active=null;$('prompt').hidden=true;impact=0
+ season(true);zone='';save()
+ for(const [i,f] of [294,370,440,587,740,880].entries())glass(f,.088,.18*i,i%2?.36:-.36)
+ $('sunrise').animate([{opacity:1},{opacity:0}],{duration:1450,easing:'ease-out'})
+ message((fromPool?'旧泳票已收进手记。':'')+(final?'五段往事已圆满。1999 年的这个晴天，陪他们逛到打烊吧。':'这是开业那年的夏天。按 J 回到雨季，继续未完的故事。'),7)
+}
+function returnRain(){
+ stopMove();p.visit=false
+ Object.assign(p,{x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1,light:false})
+ season(false);active=null;zone='';save()
+ message('雨又落了下来。按 J 看未完的故事。',4)
+}
+function changeDate(){
+ if(p.inside||p.tide!==5||finished())return
+ if(sunny())returnRain();else enterSummer()
+}
+$('dayTrip').onclick=()=>{begin();changeDate()}
+function chapterTrip(){
+ begin()
+ if(p.visit&&!finished())returnRain()
+}
+function summerCard(s){
+ const list=chapters(s),done=list.filter(x=>x[1]).length
+ return '<div class="errands"><h3>晴日百货　·　'+done+' / 5</h3><p>'+list.map(x=>(x[1]?'✓ ':'○ ')+x[0]).join('　')+'</p><small>'+
+ (done===5?'五段往事都圆满了。这里的每一天，都是开业那天。':sunny(s)?'回到雨季才能继续任务。离开前，去摊位旁听听大家在聊什么。':'五段故事全部完成，商场就会永远留在晴天。')+'</small></div>'
+}
+function dayJournal(button){
+ return summerCard(p)+(p.tide===5&&!finished()?button('changeDate',sunny()?'回到雨季 · 继续任务':'重游昔日百货'):'')+
+ (sunny()?'<p class="ink">1999 年 7 月 16 日　星期五　晴</p><p>服务台的钟走过了四点四十。广播里有人清了清嗓子。<br>“陈小满小朋友，爸爸今天准时下班。请到冷饮摊来，趁冰棍还没化。”</p>':'')
+}
+function dayMap(rect,label,s){
+ if(s.f===0){
+  for(const x of [-4.85,4.85]){
+   rect(x,14,6,2.4,'#a03a32');label(x,14,x<0?'冷饮':'鲜果','#fff',1.5)
+  }
+ }
+ $('legend').textContent='▲ 你的位置　　↑ 北　　营业中'
+ $('tasks').innerHTML='<small>SUMMER 1999　/　星期五</small><h3>欢迎光临梅雨百货</h3><p>一楼中庭有棒冰和当季鲜果。靠近柜台，按 E 听店员和客人聊天。</p><p>北厅客梯通往顶楼乐园。沿西侧扶梯也能步行上楼。</p>'+summerCard(s)
+}
+function marketTalk(id){
+ const c=chats[Number(id.slice(4))]
+ return {title:c.title,tag:'梅雨百货　/　柜台旁的声音',html:'<p>'+c.words.join('</p><p>')+'</p><p class="ink">'+c.last+'</p>'}
+}
+function talk(x,z,f,title,a,b,last){
+ const i=chats.length
+ chats.push({x,z,f,title,words:[a,b],last})
+ spot(x,f*level+1.36,z,'听听柜台边的对话 · '+title,'','talk'+i,2.85)
+}
+function streetVoices(){
+ const el=$('voices');el.hidden=true
+ if(!U.openDay.value||p.ramp!==-1||p.inside||touchMode&&t<noticeUntil)return
+ const dir=camera.getWorldDirection(V())
+ let best=5.4,near=null
+ for(const c of chats){
+  if(c.f!==p.f)continue
+  let dx=c.x-p.x,dz=c.z-p.z,d=hypot(dx,dz)
+  if(d<best&&(dx*dir.x+dz*dir.z)>d*.64&&!(abs(c.x)>15&&abs(p.x)<15)&&!(p.f===-1&&abs(p.x)<2.48)){
+   near=c;best=d
+  }
+ }
+ if(!near)return
+ const sec=(t+abs(near.z))%10
+ if(sec>8.3)return
+ el.hidden=false
+ const line=near.words[sec<4.15?0:1]
+ if(el.textContent!==line)el.textContent=line
+}
+
+
+// Lit shop windows sit in front of shutters. Four story stores remain fully walkable.
+const melon=0xd34c37,sea=0x268c82,vanilla=0xffe9b8
+function showcase(i){
+ return paint(1024,320,(g,w,h)=>{
+  const tint=['#83363e','#27665e','#354566','#84532d'][i]
+  const gradient=g.createLinearGradient(0,0,0,h)
+  gradient.addColorStop(0,tint);gradient.addColorStop(.9,'#ffe7aa')
+  g.fillStyle=gradient;g.fillRect(0,0,w,h)
+  const colors=['#b74632','#fdd167','#b4d1bc','#e97b62','#546d86','#fcf4e5']
+  for(let k=0;k<5;k++){
+   const x=k*205
+   if((k+i)%3===0){
+    g.fillStyle='#f7e8be';g.fillRect(x+24,39,158,202)
+    g.fillStyle=tint;g.beginPath();g.arc(x+103,113,56,0,tau);g.fill()
+    g.fillStyle='#fff0c6';g.font='bold 42px SimSun';g.textAlign='center'
+    g.fillText(['夏日','店庆','新款','七折'][i],x+103,128)
+    g.fillStyle=tint;g.font='bold 19px Georgia';g.fillText('SUMMER  1999',x+103,209)
+   }else{
+    for(let j=0;j<3;j++){
+     const y=105+78*j
+     g.fillStyle='#532a23';g.fillRect(x+7,y,189,9)
+     for(let n=0;n<6;n++){
+      let X=x+14+30*n,b=R(24,59)
+      g.fillStyle=pick(colors);g.fillRect(X,y-b,24,b)
+      g.fillStyle='#fff0b5';g.fillRect(X+3,y-b+9,18,6)
+      g.fillStyle='#683122';g.fillRect(X+6,y-b+11,12,2)
+     }
+    }
+   }
+   g.fillStyle='#463533';g.fillRect(x,0,7,h)
+   g.fillStyle='#ffedbb';g.fillRect(x+1,0,2,h)
+   g.fillStyle='rgba(255,255,230,.14)'
+   g.beginPath();g.moveTo(x+132,0);g.lineTo(x+188,0);g.lineTo(x+37,320);g.lineTo(x+6,320);g.fill()
+   const light=g.createRadialGradient(x+99,18,4,x+99,18,115)
+   light.addColorStop(0,'#fffeddde');light.addColorStop(1,'#fffdd200')
+   g.fillStyle=light;g.fillRect(x+7,0,198,140)
+  }
+  g.fillStyle=tint;g.fillRect(0,274,w,46)
+  g.fillStyle='#ffdda4';g.fillRect(0,279,w,3)
+ })
+}
+function kiosk(x,z,fruit){
+ const tint=fruit?sea:melon,dark=fruit?0x175552:0x92312c
+ counter(x,0,z,2.63,.84)
+ box(x,.51,z+.427,2.57,.81,.048,tint)
+ for(const side of [-1,1]){
+  for(const v of [-1,1])rod([x+side*1.22,.97,z+v*.38],[x+side*1.22,2.68,z+v*.38],.039,dark)
+  rod([x+side*1.19,.26,z-.13],[x+side*1.19,.26,z+.12],.254,dark)
+  rod([x+side*1.19,.26,z-.14],[x+side*1.19,.26,z+.14],.15,vanilla)
+ }
+ for(let n=-6;n<=6;n++){
+  const X=x+.224*n,c=n%2?vanilla:tint
+  box(X,2.67,z-.13,.225,.068,1.86,c,4,false,[.178,0,0])
+  box(X,2.426,z+.78,.225,.18,.055,c)
+  ball(X,2.343,z+.78,.112,.094,.028,c,4,null,low)
+ }
+ const label=fruit?sign('小 满 鲜 果','#1b675c','#fff1bd','蜜 桃    •    西 瓜    •    甜 橙'):sign('光 明 冷 饮','#a62d28','#fff1bd','赤 豆 棒 冰    •    冰 镇 汽 水')
+ board(x,.56,z+.459,2.19,.53,label,0,17)
+ board(x,2.912,z+.48,2.13,.54,label,0,17)
+ box(x,2.912,z+.438,2.19,.59,.063,dark)
+ board(x,2.912,z+.398,2.13,.54,label,PI,17)
+ for(let k of [-1,1]){
+  let X=x+k*.753
+  box(X,1.075,z,.723,.108,.59,fruit?0xcb9459:0xa4d2ca)
+  for(let n=0;n<12;n++){
+   let u=X+(n%4-1.5)*.154,v=z+(floor(n/4)-1)*.164
+   if(fruit)ball(u,1.19+.046*(n%3),v,.083,.092,.082,[0xfb9b2a,0x8aaf3e,0xee6345][k+1-(n%4===1?k:0)],4,null,low)
+   else{
+    let c=[0xe8b965,0xdd5036,0x399889][k+1]
+    rod([u,1.14,v],[u,1.339,v],.049,c,4);rod([u,1.33,v],[u,1.397,v],.026,c,8)
+    rod([u,1.205,v],[u,1.27,v],.05,vanilla,4)
+   }
+  }
+ }
+}
+function buildMarket(){
+ const start=scene.children.length,base=colliders.length
+ const panes=Array.from({length:4},(_,i)=>showcase(i))
+ // Restore the light boxes, glazing and suspended ceilings in the original building.
+ for(let f=0;f<4;f++){
+  let y=f*level
+  for(let j of [-1,1]){
+   for(let i=0;i<4;i++){
+    let z=-13+i*10
+    if(i===2&&(storeAt(j,f)||f===1&&j===1))continue
+    if((i+f+j)%3!==0||i===1&&storeAt(j,f)||!f&&j===1&&!i){
+     board(j*14.68,y+1.441,z,9.52,2.88,panes[(f+i+j+1)%4],-j*PI/2,17)
+     if(i===1&&storeAt(j,f))board(j*14.76,y+3.39,z,4.16,.91,shopSign(f+2),-j*PI/2,17)
+    }
+   }
+   for(let i=-4;i<=4;i++)box(j*12.7,y+3.735,i*4,1.76,.04,.161,0xfff5d8,5)
+   for(let x of [-20,-10,0,10,20]){
+    if(!f&&(j===1||abs(x)<20))continue
+    let portal=j<0&&f===3&&(x===0||x===10),dx=portal?(x===0?-1.09:1.09):0
+    board(x+dx,y+1.42,j*22.856,portal?6.93:8.97,2.84,panes[(x/10+f+2)%4],j>0?PI:0,17)
+   }
+  }
+ }
+ for(let w of wings){
+  box(19.43*w.j,w.f*level+3.81,2,8.49,.066,19.66,0xf6e8cf)
+  for(let z of [-4,0,5,9])box(w.j*19,w.f*level+3.54,z,.59,.045,1.07,0xffebbc,5)
+ }
+ board(23.65,level+1.86,2,3.52,.84,sign('夏 日 汤 屋','#98342a','#fff4d9','儿 童 半 价'),-PI/2,17)
+ box(19.46,3.6,-13,8.56,.051,9.88,0xf0e2c8)
+ box(0,3.42,26,47,.062,9.48,0xf0e2c8)
+ for(let j of [-1,1])for(let i=0;i<5;i++){
+  if(j===1&&i%2===0||j===-1&&i===2)continue
+  board(j*2.487,B+1.16,16-5*i,4.43,2.28,panes[i%4],-j*PI/2,17)
+ }
+ box(0,B+3.193,6.4,5.23,.033,29.96,0xfff0c9)
+ for(let z=-6;z<20;z+=2.5)box(0,B+2.98,z,.57,.05,1.16,0xfff9d7,5)
+ kiosk(-4.85,13.83,false);kiosk(4.85,13.83,true)
+ // The upstairs studio has just printed the swimmers' negatives.
+ const y=3*level
+ board(-23.68,y+2.02,-3,3.4,1.33,sign('上海照相馆','#34625e','#ffe5b1','彩 扩    •    立 等 可 取'),PI/2,17)
+ for(let i=0;i<4;i++){
+  box(-19.85+i*.038,y+1.042+i*.023,-5.46,.41,.022,.31,i%2?0xffe6b1:0xfff4e1)
+ }
+ box(-18.48,y+1.24,-5.57,.64,.43,.26,0x332c2d)
+ box(-18.48,y+1.45,-5.57,.644,.077,.28,0xbac0bb,3)
+ box(-18.52,y+1.55,-5.57,.24,.14,.26,0x332c2d)
+ for(const [r,z,c] of [[.185,-5.41,0x161417],[.151,-5.345,0xc2ab81],[.116,-5.294,0x1f2c37]])
+  rod([-18.48,y+1.222,z-.063],[-18.48,y+1.222,z+.055],r,c,3)
+ for(let i=0;i<5;i++){
+  const x=-17.94-.8*i
+  board(x,y+2.19,-7.84,.69,.86,i%2?emblem:sign('彩 扩','#9f3632','#ffeeb4'),0,17)
+ }
+ // Pennants on catenaries run from one balcony to the other.
+ for(const [z,h] of [[10.5,7.6],[-5,12.35],[4,16.7]]){
+  const cord=x=>h+1.15*x*x/100
+  for(let n=0;n<32;n++){
+   const x=-10+n*.625
+   rod([x,cord(x),z],[x+.625,cord(x+.625),z],.013,0xd7b26e)
+   put(new T.CylinderGeometry(.224,.006,.585,3),x+.322,cord(x+.32)-.285,z,1,1,.118,[melon,0xffb934,sea,0xee7863,vanilla][n%5],4)
+  }
+ }
+ for(let j of [-1,1]){
+  for(let f=1;f<4;f++)for(let z of [-2,10]){
+   board(9.694*j,level*f-.52,z,5.36,.88,sign(f===1?'夏日游园会':f===2?'全 场 七 折':'梅 雨 百 货',f%2?'#ac3731':'#0a726d','#fff2cb','盛 大 开 业    •    一 九 九 九'),-j*PI/2,17)
+  }
+ }
+ // An open till on the upper sales floor.
+ counter(3.4,level*2,21.52,3.21,.85)
+ board(3.4,level*2+.61,21.082,2.49,.57,sign('银星售票处','#8c3138'),PI,17)
+ for(let j of [-1,1]){
+  for(let i=0;i<10;i++)box(j*18.16,1.069+.014*i,5.32,.33,.023,.36,i%2?0xfbb750:0xe14d3c)
+ }
+ flush()
+ summerMeshes.push(...scene.children.slice(start))
+ marketBlocks.push(...colliders.slice(base))
+ for(let b of marketBlocks)b.market=true
+ talk(-4.85,14.26,0,'光明冷饮','“师傅，两根赤豆的。挑两根一样大的。”','“一根给小满，一根给你。都包上，别化了。”','陈师傅把两根棒冰并在一起比了又比，把长一点的递给了女儿。')
+ talk(4.85,14.26,0,'小满鲜果','“桃子甜不甜？我女儿今天考完试。”','“拿这只。朝太阳那面，红得透亮。”','摊主把桃子包好，悄悄又放进去一只。')
+ talk(5.79,23.57,0,'顾客服务中心','“广播能不能帮我喊一下妈妈？”','“能呀。来，小姑娘，话筒给你。”','喇叭里响起阿禾的声音。她一抬头，妈妈就站在红气球底下。')
+ talk(17.98,5.55,0,'惠民超市','“顾师傅，鸡蛋算一斤。”','“提稳了。今朝早点收工，去看电影啊！”','沈秀芳接过网兜，抬手看了看表。离开场还有半个钟头。')
+ talk(-17.96,5.54,0,'海燕音像','“能把我们五个人的声音录进去吗？”','“行。我数到十，你们一起喊。”','小梁按下了红色的键。有人忍不住，才数到九就笑出了声。')
+ talk(3.41,21.04,2,'银星售票处','“六排八座，还有旁边那个。”','“两张连座。开场还有五分钟，慢慢走。”','阿禾的手指勾着妈妈的手指。电影还没开始，两个钟头已经是她的了。')
+ talk(19.22,4.85,1,'风铃汤屋','“玻璃风铃，能给我包一只吗？”','“要这只蓝的？听听，像不像海？”','凉风吹进门帘。好多只小铃铛一齐响了。')
+ talk(-9,19.85,4,'乐园售票处','“五张票，能排在一轮吗？”','“刚好一圈。坐稳了再松手啊。”','小黄帽子踮起脚尖，把四张票郑重地分了出去。')
+ for(const [j,z,n,a,b] of [[1,6,'南方文具','“买三本方格簿。铅笔有黄色的吗？”','“最后两支。都给你削好，开学就能写。”'],[1,16,'海鸥照相馆','“能给我加洗一张吗？”','“能。明天下午来取吧。”'],[-1,6,'兰心裁缝铺','“袖子放长两寸吧。”','“好嘞，明年还能穿。”'],[1,-4,'小波音像','“今天播放的是哪盘？”','“开业庆典，刚录的。”']])talk(j*6.38,z,-1,n,a,b,'柜台上方的电扇还在吱呀吱呀地转。')
+ talk(-19.72,-5.04,3,'上海照相馆','“这卷胶片泡过水，还洗得出来吗？”','“这张行。小姑娘在游泳，爸爸就在两米外。”','照片的白边上，父亲用圆珠笔写着「第一次，五十米」。')
+}
+
+
+// All animated parts share a handful of instanced draws, including in the pool reflection.
+const crowdRoot=new T.Group(),citizens=[],rigs=[]
+const outfits=[0xf6de9b,0xe36650,0x2e9293,0xb5cfd4,0xf3ecdb,0x385583,0xeeb045,0x449880,0xd85a74,0x9886ac,0x8cbbdb]
+function buildCrowd(){
+ scene.add(crowdRoot)
+ const mat=new T.ShaderMaterial({
+  uniforms:U,vertexShader:`
+  varying vec3 site,N,dye;
+  void main(){
+   site=(instanceMatrix*vec4(position,1.)).xyz;
+   mat3 m=mat3(instanceMatrix);
+   N=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
+   dye=instanceColor;
+   gl_Position=projectionMatrix*viewMatrix*vec4(site,1.);
+  }`,
+  fragmentShader:`
+  varying vec3 site,N,dye;
+  uniform vec3 eye,sun;
+  uniform mat4 sunM;
+  uniform sampler2D sunMap;
+  uniform float reflected,mirrorY;
+  void main(){
+   if(reflected>.5&&site.y<mirrorY)discard;
+   vec3 n=normalize(N);
+   vec3 q=(sunM*vec4(site,1.)).xyz*.5+.5;
+   float day=step(q.z-.001,texture2D(sunMap,q.xy).r)*step(.01,site.y)*step(site.y,18.);
+   vec3 e=normalize(eye-site);
+   float rim=1.-max(0.,dot(e,n));
+   vec3 shade=vec3(.55,.55,.54)*(.94+.31*n.y+.18*dot(e,n));
+   shade+=vec3(.84,.605,.33)*day*max(0.,dot(sun,n));
+   shade+=vec3(.14,.13,.11)*max(0.,dot(n,normalize(vec3(-.7,.6,.35))));
+   vec3 color=dye*dye*shade+vec3(.12,.1,.068)*rim*rim*rim;
+   float d=length(site-eye);
+   gl_FragColor=vec4(mix(color,vec3(.85,.8,.68),.32*(1.-exp(-.00016*d*d))),1.);
+  }`
+ })
+ const shade=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,
+  vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;void main(){float r=length(v-.5);gl_FragColor=vec4(.045,.022,.028,.55*pow(max(0.,1.-2.*r),1.55));}`
+ })
+ function batch(g,n,m=mat){
+  const obj=new T.InstancedMesh(g,m,n)
+  obj.frustumCulled=false;obj.instanceMatrix.setUsage(T.DynamicDrawUsage)
+  obj.layers.enable(1);obj.count=0;obj.setColorAt(0,new T.Color());obj.instanceColor.setUsage(T.DynamicDrawUsage)
+  crowdRoot.add(obj);rigs.push(obj)
+ }
+ batch(new T.SphereGeometry(1,10,7),2100)
+ batch(cube,1300)
+ batch(new T.CylinderGeometry(1,1,1,9),1750)
+ batch(new T.CylinderGeometry(.73,1,1,12),220)
+ batch(plane,220,shade)
+ function add(f,x,z,a,role='',shirt,extras={}){
+  let i=citizens.length,kid=role==='kid',clerk=role==='clerk'
+  const v={x,z,f,a,role,kid,clerk,phase:rand()*tau,height:kid?R(.66,.78):R(.93,1.055),
+   face:pick([0xf9bf92,0xe7a67a,0xffc899,0xf2af7d]),hair:pick([0x302731,0x482d27,0x281e22,0x3e2a25]),
+   cut:i%5,shirt:shirt??pick(outfits),bottom:pick([0x3c5365,0x484258,0x956742,0x415771,0x605653]),
+   bag:pick([0xcb5545,0xf0c47b,0x279786,0xe59058]),...extras}
+  citizens.push(v);return v
+ }
+ // A customer pauses to try the goods. The vendor answers and hands over a parcel.
+ function counterPair(f,x,z,a,col,opts={}){
+  const dx=sin(a),dz=cos(a),span=opts.span||.91
+  const c=chats.find(c=>c.f===f&&hypot(c.x-x,c.z-z)<1.55)
+  let offset=abs(c?c.z:z)*.5,far=opts.far||span
+  add(f,x-dx*span,z-dz*span,a,'clerk',col,{offset,height:1.06,span})
+  add(f,x+dx*far+.31*dz,z+dz*far-.31*dx,a+PI+.24,'customer',opts.shirt,{offset,span,...opts})
+ }
+ counterPair(0,-4.85,13.83,0,melon,{span:.698,shirt:0xfff6e5,cut:0})
+ add(0,-3.82,14.95,-2.53,'kid',0xf2b53f,{balloon:true})
+ counterPair(0,4.85,13.83,0,sea,{span:.698,shirt:0x8abac9,cut:3})
+ add(0,5.96,15.36,-2.87,'wait',0xdb764d)
+ counterPair(0,5.89,24.32,PI,melon,{span:1.14})
+ counterPair(0,17.99,5.21,0,melon,{shirt:0x338283,cut:3})
+ counterPair(0,-17.95,5.21,0,sea)
+ for(let j of [-1,1]){
+  add(0,j*19.88,8.35,0,'browse')
+  add(0,j*22.28,6.88,-j*PI/2,'wait')
+  add(0,j*14.06,15.11,j*PI/2,'browse')
+  add(0,j*10.74,19.36,-j*PI/2,'wait')
+  add(0,j*4.19,-26.8,PI,'kid')
+  add(0,j*8.26,-26.8,PI,'browse')
+ }
+ add(0,-.79,-27.42,0,'clerk',0x266390)
+ add(0,-.44,-25.24,PI,'kid')
+ add(0,2.73,10.86,-2.72,'kid',0xf06042,{balloon:true})
+ add(0,3.28,11.4,-2.45,'wait',0x3e8984)
+ add(0,-2.88,11.06,2.59,'kid',0xfdb732)
+ add(0,-3.42,11.1,2.44,'wait',0x7397b2)
+ add(0,-5.91,4.17,1.64,'wait');add(0,5.46,-.56,-1.06,'wait')
+ counterPair(1,19.22,5.49,PI,0x335576,{span:1.06})
+ add(1,-17.65,5.99,PI,'kid')
+ add(1,-18.69,6.49,PI,'wait')
+ counterPair(2,3.41,21.52,PI,0x783958,{shirt:0x28817f,cut:3})
+ add(2,2.48,20.53,.36,'kid',0xe65436,{balloon:true})
+ add(2,21.4,6.6,PI,'wait')
+ add(2,4.62,-8.11,0,'kid');add(2,5.51,-8.15,.2,'wait')
+ for(const [j,z] of [[1,16],[-1,6],[1,6],[1,-4]])counterPair(-1,j*6.97,z,-j*PI/2,j>0?melon:sea)
+ add(-2,5.04,-2.19,PI,'wait')
+ counterPair(4,-9,18.85,0,melon,{span:1.17,far:1.32})
+ for(const [i,c] of [0xffad27,0xf45368,0x399fb4,0x9177b4,0x6cb768].entries()){
+  const a=-1.35+i*.6
+  add(4,4.61*sin(a),12+4.61*cos(a),a+PI,'kid',c,{seat:i})
+ }
+ add(4,-7.87,9.14,-1.87,'wait')
+ add(4,15,10.13,PI,'kid')
+ add(4,14.29,10.61,PI,'wait')
+ function walk(f,x,z,u,v,phase=rand(),shop=false){
+  return add(f,x,z,0,'walk',undefined,{u,v,phase:phase*tau,route:phase,speed:R(.82,1.26),shop})
+ }
+ // Two pairs of intersecting routes share a 32 s cycle, crossing at different times.
+ function cross(x,z,u,v,phase){
+  walk(0,x,z,u,v,phase).speed=hypot(u-x,v-z)/14.74
+ }
+ cross(-8.26,16.94,8.37,16.94,.052)
+ cross(8.69,16,-8.39,16,.149)
+ walk(0,-8.32,14.67,-5.44,15.08,.58,true)
+ walk(0,8.61,14.83,6.47,14.48,.19,true)
+ cross(1.7,26,1.7,12.5,.855)
+ cross(-1.65,12.73,-1.65,25.74,.85)
+ walk(0,-9.3,10.68,-9.3,18.76)
+ walk(0,8.86,12.69,8.86,7.54)
+ walk(0,-6.57,5.73,-6.57,-4.44)
+ walk(0,-.49,-6.62,-.49,-21.37)
+ walk(0,.83,-21.44,.83,-6.62)
+ for(let f=0;f<4;f++){
+  for(let j of [-1,1]){
+   const tapeDeck=f===3&&j===-1
+   walk(f,j*11.97,tapeDeck?-10.55:-16.3,j*11.97,16.8)
+   walk(f,j*12.81,16.97,j*12.81,tapeDeck?-10.44:-17.37)
+   if(!f||j>0)walk(f,j*13.76,17,j*13.76,8.25,rand(),true)
+   if(f!==3||j>0)add(f,j*14.06,-13.5,j*PI/2,'browse')
+   if(f)add(f,j*11.44,8.75,-j*PI/2,'wait')
+  }
+  walk(f,-8.3,-19.51,8.5,-19.51)
+  if(f)walk(f,-8.54,19.16,8.61,19.16)
+ }
+ walk(2,-8.52,-9.48,8.72,-9.48)
+ walk(-1,.59,-7,.59,18.99);walk(-1,-.51,19,-.51,-7)
+ walk(-2,6.57,16,6.57,-21)
+ walk(4,-4.95,-21,-4.95,21);walk(4,4.95,22,4.95,-19)
+ walk(4,-13.94,22.74,-8.46,20.8,.21,true)
+ counterPair(3,-19.72,-5.6,0,0x266390)
+ add(3,-18.25,-4.38,-2.97,'kid',0xf5b338)
+ add(3,-20.84,-1.48,.36,'browse')
+}
+function customerPose(v,clock){
+ if(v.seat!==undefined){
+  const a=spinners[0].rotation.y+v.seat*tau/5
+  return {a,x:2.46*sin(a),z:12+2.46*cos(a),pace:0,weight:0,bought:false}
+ }
+ if(v.role!=='walk')return {x:v.x,z:v.z,a:v.a,pace:0,weight:0,bought:!v.kid&&!v.clerk}
+ const dx=v.u-v.x,dz=v.v-v.z,L=hypot(dx,dz),A=Math.atan2(dx,dz),travel=L/v.speed
+ const rest=v.shop?5:1.27,cycle=2*travel+rest+1.25,m=(clock+v.route*cycle)%cycle
+ const turn=x=>PI*(.5-.5*cos(PI*clamp(x)))
+ const back=m-travel-rest
+ const along=back>0?max(0,travel-back):min(travel,m),weight=clamp(min(along,travel-along)*4)
+ let a=A+turn((back+.87)/.87)+turn((back-travel)/1.12)
+ if(v.shop&&abs(v.u)>13){
+  // Turn towards the display during the browsing pause.
+  const facing=-Math.sign(v.u)*PI/2
+  const blend=clamp((m-travel+.25)/.94)*clamp((-back-.75)/.7)
+  a+=facing*blend
+ }
+ return {x:v.x+dx*along/travel,z:v.z+dz*along/travel,a,pace:along*v.speed*5.42*(back>0?-1:1),weight,bought:!v.shop||back> -1.45}
+}
+
+
+// Assemble in a local frame. Feet move in opposition and the hand follows the arm.
+const rigWorld=new T.Matrix4(),rigPose=new T.Matrix4(),rigPart=new T.Matrix4(),rigColor=new T.Color()
+const rv=V(),rs=V(),rq=new T.Quaternion(),re=new T.Euler()
+function part(i,x,y,z,w,h,d,c,rx=0,ry=0,rz=0){
+ const obj=rigs[i],k=obj.count++
+ rigPart.compose(rv.set(x,y,z),rq.setFromEuler(re.set(rx,ry,rz,'YXZ')),rs.set(w,h,d)).premultiply(rigPose)
+ obj.setMatrixAt(k,rigPart)
+ rigColor.setRGB((c>>16)/255,((c>>8)&255)/255,(c&255)/255)
+ obj.setColorAt(k,rigColor)
+}
+function dress(v,q,dist){
+ let {x,z,a,pace,weight,bought}=q
+ const {height,shirt,hair,face,bottom,kid,clerk,cut,role,phase}=v
+ const seated=v.seat!==undefined,near=dist<(compact?9:14),detail=dist<7.5
+ const sway=sin(phase+t*1.56),step=sin(pace)*weight,cycle=(t+abs(v.offset||0)*2)%10
+ const speech=clerk?cycle>4.15&&cycle<8.3:role==='customer'&&cycle<4.15
+ const trade=v.span&&v.span<=.7
+ const reach=trade?clamp((cycle-(clerk?5.3:6.45))*2.45)*clamp(((clerk?7.48:8.62)-cycle)*2.45):0
+ const gesture=seated?.76+.19*sway:max(reach,speech?.67+.29*sin(t*5.54):role==='browse'?.68+.29*sway:role==='walk'&&v.shop&&!weight&&!bought?.73+.17*sway:0)
+ const nod=speech?sin(9*t)*.053:.02*sway
+ const bounce=.037*weight*abs(cos(pace))-.01*weight+.005*sway
+ rigWorld.makeRotationY(a+.037*sway).scale(rs.setScalar(height)).setPosition(x,v.f*level+(seated?1.007-.752*height:0),z)
+ rigPose.copy(rigWorld)
+ if(!seated)part(4,0,.016,0,1.03,1.01,1,0,-PI/2)
+ if(near&&!seated)part(4,-.17,.018,.1,1.01,1.34,1,0,-PI/2)
+ const cream=0xfff4dc,shoe=0x432d30
+ for(let j of [-1,1]){
+  if(seated){
+   const k=.117*j,kick=.12*sin(t*2.3+phase+j*1.57)
+   part(2,k,.839,.208,.092,.446,.104,bottom,PI/2)
+   part(0,k,.839,.422,.091,.096,.099,bottom)
+   part(2,k,.657,.422+.18*kick,.082,.38,.083,bottom,-kick)
+   part(0,k,.453,.477+.37*kick,.095,.081,.17,shirt)
+   continue
+  }
+  const lift=max(0,j*cos(pace))*weight
+  const r=-j*step*.542+.07,ankle=.117+.112*lift+.052*step*step
+  const kx=.11*j,kz=-.023-.211*sin(r)+.086*lift,foot=-.527*sin(r)
+  if(near){
+   part(2,kx,.648+bounce,kz*.49,.091,.431,.103,bottom,r-.41*lift)
+   part(0,kx,.46,kz,.089,.089,.096,bottom)
+   part(2,kx,(ankle+.47)*.5,(kz+foot)*.5,.076,hypot(.46-ankle,kz-foot)+.04,.083,bottom,Math.atan2(kz-foot,.46-ankle))
+  }else part(2,kx,.465,foot*.5,.091,.74,.09,bottom,r*.7)
+  part(0,kx,ankle-.025,foot+.059,.091,.077,.165,kid?shirt:shoe)
+  if(near)part(1,kx,ankle-.087,foot+.064,.167,.038,.275,cream)
+ }
+ rigPose.copy(rigWorld);rigPart.makeTranslation(.021*step,bounce,0);rigPose.multiply(rigPart)
+ part(3,0,.884,0,.222,.243,.152,bottom)
+ part(3,0,1.119,0,.239,.527,.167,shirt)
+ part(0,0,1.312,0,.249,.103,.148,shirt)
+ if(near){
+  part(2,0,1.413,0,.086,.183,.087,face)
+  part(0,0,1.4,0,.129,.026,.117,cream)
+  if(clerk){
+   part(1,0,1.139,.143,.31,.465,.039,cream)
+   part(1,0,1.252,.17,.095,.057,.012,shirt)
+   for(const j of [-1,1])part(1,j*.102,1.313,.115,.045,.176,.036,cream,.27)
+  }else if(cut%2){
+   for(const h of [1.03,1.123,1.216]){
+    const w=.25-.123*(h-.855)
+    part(2,0,h,0,w,.026,w*.71,cream)
+   }
+  }else for(const h of [1.03,1.123,1.216])part(0,0,h,.149,.014,.015,.012,cream)
+ }
+ for(let j of [-1,1]){
+  const show=(j===1&&gesture>0)||(v.balloon&&j===1),lift=show?(v.balloon?.68:gesture):0
+  let r=j*step*.49-.12-.84*lift,r2=r-.19-lift*.87
+  const X=j*.255,y=1.324,Y=y-.31*cos(r),Z=-.31*sin(r),handY=Y-.268*cos(r2),handZ=Z-.268*sin(r2)
+  part(0,.217*j,1.302,0,.09,.096,.111,shirt)
+  part(2,.235*j,(y+Y)/2,Z/2,.084,.338,.086,shirt,r,0,j*.127)
+  part(2,X,(Y+handY)/2,(Z+handZ)/2,.052,.291,.056,face,r2)
+  part(0,X,handY,handZ,.062,.086,.066,face,r2)
+  if(j===-1&&bought&&role!=='browse'){
+   const u=-.296
+   for(const side of [-1,1])part(2,u,handY-.089,handZ+side*.066,.012,.206,.012,shoe,-side*.57)
+   part(1,u,handY-.319,handZ,.172,.309,.337,v.bag)
+   if(near){
+    part(1,u,handY-.207,handZ,.178,.043,.34,cream)
+    part(0,u-.086,handY-.343,handZ,.007,.055,.054,cream)
+   }
+  }
+  if(j===1&&v.balloon){
+   part(2,X,handY+.67,handZ,.009,1.34,.009,cream)
+   part(0,X,handY+1.58,handZ,.264,.31,.26,0xeb3b35)
+   part(0,X+.139,handY+1.71,handZ+.18,.047,.058,.039,0xffb69a)
+  }else if(show&&!trade&&clerk)part(1,X,handY+.09,handZ,.159,.135,.147,0xffc064)
+ }
+ // The parcel crosses the clear space between the trays as both hands reach out.
+ if(clerk&&trade&&cycle>4.92&&cycle<9.1){
+  const pass=clamp((cycle-6.22)*.72),s=clamp(min(cycle-4.92,9.1-cycle)*3.5)
+  const z=.385+.561*pass
+  part(1,.186,1.083+.069*sin(pass*PI),z,.174*s,.191*s,.144*s,0xffcf79)
+  part(1,.186,1.084+.069*sin(pass*PI),z,.045*s,.2*s,.156*s,melon)
+ }
+ rigPart.makeRotationY(.16*sway);rigPart.setPosition(0,1.587,0);rigPose.multiply(rigPart).multiply(rigPart.makeRotationX(nod))
+ part(0,0,0,.014,.171,.207,.167,face)
+ part(0,0,.062,-.038,.185,.197,.179,hair)
+ if(cut===3||cut===1)part(0,0,-.04,-.097,.194,.189,.132,hair)
+ if(cut===3&&!kid&&!clerk)part(0,0,.173,-.137,.096,.105,.093,hair)
+ if(kid||clerk){
+  part(0,0,.161,0,.201,.123,.195,shirt)
+  part(0,0,.132,.083,.211,.027,.2,shirt)
+ }else part(0,-.052,.137,.084,.131,.066,.072,hair,0,0,.32)
+ if(!near)return
+ for(let j of [-1,1]){
+  part(0,j*.167,-.018,0,.034,.051,.033,face)
+  part(0,j*.067,.005,.167,.016,.022,.014,0x291f27)
+  if(detail){
+   part(0,j*.068,.049,.16,.032,.007,.01,hair,0,0,-j*.088)
+   if(cut!==4)part(0,j*.067+.004,.012,.179,.005,.005,.004,cream)
+   part(0,j*.022,-.081,.166,.015,.005,.007,0x863a36,0,0,j*.48)
+   part(0,j*.086,-.043,.153,.029,.012,.007,0xe2816a)
+   if(cut===4){
+    part(1,j*.065,.006,.186,.109,.058,.014,0x503735)
+    part(1,0,.012,.18,.044,.013,.012,hair)
+   }
+  }
+ }
+ part(0,0,-.086,.166,.031,speech?.009+.012*abs(sin(13*t)):.008,.009,0x863a36)
+ part(0,0,-.032,.18,.018,.022,.017,0xe49566)
+}
+function marketTick(dt,rideAngle=null){
+ if(p.f===4){
+  buildPark();scatter(p.x,p.z,dt)
+  U.encore.value=1
+  for(let i=0;i<spinners.length;i++)spinners[i].rotation.y=!i&&rideAngle!==null?rideAngle:t*(i===1?-.32:.43)
+ }
+ for(let m of rigs)m.count=0
+ for(let v of citizens){
+  if((v.f===4)!==(p.f===4)||v.f<0&&p.f!==v.f&&p.ramp===-1||p.f<0&&p.ramp===-1&&v.f!==p.f)continue
+  const q=customerPose(v,t),dist=hypot(q.x-p.x,q.z-p.z,p.y-v.f*level)
+  if(dist>.64&&dist<(compact?29:41))dress(v,q,dist)
+ }
+ for(let m of rigs){
+  m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true
+ }
+}
+
+
+const player={x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1,light:false,found:[],notes:[],fm:950,unlocked:false,broadcast:false,friday:0,returned:0,doors:0,seek:0,pals:0,inside:false,visit:false,tide:0,tiles:0},keys={},saveId='meiyu-walk-v3'
 let mode='menu',played=false,drag=false,locked=false,wasPlaying=false,hud=true,t=0,last=0,stepDist=0,stride=0,vx=0,vz=0,impact=0,zone='',noticeUntil=0,zoneUntil=0,active=null,lastBump=-1,restored=null
 const p=player, IDs=['frog','game','bell'], complete=()=>IDs.every(a=>p.found.includes(a))
 // The existing save key remains valid for 1.0 and 1.1.
@@ -3929,6 +4687,8 @@ function decodeSave(raw){
   s.seek<2&&s.pals||s.seek===3&&s.pals!==15||s.f===4&&s.ramp!==-1)throw Error()
  if(typeof s.inside!=='boolean'||!Number.isInteger(s.tide)||s.tide<0||s.tide>5||
  !Number.isInteger(s.tiles)||s.tiles<0||s.tiles>7||s.tide<3&&s.tiles)throw Error()
+ if(typeof s.visit!=='boolean'||s.visit&&(s.inside||s.tide!==5))throw Error()
+ if(finished(s))s.visit=false
  if(s.inside){
   if(s.f!==3||s.ramp!==-1||abs(s.x)>41.69||abs(s.z)>55.67||abs(basinHeight(s.x,s.z)-s.y)>.01||
    s.tide<3&&s.z< -19.37||s.tide<4&&abs(s.x)<3&&s.z< -43.6)throw Error()
@@ -3961,17 +4721,21 @@ const currentSave=()=>played?p:restored
 function progress(s){
  if(s.inside)return '4F　·　后世水池　/　'+(s.tide<3?'水阀 '+s.tide+'/3':s.tide===3?'回声池':'归途')
  const floorName=s.ramp===-3?'车库楼梯':s.f===-2?'B2 停车库':s.ramp===-2?'南口楼梯':s.ramp>=0?'西侧扶梯':s.f===-1?'B1 地下商街':(s.f+1)+'F'
+ if(sunny(s))return floorName+'　·　'+(finished(s)?'晴日百货　✓ 5/5':'重游昔日　·　'+chapters(s).filter(v=>v[1]).length+'/5')
  return floorName+'　·　试音 '+s.found.length+'/3　·　手记 '+s.notes.length+'/'+Object.keys(pages).length+(s.friday?'　·　'+(s.friday===3?'气球 ✓':'归还 '+wings.filter(w=>s.returned&1<<w.i).length+'/4'):'')+(s.seek?'　·　'+(s.seek===3?'捉迷藏 ✓':'伙伴 '+palCount(s)+'/4'):'')
 }
 function showMenu(){
  const s=currentSave()
+ $('dayTrip').hidden=!s||s.inside||s.tide!==5||finished(s)
+ $('dayTrip').innerHTML=s&&sunny(s)?'回到雨季<span>2001 ↩</span>':'重游昔日百货<span>1999 ↗</span>'
+ document.querySelector('#menu .date').textContent=s&&sunny(s)?'1999.07.16　 FRI　 16:41':'2001.07.16　 MON　 16:40'
  $('start').disabled=false
  $('start').innerHTML=(s?'继续游戏':'开始新游戏')+' <span>→</span>'
  $('newGame').hidden=!s
  $('restart').hidden=!s||!!s.inside
  for(let id of ['south','garage','park'])$(id).hidden=!!s?.inside
  $('portalTrip').innerHTML=s?.inside?'暂离水池<span>4F ↩</span>':'前往后世水池入口<span>4F ↗</span>'
- $('story').innerHTML=s?'<small>'+(played?'已暂停':'上次探索')+'　 /　'+progress(s)+'</small><br>'+(s.inside?tideHint(s):s.seek?seekHint(s):s.friday?errands(s):s.notes.includes('summer')?'雨季来信已读。商场仍可自由探索。':s.broadcast?'地下广播已恢复。回到中庭听听吧。':'楼下的广播，还在找一个叫小满的孩子。'):'百货大楼歇业后的第十六天。<br>四楼多了一扇门。门后，水声一直没停。'
+ $('story').innerHTML=s?'<small>'+(played?'已暂停':'上次探索')+'　 /　'+progress(s)+'</small><br>'+(s.inside?tideHint(s):sunny(s)?(finished(s)?'太阳照在许愿池上。欢迎回来。':'在这里逛一逛，或回到雨季继续任务。'):s.tide===5?'重游昔日百货，或按 J 查看未完的故事。':s.seek?seekHint(s):s.friday?errands(s):s.notes.includes('summer')?'雨季来信已读。商场仍可自由探索。':s.broadcast?'地下广播已恢复。回到中庭听听吧。':'楼下的广播，还在找一个叫小满的孩子。'):'百货大楼歇业后的第十六天。<br>四楼多了一扇门。门后，水声一直没停。'
  if(touchMode)$('story').innerHTML=touchText($('story').innerHTML)
  if(storageWarning)$('story').textContent=storageWarning
 }
@@ -4025,8 +4789,8 @@ $('commitSave').onclick=()=>{
  // Suppress periodic and unload saves until the next play session.
  played=false;restored=next;wasPlaying=false;pending='';incoming=null;storageWarning=''
  saveBox.close()
- stopMove();Object.assign(p,JSON.parse(fresh));hud=true
- stopTideMusic();ac?.close();ac=null;master=null;nextBell=nextDrip=nextMusic=0
+ stopMove();Object.assign(p,JSON.parse(fresh));hud=true;season(false)
+ stopTideMusic();ac?.close();ac=null;master=null;crowdBed=null;nextBell=nextDrip=nextMusic=0
  t=stride=stepDist=noticeUntil=zoneUntil=impact=0;lastBump=-1;active=null
  lift=0;moveGate(0);clearVisitors();resetPark();raiseBarrier(0,true)
  for(let k of ['pool','memory','power','arcade','flash'])U[k].value=0
@@ -4111,8 +4875,9 @@ function pause(map=false){
  if(!map)showMenu()
 }
 function begin(reset=false){
- if(!played&&restored){Object.assign(p,restored);if(p.inside)initBasin();slideDoors(0,true);if(p.unlocked)moveGate(2);U.memory.value=+p.broadcast}
- if(reset)Object.assign(p,{x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1})
+ if(!played&&restored){Object.assign(p,restored);if(p.inside)initBasin();slideDoors(0,true);if(p.unlocked)moveGate(2);U.memory.value=+p.broadcast;season(sunny())}
+ if(reset&&sunny())Object.assign(p,opening)
+ else if(reset)Object.assign(p,{x:.16,z:14.18,y:0,yaw:.014,pitch:.186,f:0,ramp:-1})
  mode='run';wasPlaying=false;zone='';stopMove()
  $('menu').hidden=$('booklet').hidden=true;$('hud').hidden=!hud
  soundOn()
@@ -4171,6 +4936,8 @@ function photo(){
 }
 function place(){
  if(p.inside)return tidePlace()
+ if(U.openDay.value&&p.f===3&&p.x< -15&&p.z> -8&&p.z<2)return '4F　上海照相馆'
+ if(U.openDay.value&&p.ramp===-1&&p.f===0&&abs(p.x)<10&&p.z>6&&p.z<20.7)return '1F　晴日百货 · 夏日集市'
  if(p.f===4)return '5F　'+(p.x>8&&p.z<11?'星星淘气堡':p.x< -7&&p.z<11?'彩虹滑道 · 海洋球池':p.z>23?'乐园南门':'星星儿童乐园 · 飞椅')
  if(p.ramp===-3)return 'B2　停车库楼梯'
  if(p.f===-2)return 'B2　'+(hypot(p.x-6,p.z-1.5)<7?'A07 · 旧收费亭':'地下停车库')
@@ -4186,7 +4953,7 @@ function place(){
  if(!p.f&&p.z>22)return prefix+'南厅 · 顾客服务中心'
  if(p.f===1&&p.x>11&&abs(p.z-2)<5)return prefix+'风铃汤屋'
  if(p.f===2&&abs(p.x)<10&&abs(p.z+9)<1.61)return prefix+'观景天桥'
- if(abs(p.x)>14.8)return prefix+'闲置商铺'
+ if(abs(p.x)>14.8)return prefix+(U.openDay.value?'百货专柜':'闲置商铺')
  if(p.f===0&&abs(p.x)<10&&abs(p.z)<18)return prefix+(p.z<-8?'双塔广场':'中庭 · 许愿池')
  return prefix+(p.z>18?'南':p.z< -18?'北':p.x<0?'西':'东')+'回廊'
 }
@@ -4233,12 +5000,12 @@ function guide(){
  label(x,-3.48,w.room,'#703e2b',1.69)
  label(x,2,'↑','#984c21')
  label(x,z,w.name,'#80381f',1.72)
- label(x,9.4,given(w.i)?'✓':'E 开门','#80381f',1.51)
+ label(x,9.4,sunny(p)?'营业中':given(w.i)?'✓':'E 开门','#80381f',1.51)
  }
  $('tasks').insertAdjacentHTML('beforeend',p.friday>=1?missionCard():'<p>1F 东超市、西音像　/　2F 西乐园　/　3F 东影院</p><small>B2　从 B1 南口大厅东侧下楼</small>')
  }
  if(!p.inside&&p.f>=0&&p.ramp===-1){
-  if(p.seek===2){
+  if(!sunny(p)&&p.seek===2){
    for(let [i,v] of companions.entries())if(v.f===p.f&&!hasPal(i)){
     g.beginPath();g.arc(v.x,v.z,1.4,0,tau);g.fillStyle='#983f31';g.fill();label(v.x,v.z,'★','#fff',2.14)
    }
@@ -4246,6 +5013,7 @@ function guide(){
   }
   if(p.f!==4)$('tasks').insertAdjacentHTML('afterbegin',p.seek?seekCard():'<p class="ink">1F – 4F 北廊电梯可达顶楼儿童乐园。</p>')
  }
+ if(sunny(p))dayMap(rect,label,p)
  if(touchMode)$('tasks').innerHTML=touchText($('tasks').innerHTML)
  $('booklet').querySelector('article').scrollTop=0
  g.translate(p.x,p.z);if(p.inside)g.scale(1.72,1.72);g.rotate(-p.yaw);g.fillStyle='#163f40';g.beginPath();g.moveTo(0,-2.7);g.lineTo(1.16,.95);g.lineTo(0,.58);g.lineTo(-1.16,.95);g.closePath();g.lineWidth=.49;g.strokeStyle='white';g.stroke();g.fill();g.restore()
@@ -4254,6 +5022,7 @@ function interact(){
  if(!active){message('靠近物件，面向它再试试。',1.5);return}
  let {text,id}=active,was=complete()
  if(p.inside)return usePool(id)
+ if(id.startsWith('talk'))return panelOpen(id)
  if(id==='portal')return enterPool()
  if(id==='slide'){startRide('slide');return}
  if(id==='seek0'&&p.seek===3){startRide('encore');return}
@@ -4276,6 +5045,10 @@ function interact(){
  }else if(id==='book')hit(1522,.41,.12,'noise')
  else if(id==='radio')melody(.91)
  else if(id==='view'){glass(788);photo()}
+ if(U.openDay.value){
+  message(({game:'今天的最高分还是 DOU。',frog:'小满举起筷子。喷泉正好跟上了她的拍子。',view:'留影已拍下',pond:'叮。一枚硬币落在蓝色的池底。'})[id]||text,4)
+  return
+ }
  if(IDs.includes(id)&&!p.found.includes(id))p.found.push(id)
  if(!was&&complete()){nextMusic=t+.91;message(p.broadcast?'喷泉开演了。一楼南厅服务台上多了一封信。':'三声都响了。中庭的喷泉开始了最后一场演出。',6)}
  else if(was&&id==='frog'){nextMusic=t+.51;message('指挥棒落下，夏天又开始了。',4)}
@@ -4348,6 +5121,7 @@ function moveAxis(x,z){
  }
  if(abs(z)>31.58||abs(x)>23.58)return 'stone'
  for(let b of (f===4?parkBlocks:colliders)){
+ if(b.ruined&&U.openDay.value||b.market&&!U.openDay.value)continue
  if(b.y+b.h<y+.062||b.y-b.h>y+1.78)continue
  let dx=max(0,abs(x-b.x)-b.w),dz=max(0,abs(z-b.z)-b.d)
  if(dx*dx+dz*dz<.265**2)return b.sound
@@ -4377,29 +5151,37 @@ function walk(dt){
  if(stepDist>.797){
  stepDist=0
  if(p.inside&&p.y<basinU.surface.value)basinU.ripple.value.set(p.x,p.z,t)
- let wetStep=p.inside?p.y<basinU.surface.value:p.f===-2||p.f<0&&underWet.some(v=>hypot(p.x-v.x,p.z-v.z)<v.r)||p.y===0&&wet.some(v=>hypot(p.x-v.x,(p.z-v.z)/.68)<v.r)
+ let wetStep=p.inside?p.y<basinU.surface.value:!U.openDay.value&&(p.f===-2||p.f<0&&underWet.some(v=>hypot(p.x-v.x,p.z-v.z)<v.r)||p.y===0&&wet.some(v=>hypot(p.x-v.x,(p.z-v.z)/.68)<v.r))
  step(p.ramp>=0||p.f===2&&abs(p.x)<10&&abs(p.z+9)<1.6?'metal':wetStep?'wet':'tile',s>3?1.15:.76)
  }
 }
 function update(dt){
  t+=dt;U.time.value=t
  if(p.inside){poolTick(dt);walk(dt)}
- else{if(p.unlocked&&lift<1)moveGate(dt);slideDoors(dt);walk(dt);kickCans(dt);haunting();seekTick(dt);raiseBarrier(dt)}
+ else{
+  if(!U.openDay.value&&finished())enterSummer()
+  if(p.unlocked&&lift<1)moveGate(dt)
+  slideDoors(dt);walk(dt)
+  if(U.openDay.value)marketTick(dt)
+  else{kickCans(dt);haunting();seekTick(dt)}
+  raiseBarrier(dt)
+ }
  impact*=Math.exp(-dt*9);post.impact.value=impact
  let bob=min(1,hypot(vx,vz)*.32)
  camera.position.set(p.x,p.y+1.613+.031*bob*sin(stride*7.88)+.005*sin(t*1.75)-impact*.052,p.z)
  camera.rotation.set(p.pitch-impact*.037,p.yaw,bob*.005*cos(stride*3.94)+impact*.013,'YXZ')
  U.flash.value=p.light?1:0;$('lamp').hidden=!p.light;$('light').classList.toggle('on',p.light)
- U.pool.value=complete()?min(1,U.pool.value+dt*.52):0
- U.power.value=p.found.includes('bell')?1:0;U.arcade.value=p.found.includes('game')?1:0
+ U.pool.value=U.openDay.value||complete()?min(1,U.pool.value+dt*.52):0
+ U.power.value=U.openDay.value||+p.found.includes('bell');U.arcade.value=U.openDay.value||+p.found.includes('game')
  if(p.inside)tideAudio()
  else{
   if(p.f!==4){weatherTick(t);animateGarden(t)}
   ambience(t,camera.position,p.yaw)
  }
  focus()
+ streetVoices()
  let name=place()
- if(name!==zone){if(name==='1F　南厅 · 顾客服务中心'&&p.broadcast&&complete()&&!p.notes.includes('summer'))message('柜台左手边，压着一封写给陈师傅的信。',5);zone=name;zoneUntil=t+3.3;$('place').textContent=name}
+ if(name!==zone){if(!U.openDay.value&&name==='1F　南厅 · 顾客服务中心'&&p.broadcast&&complete()&&!p.notes.includes('summer'))message('柜台左手边，压着一封写给陈师傅的信。',5);zone=name;zoneUntil=t+3.3;$('place').textContent=name}
  $('place').style.opacity=t<zoneUntil?1:0
  $('note').hidden=t>noticeUntil
 }
